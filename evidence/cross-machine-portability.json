@@ -1,0 +1,11 @@
+{
+  "source_host": "ol1 g8-dedicated-32-8 (8 vCPU / 32 GiB)",
+  "target_host": "olport g8-dedicated-8-2 (2 vCPU / 8 GiB, second Linode)",
+  "project": "works-and-authors (agent-optimised, hybrid mode)",
+  "contexts": 88040,
+  "templates": 8,
+  "timestamps": "all context and template mtimes refreshed after transfer",
+  "noop": {"seconds": 5.122, "rebuilt": 0},
+  "edit": {"seconds": 2.4674, "rebuilt": 1},
+  "revert": {"seconds": 2.3579, "rebuilt": 1}
+}

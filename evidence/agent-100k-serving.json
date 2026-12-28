@@ -1,0 +1,97 @@
+{
+  "mode": "agent",
+  "workloads": {
+    "random_mixed_c1": {
+      "count": 3512,
+      "mean_ms": 0.853,
+      "p50_ms": 0.334,
+      "p95_ms": 1.333,
+      "p99_ms": 1.693,
+      "max_ms": 1328.813,
+      "errors": 0,
+      "wall_s": 3.001,
+      "throughput_rps": 1170.25
+    },
+    "home_c1": {
+      "count": 5235,
+      "mean_ms": 0.285,
+      "p50_ms": 0.276,
+      "p95_ms": 0.312,
+      "p99_ms": 0.336,
+      "max_ms": 1.131,
+      "errors": 0,
+      "wall_s": 1.501,
+      "throughput_rps": 3488.05
+    },
+    "random_mixed_c8": {
+      "count": 7180,
+      "mean_ms": 3.343,
+      "p50_ms": 3.122,
+      "p95_ms": 6.044,
+      "p99_ms": 7.607,
+      "max_ms": 11.656,
+      "errors": 0,
+      "wall_s": 3.005,
+      "throughput_rps": 2389.7
+    },
+    "home_c8": {
+      "count": 4242,
+      "mean_ms": 2.831,
+      "p50_ms": 2.653,
+      "p95_ms": 5.024,
+      "p99_ms": 6.302,
+      "max_ms": 8.571,
+      "errors": 0,
+      "wall_s": 1.504,
+      "throughput_rps": 2820.48
+    },
+    "random_mixed_c32": {
+      "count": 7391,
+      "mean_ms": 13.009,
+      "p50_ms": 11.923,
+      "p95_ms": 25.037,
+      "p99_ms": 31.905,
+      "max_ms": 111.506,
+      "errors": 0,
+      "wall_s": 3.021,
+      "throughput_rps": 2446.75
+    },
+    "home_c32": {
+      "count": 4392,
+      "mean_ms": 10.963,
+      "p50_ms": 10.098,
+      "p95_ms": 20.784,
+      "p99_ms": 27.776,
+      "max_ms": 81.107,
+      "errors": 0,
+      "wall_s": 1.523,
+      "throughput_rps": 2884.17
+    },
+    "search_c1": {
+      "count": 172,
+      "mean_ms": 17.572,
+      "p50_ms": 19.087,
+      "p95_ms": 28.505,
+      "p99_ms": 28.798,
+      "max_ms": 28.823,
+      "errors": 0,
+      "wall_s": 3.023,
+      "throughput_rps": 56.9
+    },
+    "search_c4": {
+      "count": 145,
+      "mean_ms": 83.451,
+      "p50_ms": 83.645,
+      "p95_ms": 134.186,
+      "p99_ms": 150.749,
+      "max_ms": 153.291,
+      "errors": 0,
+      "wall_s": 3.048,
+      "throughput_rps": 47.58
+    },
+    "search_cold_first": {
+      "ms": 22.45
+    }
+  },
+  "server_rss_mib": 317.07
+}

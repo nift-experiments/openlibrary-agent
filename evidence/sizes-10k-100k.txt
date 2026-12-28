@@ -1,0 +1,18 @@
+== 10000
+49M	/data/projects/ol-agent-10000/openlibrary-agent/works-and-authors/generated
+41M	/data/projects/ol-agent-10000/openlibrary-agent/works-and-authors/public
+26M	/data/projects/ol-agent-10000/openlibrary-agent/editions/generated
+34M	/data/projects/ol-agent-10000/openlibrary-agent/editions/public
+59704
+-rw-r--r-- 1 root root 362K Dec 28 19:43 /data/projects/ol-agent-10000/openlibrary-agent/editions/.nift/tracked.json
+-rw-r--r-- 1 root root  714 Dec 28 19:43 /data/projects/ol-agent-10000/openlibrary-agent/shared/generated/search/manifest.json
+-rw-r--r-- 1 root root 691K Dec 28 19:43 /data/projects/ol-agent-10000/openlibrary-agent/works-and-authors/.nift/tracked.json
+== 100000
+369M	/data/projects/ol-agent-100000/openlibrary-agent/works-and-authors/generated
+388M	/data/projects/ol-agent-100000/openlibrary-agent/works-and-authors/public
+207M	/data/projects/ol-agent-100000/openlibrary-agent/editions/generated
+331M	/data/projects/ol-agent-100000/openlibrary-agent/editions/public
+549006
+-rw-r--r-- 1 root root 3.5M Dec 28 19:44 /data/projects/ol-agent-100000/openlibrary-agent/editions/.nift/tracked.json
+-rw-r--r-- 1 root root  741 Dec 28 19:45 /data/projects/ol-agent-100000/openlibrary-agent/shared/generated/search/manifest.json
+-rw-r--r-- 1 root root 6.5M Dec 28 19:44 /data/projects/ol-agent-100000/openlibrary-agent/works-and-authors/.nift/tracked.json

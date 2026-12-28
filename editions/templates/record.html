@@ -1,0 +1,35 @@
+$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/compact/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]$[crumb := d.k == "work" ? "Works" : d.k == "author" ? "Authors" : "Editions"]$[crumbURL := d.k == "work" ? "/works" : d.k == "author" ? "/authors" : "/books"]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="record-page">
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open Library</a><span aria-hidden="true">/</span><a href="$[attr_escape(crumbURL)]">$[html_escape(crumb)]</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.i)]</span></nav>
+<article class="record">
+<header class="record-head">
+  <p class="kicker">$[html_escape(d.k)] · $[html_escape(d.i)]</p>
+  <h1>$[html_escape(d.t)]</h1>
+  @if(d.get("st","")){<p class="subtitle">$[html_escape(d.get("st",""))]</p>}
+  @if(d.au){<p class="byline">By @for(a : d.au){<span class="author">@if(a.get("u","")){<a href="$[attr_escape(a.get("u",""))]">$[html_escape(a.n)]</a>} else {$[html_escape(a.n)]}</span>}</p>}
+</header>
+<div class="record-body">
+@for(sec : d.sec){
+<section class="panel">
+  <h2>$[html_escape(sec.h)]</h2>
+  <dl class="facts-list">
+  @for(r : sec.r){
+  <div>@if(r.get("l","")){<dt>$[html_escape(r.get("l",""))]</dt>}<dd>@if(r.get("u","")){<a href="$[attr_escape(r.get("u",""))]">$[html_escape(r.v)]</a>} else {$[html_escape(r.v)]}@if(r.get("m","")){ <span class="muted">$[html_escape(r.get("m",""))]</span>}</dd></div>
+  }
+  </dl>
+</section>
+}
+</div>
+</article>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

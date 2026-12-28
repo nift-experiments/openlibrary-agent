@@ -1,0 +1,148 @@
+{
+  "mode": "agent",
+  "cold": true,
+  "seconds": 52.994,
+  "stages": {
+    "prepare": 16.6462,
+    "nift_build": 27.5384,
+    "search_build": 7.8514,
+    "sitemaps": 0.956
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-agent-100000/openlibrary-agent/tools/prepare.py",
+        "--raw",
+        "/data/subsets/100000",
+        "--redirects-dir",
+        "/data/raw/ol_dump_2026-11-30",
+        "--mode",
+        "agent",
+        "--workers",
+        "8",
+        "--bucket-workers",
+        "4"
+      ],
+      "cwd": "/data/projects/ol-agent-100000/openlibrary-agent",
+      "rc": 0,
+      "seconds": 16.6462,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/data/projects/ol-agent-100000/openlibrary-agent mode=agent raw=/data/subsets/100000 workers=8 bucket-workers=4\n[prepare] authors raw=51994 prepared=51994 (0.6s)\n[prepare] works raw=36039 links=39123 missing-author=0 (0.6s)\n[prepare] editions raw=48409 work-links=46940 author-links=49910 missing-work=0 missing-author=0 (1.7s)\n[prepare] work/edition buckets done (3.2s)\n[prepare] author buckets done (1.7s)\n[prepare] complete: works=36039 authors=51994 editions=48409 total=16.5s\n",
+      "user_s": 42.92,
+      "system_s": 4.89,
+      "max_rss_kib": 1647600,
+      "fs_inputs": 193728,
+      "fs_outputs": 1584464,
+      "minor_faults": 492591,
+      "major_faults": 0,
+      "voluntary_ctx": 94816,
+      "involuntary_ctx": 5335,
+      "swaps": 0,
+      "max_rss_mib": 1608.98
+    },
+    "nift_build": {
+      "seconds": 27.5384,
+      "projects": [
+        {
+          "label": "nift:works-and-authors",
+          "command": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/data/projects/ol-agent-100000/openlibrary-agent/works-and-authors",
+          "rc": 0,
+          "seconds": 15.6083,
+          "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 15.599295 seconds\n",
+          "stderr_tail": "",
+          "user_s": 85.8,
+          "system_s": 20.8,
+          "max_rss_kib": 73232,
+          "fs_inputs": 16752,
+          "fs_outputs": 2205288,
+          "minor_faults": 22345,
+          "major_faults": 4,
+          "voluntary_ctx": 134942,
+          "involuntary_ctx": 4016,
+          "swaps": 0,
+          "max_rss_mib": 71.52
+        },
+        {
+          "label": "nift:editions",
+          "command": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/data/projects/ol-agent-100000/openlibrary-agent/editions",
+          "rc": 0,
+          "seconds": 11.9295,
+          "stdout_tail": "\ud83d\udce6 48410 files built successfully\ntime taken: 11.924368 seconds\n",
+          "stderr_tail": "",
+          "user_s": 67.71,
+          "system_s": 11.17,
+          "max_rss_kib": 44476,
+          "fs_inputs": 6392,
+          "fs_outputs": 1452600,
+          "minor_faults": 12712,
+          "major_faults": 0,
+          "voluntary_ctx": 42017,
+          "involuntary_ctx": 4709,
+          "swaps": 0,
+          "max_rss_mib": 43.43
+        }
+      ],
+      "max_rss_mib": 71.52
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-agent-100000/openlibrary-agent/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "cwd": "/data/projects/ol-agent-100000/openlibrary-agent",
+      "rc": 0,
+      "seconds": 7.8514,
+      "stdout_tail": "[search] works: 36039 rows in 1.4s\n[search] authors: 51994 rows in 1.6s\n[search] books: 48409 rows in 4.0s\n{\n  \"families\": {\n    \"works\": 36039,\n    \"authors\": 51994,\n    \"books\": 48409\n  },\n  \"seconds\": 7.808\n}\n",
+      "stderr_tail": "",
+      "user_s": 4.8,
+      "system_s": 0.31,
+      "max_rss_kib": 123904,
+      "fs_inputs": 0,
+      "fs_outputs": 856592,
+      "minor_faults": 34409,
+      "major_faults": 0,
+      "voluntary_ctx": 2636,
+      "involuntary_ctx": 12,
+      "swaps": 0,
+      "max_rss_mib": 121.0
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-agent-100000/openlibrary-agent/tools/build_sitemaps.py"
+      ],
+      "cwd": "/data/projects/ol-agent-100000/openlibrary-agent",
+      "rc": 0,
+      "seconds": 0.956,
+      "stdout_tail": "{\n  \"urls\": 136450,\n  \"parts\": 769,\n  \"buckets\": 768,\n  \"seconds\": 0.923,\n  \"generated\": \"2026-12-28T20:07:20Z\"\n}\n",
+      "stderr_tail": "",
+      "user_s": 0.84,
+      "system_s": 0.11,
+      "max_rss_kib": 19076,
+      "fs_inputs": 0,
+      "fs_outputs": 6328,
+      "minor_faults": 5064,
+      "major_faults": 0,
+      "voluntary_ctx": 1,
+      "involuntary_ctx": 2,
+      "swaps": 0,
+      "max_rss_mib": 18.63
+    }
+  }
+}

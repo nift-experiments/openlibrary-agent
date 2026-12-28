@@ -1,0 +1,33 @@
+$[pn := page.name.replace("/", "index")]$[p := "generated/data/pages/" + pn + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">$[html_escape(d.eyebrow)]</p>
+<h1>$[html_escape(d.title)]</h1>
+@if(d.get("st","")){<p class="lede">$[html_escape(d.get("st",""))]</p>}
+@if(d.search){
+<form class="search-page-form" action="/search" method="get" role="search"><label for="q">Search terms</label><input id="q" name="q" type="search" placeholder="Title, author, subject, ISBN…" autocomplete="off"><label for="family">Record family</label><select id="family" name="family"><option value="">All</option><option value="works">Works</option><option value="authors">Authors</option><option value="books">Editions</option></select><button type="submit">Search</button></form>
+<p class="note" id="search-status" role="status">Enter a query to search the catalogue. Record pages remain directly accessible without JavaScript.</p>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<script src="@path('public/assets/search.js')"></script>
+}
+@for(sec : d.sec){
+<section class="panel">
+<h2>$[html_escape(sec.h)]</h2>
+<dl class="facts-list">
+@for(r : sec.r){
+<div>@if(r.get("l","")){<dt>$[html_escape(r.get("l",""))]</dt>}<dd>@if(r.get("u","")){<a href="$[attr_escape(r.get("u",""))]">$[html_escape(r.v)]</a>} else {$[html_escape(r.v)]}@if(r.get("m","")){ <span class="muted">$[html_escape(r.get("m",""))]</span>}</dd></div>
+}
+</dl>
+</section>
+}
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

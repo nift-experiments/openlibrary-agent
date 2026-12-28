@@ -1,0 +1,83 @@
+{
+  "mode": "agent",
+  "project": "works-and-authors",
+  "baseline": {
+    "seconds": 2.1576,
+    "html_files": 88040,
+    "digest": "fa38159307d96c17fb12fc39426f1c89c66976b556c7cd5fc02e69ffeaf61e7e"
+  },
+  "scenarios": {
+    "full-int": {
+      "interrupt": {
+        "seconds": 1.4623,
+        "signal_sent": true,
+        "rc": 130,
+        "max_rss_mib": 115.99,
+        "stdout_tail": "warning: Cancelling build safely...\n\n5257 pages completed.\n82783 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 1.45427 seconds\n"
+      },
+      "failed_manifest_present": true,
+      "failed_manifest_entries": 2,
+      "resume": {
+        "seconds": 19.5077,
+        "rc": 0,
+        "max_rss_mib": 138.55,
+        "stdout_tail": "rebuild causes:\n  \u21b3 previous build was interrupted before this page completed \u2192 82783 files\naffected files: works/OL1238052W, works/OL12860693W, works/OL13382608W, works/OL13583344W, works/OL14900346W  +82778 more\n\ud83d\udce6 82783 files rebuilt successfully\ntime taken: 19.496105 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "full-term": {
+      "interrupt": {
+        "seconds": 1.457,
+        "signal_sent": true,
+        "rc": 143,
+        "max_rss_mib": 120.91,
+        "stdout_tail": "warning: Cancelling build safely...\n\n6208 pages completed.\n81832 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 1.448841 seconds\n"
+      },
+      "failed_manifest_present": true,
+      "failed_manifest_entries": 2,
+      "resume": {
+        "seconds": 16.5854,
+        "rc": 0,
+        "max_rss_mib": 138.67,
+        "stdout_tail": "rebuild causes:\n  \u21b3 previous build was interrupted before this page completed \u2192 81832 files\naffected files: works/OL39245222W, works/OL41539056W, works/OL416790W, works/OL41722568W, works/OL42014765W  +81827 more\n\ud83d\udce6 81832 files rebuilt successfully\ntime taken: 16.574704 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "full-kill": {
+      "interrupt": {
+        "seconds": 1.3044,
+        "signal_sent": true,
+        "rc": -9,
+        "max_rss_mib": 121.66,
+        "stdout_tail": ""
+      },
+      "failed_manifest_present": false,
+      "resume": {
+        "seconds": 19.4504,
+        "rc": 0,
+        "max_rss_mib": 172.13,
+        "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 19.437871 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "targeted-int": {
+      "interrupt": {
+        "seconds": 0.3531,
+        "signal_sent": true,
+        "rc": 130,
+        "max_rss_mib": 121.69,
+        "stdout_tail": "warning: Cancelling build safely...\n\n295 pages completed.\n144 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 0.349486 seconds\n"
+      },
+      "resume": {
+        "seconds": 0.4818,
+        "rc": 0,
+        "max_rss_mib": 121.69,
+        "stdout_tail": "\ud83d\udce6 all 439 specified files built successfully\ntime taken: 0.47906 seconds\n"
+      },
+      "output_parity": true
+    }
+  }
+}

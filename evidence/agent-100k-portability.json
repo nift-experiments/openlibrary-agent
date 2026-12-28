@@ -1,0 +1,147 @@
+{
+  "mode": "agent",
+  "project": "works-and-authors",
+  "configurations": {
+    "modified": {
+      "mode": "modified",
+      "settle": {
+        "seconds": 0.58,
+        "max_rss_mib": 63.82,
+        "rebuilt": null,
+        "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.575281 seconds\n"
+      },
+      "noop": [
+        {
+          "seconds": 0.1969,
+          "max_rss_mib": 63.82,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.193944 seconds\n"
+        },
+        {
+          "seconds": 0.2027,
+          "max_rss_mib": 63.82,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.199333 seconds\n"
+        },
+        {
+          "seconds": 0.194,
+          "max_rss_mib": 63.82,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.190525 seconds\n"
+        }
+      ],
+      "mtime_refresh": {
+        "seconds": 16.5824,
+        "max_rss_mib": 153.05,
+        "rebuilt": 88040,
+        "stdout_tail": "ndency changed: generated/data/compact/works/999/OL8273999W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/999/OL9548999W.json \u2192 1 file\n  \u21b3 dependency changed: templates/base.html \u2192 7 files\n  \u21b3 dependency changed: templates/partials/footer.html \u2192 88040 files\n  \u21b3 dependency changed: templates/partials/head.html \u2192 88040 files\n  \u21b3 dependency changed: templates/partials/header.html \u2192 88040 files\n  \u21b3 dependency changed: templates/record.html \u2192 88033 files\naffected files: /, works, authors, about, rights  +88035 more\n\ud83d\udce6 88040 files rebuilt successfully\ntime taken: 16.5527 seconds\n"
+      },
+      "real_edit": {
+        "seconds": 0.1884,
+        "max_rss_mib": 113.96,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.184349 seconds\n"
+      },
+      "revert": {
+        "seconds": 0.1711,
+        "max_rss_mib": 113.96,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.167082 seconds\n"
+      }
+    },
+    "hash": {
+      "mode": "hash",
+      "settle": {
+        "seconds": 4.1783,
+        "max_rss_mib": 114.04,
+        "rebuilt": null,
+        "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 4.173252 seconds\n"
+      },
+      "noop": [
+        {
+          "seconds": 3.0271,
+          "max_rss_mib": 114.04,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 3.022903 seconds\n"
+        },
+        {
+          "seconds": 3.0233,
+          "max_rss_mib": 114.04,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 3.01909 seconds\n"
+        },
+        {
+          "seconds": 3.0429,
+          "max_rss_mib": 114.04,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 3.038355 seconds\n"
+        }
+      ],
+      "mtime_refresh": {
+        "seconds": 3.629,
+        "max_rss_mib": 114.56,
+        "rebuilt": null,
+        "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 3.624103 seconds\n"
+      },
+      "real_edit": {
+        "seconds": 3.0524,
+        "max_rss_mib": 114.61,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.048048 seconds\n"
+      },
+      "revert": {
+        "seconds": 3.0305,
+        "max_rss_mib": 114.61,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.026632 seconds\n"
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "settle": {
+        "seconds": 2.2509,
+        "max_rss_mib": 115.0,
+        "rebuilt": null,
+        "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 2.244081 seconds\n"
+      },
+      "noop": [
+        {
+          "seconds": 0.8486,
+          "max_rss_mib": 115.0,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.844219 seconds\n"
+        },
+        {
+          "seconds": 0.8181,
+          "max_rss_mib": 115.0,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.814124 seconds\n"
+        },
+        {
+          "seconds": 0.842,
+          "max_rss_mib": 115.0,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.837938 seconds\n"
+        }
+      ],
+      "mtime_refresh": {
+        "seconds": 1.975,
+        "max_rss_mib": 144.72,
+        "rebuilt": null,
+        "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 1.967303 seconds\n"
+      },
+      "real_edit": {
+        "seconds": 0.8482,
+        "max_rss_mib": 115.0,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.84337 seconds\n"
+      },
+      "revert": {
+        "seconds": 0.8791,
+        "max_rss_mib": 115.0,
+        "rebuilt": 1,
+        "stdout_tail": "built authors/OL16128513A\n    \u21b3 dependency changed: generated/data/compact/authors/513/OL16128513A.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.874775 seconds\n"
+      }
+    }
+  }
+}

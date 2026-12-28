@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "checks": {
+    "tracked_unique_works-and-authors": {
+      "ok": true,
+      "detail": {
+        "count": 9242,
+        "duplicates": 0
+      }
+    },
+    "tracked_unique_editions": {
+      "ok": true,
+      "detail": {
+        "count": 4884,
+        "duplicates": 0
+      }
+    },
+    "routes_works": {
+      "ok": true,
+      "detail": {
+        "count": 3711,
+        "unique": 3711,
+        "duplicates": 0,
+        "bad_urls": 0
+      }
+    },
+    "routes_authors": {
+      "ok": true,
+      "detail": {
+        "count": 5524,
+        "unique": 5524,
+        "duplicates": 0,
+        "bad_urls": 0
+      }
+    },
+    "routes_books": {
+      "ok": true,
+      "detail": {
+        "count": 4883,
+        "unique": 4883,
+        "duplicates": 0,
+        "bad_urls": 0
+      }
+    },
+    "tracked_matches_routes_works": {
+      "ok": true,
+      "detail": {
+        "missing_in_tracked": 0,
+        "extra_in_tracked": 0
+      }
+    },
+    "tracked_matches_routes_authors": {
+      "ok": true,
+      "detail": {
+        "missing_in_tracked": 0,
+        "extra_in_tracked": 0
+      }
+    },
+    "tracked_matches_routes_books": {
+      "ok": true,
+      "detail": {
+        "missing_in_tracked": 0,
+        "extra_in_tracked": 0
+      }
+    },
+    "prepared_count_works": {
+      "ok": true,
+      "detail": {
+        "prepared": 3711,
+        "routes": 3711
+      }
+    },
+    "prepared_count_authors": {
+      "ok": true,
+      "detail": {
+        "prepared": 5524,
+        "routes": 5524
+      }
+    },
+    "prepared_count_books": {
+      "ok": true,
+      "detail": {
+        "prepared": 4883,
+        "routes": 4883
+      }
+    },
+    "context_files": {
+      "ok": true,
+      "detail": {
+        "checked": 240,
+        "missing": 0
+      }
+    },
+    "output_files": {
+      "ok": true,
+      "detail": {
+        "checked": 240,
+        "missing": 0
+      }
+    },
+    "html_sample": {
+      "ok": true,
+      "detail": {
+        "checked": 240,
+        "title_mismatch": 0,
+        "missing_heading": 0,
+        "missing_skip": 0,
+        "missing_main": 0,
+        "unescaped_script": 0,
+        "bad_links": 0
+      }
+    },
+    "unicode_escaping_sample": {
+      "ok": true,
+      "detail": {
+        "checked": 40
+      }
+    },
+    "search_counts": {
+      "ok": true,
+      "detail": {
+        "manifest": {
+          "works": 3711,
+          "authors": 5524,
+          "books": 4883
+        },
+        "prepared": {
+          "works": 3711,
+          "authors": 5524,
+          "books": 4883
+        }
+      }
+    },
+    "search_sample": {
+      "ok": true,
+      "detail": {
+        "queries": [
+          {
+            "family": "works",
+            "id": "OL45895905W",
+            "q": "Russland",
+            "found": true,
+            "total": 1
+          },
+          {
+            "family": "authors",
+            "id": "OL10950318A",
+            "q": "Charlotte",
+            "found": true,
+            "total": 3
+          },
+          {
+            "family": "books",
+            "id": "OL18754344M",
+            "q": "Material",
+            "found": true,
+            "total": 56
+          }
+        ],
+        "negative_total": 0
+      }
+    },
+    "sitemap_urls": {
+      "ok": true,
+      "detail": {
+        "expected": 14126,
+        "sitemap": 14126,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "redirects_sample": {
+      "ok": true,
+      "detail": {
+        "total_redirects": 1844015,
+        "routed_targets_checked": 200,
+        "bad_targets": 0
+      }
+    }
+  },
+  "sample_size": 240,
+  "generated": "2026-12-28T19:43:15Z"
+}

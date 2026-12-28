@@ -1,0 +1,48 @@
+=== faithful 10000
+works-and-authors/generated 11314958
+works-and-authors/public 36031790
+editions/generated 10597515
+editions/public 23530270
+files 29792
+search_bytes 12362442
+tracked_bytes 1075298
+=== faithful 100000
+works-and-authors/generated 105258803
+works-and-authors/public 341876389
+editions/generated 104508267
+editions/public 233745941
+files 274440
+search_bytes 102486756
+tracked_bytes 10476443
+=== faithful 1000000
+works-and-authors/generated 989983312
+works-and-authors/public 3227337548
+editions/generated 1044960308
+editions/public 2339720268
+files 2636378
+search_bytes 884687617
+tracked_bytes 100245798
+=== agent 10000
+works-and-authors/generated 9821316
+works-and-authors/public 33643896
+editions/generated 9242646
+editions/public 22615828
+files 29792
+search_bytes 12362442
+tracked_bytes 1077821
+=== agent 100000
+works-and-authors/generated 81749193
+works-and-authors/public 317377099
+editions/generated 81087791
+editions/public 224982547
+files 274440
+search_bytes 102499045
+tracked_bytes 10498985
+=== agent 1000000
+works-and-authors/generated 748116232
+works-and-authors/public 2978270099
+editions/generated 810813637
+editions/public 2252274215
+files 2636378
+search_bytes 884687617
+tracked_bytes 100477653

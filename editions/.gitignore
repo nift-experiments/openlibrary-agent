@@ -1,0 +1,11 @@
+.nift/*
+!.nift/config.json
+content/
+generated/
+public/*
+!public/assets/
+!public/assets/ol.css
+!public/assets/search.js
+.tmp-prepare/
+.tmp-apply/
+.build/

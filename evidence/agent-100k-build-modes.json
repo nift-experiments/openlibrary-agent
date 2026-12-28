@@ -1,0 +1,50 @@
+{
+  "mode": "agent",
+  "engines": {
+    "legacy": {
+      "seconds": 18.3461,
+      "max_rss_mib": 67.62,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 18.338243 seconds\n",
+      "html_files": 88040
+    },
+    "vm": {
+      "seconds": 18.2833,
+      "max_rss_mib": 132.27,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 18.275451 seconds\n",
+      "html_files": 88040
+    }
+  },
+  "threads": {
+    "1": {
+      "seconds": 93.6531,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 93.646089 seconds\n"
+    },
+    "2": {
+      "seconds": 41.4805,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 41.473767 seconds\n"
+    },
+    "4": {
+      "seconds": 22.932,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 22.925593 seconds\n"
+    },
+    "8": {
+      "seconds": 14.9336,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 14.926535 seconds\n"
+    },
+    "16": {
+      "seconds": 15.1714,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 15.163589 seconds\n"
+    },
+    "32": {
+      "seconds": 15.3522,
+      "max_rss_mib": 152.34,
+      "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 15.343392 seconds\n"
+    }
+  },
+  "engine_byte_identical": true
+}
