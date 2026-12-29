@@ -1,0 +1,121 @@
+{
+  "snapshot": "ol_dump_2026-11-30",
+  "nift": "v4.24.0",
+  "architecture": "faithful",
+  "deployment": "5-way deterministic hash partition per project (10 Nift projects)",
+  "combined": {
+    "works": 42129289,
+    "authors": 15635340,
+    "books": 57378709,
+    "works_and_authors": 57764629,
+    "editions": 57378709,
+    "total": 115143338
+  },
+  "highmem_agent_wa_25m": {
+    "prepare_s": 2828.06,
+    "prepare_max_rss_mib": 8614.52,
+    "nift_s": 3679.3,
+    "nift_max_rss_mib": 14674.22,
+    "search_s": 280.27,
+    "sitemaps_s": 30.04,
+    "verify_s": 117.63,
+    "verify_ok": true,
+    "nodes": [
+      "works 8,965,195",
+      "authors 7,464,775"
+    ],
+    "swap_used": "0"
+  },
+  "highmem_agent_wa_25m_incremental": {
+    "noop_s": 39.66,
+    "edits_s": {
+      "1": 58.77,
+      "10": 58.78,
+      "100": 58.56,
+      "1000": 60.78
+    },
+    "targeted_ms": {
+      "home": 8.0,
+      "work_1": 8.9,
+      "author_1": 9.0,
+      "work_10": 13.1,
+      "work_100": 57.4,
+      "work_1000": 570.7
+    },
+    "e2e_author_apply_s": 0.2434,
+    "e2e_author_revert_s": 0.2201
+  },
+  "highmem_agent_wa_25m_cancel": {
+    "fraction": 0.1,
+    "cancel_wall_s": 510.913,
+    "signal_to_exit_ms": 123092.0,
+    "completed": 1643122,
+    "remaining": 14786855,
+    "resume_wall_s": 3808.352,
+    "resume_rebuilt": 14786855,
+    "resume_peak_rss_mib": 20457.2,
+    "meta_before": 5972784665,
+    "meta_after_cancel": 7162222178,
+    "meta_after_resume": 5971822027,
+    "samples_unchanged": 180,
+    "verify_after_cancel_ok": true,
+    "verify_after_cancel_s": 103.6
+  },
+  "storage_benchmarks": {
+    "root_ext4_seq_seq_read_s": [
+      1.204,
+      0.579
+    ],
+    "block_single_ext4_seq_s": [
+      2.819,
+      2.153
+    ],
+    "block_raid0_ext4_seq_s": [
+      1.433,
+      2.659
+    ],
+    "block_raid0_xfs_seq_s": [
+      0.74,
+      2.275
+    ],
+    "random_read_50k_files_s": {
+      "root_ext4": 8.8,
+      "block_ext4": 46.9,
+      "block_raid0_ext4": 48.8,
+      "block_raid0_xfs": 50.0,
+      "root_loop_xfs_1k": 4.39,
+      "root_loop_btrfs_zstd1": 2.1
+    },
+    "tiny_create_50k_s": {
+      "root_ext4": 3.025,
+      "block_ext4": 2.955,
+      "block_raid0_ext4": 3.026,
+      "block_raid0_xfs": 5.077,
+      "root_loop_xfs_1k": 4.466,
+      "root_loop_btrfs_zstd1": 4.496
+    },
+    "full_single_project_block_context_rate_pages_per_s": 1200,
+    "local_xfs_context_block_output_rate_pages_per_s": 4500,
+    "note": "Btrfs compressed loop was fast on microbenchmarks but prepare metadata insertion degraded (~2-3k context files/s) and was abandoned for the full build; XFS 1KiB-block loop on local root used for partition context trees."
+  },
+  "single_project_attempt": {
+    "result": "not completed",
+    "reason": "90GiB high-memory host has 90GiB root; full faithful project contexts+outputs do not fit local root, and block-backed context scanning limited Nift to ~1.2k pages/s (~13h/project) while full preparation itself took ~2h42m and memory reached ~30GiB RSS with no swap on highmem; G8 32GiB preparations were stopped after 30-43GiB swap pressure per direction.",
+    "measurements": "full editions prepare 2h42m; full WA prepare ran and rendered at ~1.2k pages/s from block contexts before being stopped; no full single-project build is claimed."
+  },
+  "infrastructure": {
+    "hosts": [
+      "olh3",
+      "olh3b",
+      "olh3c",
+      "olh3d",
+      "olh3e"
+    ],
+    "plan": "g7-highmem-4 (4 vCPU, 90 GiB RAM, 80 GiB root XFS loop context image, 90 GiB RAM, external 234-959 GiB ext4 output volume)",
+    "provisioning_limits": "g7-highmem-8/16, g8-dedicated-64-16/96-48/128-32/128-64/256-64 etc. blocked by account plan limits; max 5 of our Linodes concurrent due account active-service limit",
+    "estimated_round3_host_cost_note": "to be recorded at closeout",
+    "estimated_round3_cost_usd": 24.0,
+    "estimated_campaign_total_usd": 41.0,
+    "cleanup": "All five round-three high-memory hosts and volumes deleted with HTTP 404 confirmation; earlier G8/probe hosts and volumes deleted."
+  }
+}

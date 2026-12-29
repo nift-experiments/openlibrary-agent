@@ -70,6 +70,22 @@ func keyPayloadFromLine(line []byte) (string, []byte, bool) {
 	return string(line[:i]), line[i+1:], true
 }
 
+func partitionHashKey(s string) uint64 {
+	var h uint64 = 14695981039346656037
+	for i := 0; i < len(s); i++ { h ^= uint64(s[i]); h *= 1099511628211 }
+	h ^= h >> 33
+	h *= 0xff51afd7ed558ccd
+	h ^= h >> 33
+	h *= 0xc4ceb9fe1a85ec53
+	h ^= h >> 33
+	return h
+}
+
+func (o *prepOpts) partitionSelected(family, id string) bool {
+	if o.PartitionN <= 1 { return true }
+	return int(partitionHashKey(ctxFamilyForDump(family)+"/"+id)%uint64(o.PartitionN)) == o.PartitionK
+}
+
 type bucketWriters struct {
 	ctxDir  string
 	tmpDir  string
@@ -324,6 +340,7 @@ func (bc *bucketContext) processWorkEditionBucket(b int, worksProj, edsProj stri
 	sort.Slice(works, func(i, j int) bool { return works[i].ID < works[j].ID })
 	if o.IncludeWA {
 		for _, wp := range works {
+			if !o.partitionSelected(FamilyWorks, wp.ID) { continue }
 			eds := editionsByWork[wp.Key]
 			sort.Slice(eds, func(i, j int) bool { return textOf(eds[i]["id"]) < textOf(eds[j]["id"]) })
 			w := &WorkEntry{Key: wp.Key, ID: wp.ID, Title: wp.Title, Subtitle: firstString(wp.Raw, "subtitle"), Authors: authorRefsNormalized(wp.Raw, bc.authorNames), Raw: wp.Raw}
@@ -344,6 +361,7 @@ func (bc *bucketContext) processWorkEditionBucket(b int, worksProj, edsProj stri
 	if o.IncludeEds {
 		sort.Slice(primaryEditions, func(i, j int) bool { return primaryEditions[i].ID < primaryEditions[j].ID })
 		for _, e := range primaryEditions {
+			if !o.partitionSelected(FamilyEds, e.ID) { continue }
 			var ctx map[string]any
 			if o.Mode == "agent" {
 				ctx = buildEditionAgent(e, weLookup, bc.authorNames)
@@ -471,6 +489,7 @@ func (bc *bucketContext) processAuthorBucket(b int, authProj string) error {
 	}
 	sort.Slice(authors, func(i, j int) bool { return authors[i].ID < authors[j].ID })
 	for _, a := range authors {
+		if !o.partitionSelected(FamilyAuth, a.ID) { continue }
 		ws := worksByAuthor[a.Key]
 		// dedupe relation already done; sort deterministically by title then id
 		sort.Slice(ws, func(i, j int) bool {

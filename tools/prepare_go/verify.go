@@ -33,6 +33,8 @@ type verifyFamily struct {
 
 type verifyReport struct {
 	OK      bool                     `json:"ok"`
+	PartitionN int                   `json:"partition_n,omitempty"`
+	PartitionK int                   `json:"partition_k,omitempty"`
 	Mode    string                   `json:"mode"`
 	Root    string                   `json:"root"`
 	Seconds float64                  `json:"seconds"`
@@ -113,6 +115,50 @@ func streamTrackedNames(path string, fn func(string) error) error {
 	return nil
 }
 
+
+// verifyOutputsWalk validates the public HTML inventory by reading output shard directories
+// rather than issuing one stat per route. This is exact for the sharded layout: every output
+// filename is mapped back to its route hash and checked against the route set, its directory
+// shard is validated, and the total count is compared with the route count. It avoids
+// millions of random metadata operations on block-backed output volumes.
+func verifyOutputsWalk(root, fam string, routes map[hash128]struct{}, routeCount int64, workers int) (extra, badShard, missing int64) {
+	proj := "works-and-authors"
+	if fam == "books" { proj = "editions" }
+	base := filepath.Join(root, proj, "public", fam)
+	dirs, err := os.ReadDir(base)
+	if err != nil { return 0, 0, routeCount }
+	names := make([]string, 0, len(dirs))
+	for _, d := range dirs { if d.IsDir() { names = append(names, d.Name()) } }
+	ch := make(chan string)
+	var wg sync.WaitGroup
+	var aExtra, aShard, aValid atomic.Int64
+	for wi := 0; wi < workers; wi++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for shard := range ch {
+				ents, err := os.ReadDir(filepath.Join(base, shard))
+				if err != nil { continue }
+				for _, e := range ents {
+					if e.IsDir() { continue }
+					n := e.Name()
+					if !strings.HasSuffix(n, ".html") { continue }
+					id := strings.TrimSuffix(n, ".html")
+					if contextShard(id) != shard { aShard.Add(1); continue }
+					if _, ok := routes[hashOf(fam+"/"+id)]; !ok { aExtra.Add(1); continue }
+					aValid.Add(1)
+				}
+			}
+		}()
+	}
+	for _, n := range names { ch <- n }
+	close(ch)
+	wg.Wait()
+	valid := aValid.Load()
+	if valid < routeCount { missing = routeCount - valid }
+	return aExtra.Load(), aShard.Load(), missing
+}
+
 func runVerify(args []string) error {
 	fs := flag.NewFlagSet("verify", flag.ContinueOnError)
 	root := fs.String("root", ".", "repository root")
@@ -122,10 +168,15 @@ func runVerify(args []string) error {
 	out := fs.String("out", "", "JSON report path")
 	skipSearch := fs.Bool("skip-search", false, "skip sqlite manifest/count checks")
 	familiesFlag := fs.String("families", "works,authors,books", "comma-separated families to verify")
+	walkOutputs := fs.Bool("walk-outputs", false, "raw directory walk for output inventory (fast on large/remote filesystems; avoids per-file stat)")
+	partN := fs.Int("partitions", 1, "expected partition count")
+	partK := fs.Int("partition", 0, "expected partition index")
 	if err := fs.Parse(args); err != nil { return err }
 	if *mode != "faithful" && *mode != "agent" { return fmt.Errorf("mode must be faithful or agent") }
+	if *partN < 1 || *partK < 0 || *partK >= *partN { return fmt.Errorf("invalid partition flags") }
 	t0 := time.Now()
-	rep := &verifyReport{OK: true, Mode: *mode, Root: *root, Checks: map[string]map[string]any{}, Errors: []string{}}
+	rep := &verifyReport{OK: true, Mode: *mode, Root: *root, PartitionN: *partN, PartitionK: *partK, Checks: map[string]map[string]any{}, Errors: []string{}}
+	if *partN > 1 { rep.PartitionN = *partN; rep.PartitionK = *partK }
 	wN := *workers
 	if wN < 1 { wN = 1 }
 	if wN > 64 { wN = 64 }
@@ -139,7 +190,7 @@ func runVerify(args []string) error {
 		files := verifyRouteFiles(*root, fam)
 		vf := &verifyFamily{fam: fam, unique: map[hash128]struct{}{}}
 		var mu sync.Mutex
-		var cnt, missCtx, missOut, badURL, dup atomic.Int64
+		var cnt, missCtx, missOut, badURL, dup, badPart atomic.Int64
 		var seenMu sync.Mutex
 		seen := map[hash128]struct{}{}
 		type sampleCand struct { h uint64; id string }
@@ -155,7 +206,7 @@ func runVerify(args []string) error {
 			wg.Add(1)
 			go func(wi int) {
 				defer wg.Done()
-				var lcnt, lmissCtx, lmissOut, lbad, ldup int64
+				var lcnt, lmissCtx, lmissOut, lbad, ldup, lbadPart int64
 				var cands []sampleCand
 				for fp := range fileCh {
 					f, err := os.Open(fp)
@@ -171,13 +222,16 @@ func runVerify(args []string) error {
 							if len(p) >= 2 {
 								id := string(p[0]); url := string(p[1])
 								lcnt++
+								if *partN > 1 && int(partitionHashKey(fam+"/"+id)%uint64(*partN)) != *partK { lbadPart++ }
 								if url != "/"+fam+"/"+id { lbad++ }
 								h := hashOf(fam + "/" + id)
 								seenMu.Lock()
 								if _, dupFound := seen[h]; dupFound { ldup++ } else { seen[h] = struct{}{} }
 								seenMu.Unlock()
 								if _, e := os.Stat(verifyContextPath(*root, *mode, fam, id)); e != nil { lmissCtx++ }
-								if _, e := os.Stat(verifyOutputPath(*root, fam, id)); e != nil { lmissOut++ }
+								if !*walkOutputs {
+									if _, e := os.Stat(verifyOutputPath(*root, fam, id)); e != nil { lmissOut++ }
+								}
 								if len(cands) < *sample*2 {
 									cands = append(cands, sampleCand{hashUniform(fam + "/" + id), id})
 								} else if len(cands) > 0 {
@@ -194,7 +248,7 @@ func runVerify(args []string) error {
 					gz.Close(); f.Close()
 				}
 				localSamples[wi] = cands
-				cnt.Add(lcnt); missCtx.Add(lmissCtx); missOut.Add(lmissOut); badURL.Add(lbad); dup.Add(ldup)
+				cnt.Add(lcnt); missCtx.Add(lmissCtx); missOut.Add(lmissOut); badURL.Add(lbad); dup.Add(ldup); badPart.Add(lbadPart)
 			}(wi)
 		}
 		for _, fp := range files { fileCh <- fp }
@@ -208,11 +262,18 @@ func runVerify(args []string) error {
 		if len(all) > *sample { all = all[:*sample] }
 		for _, c := range all { vf.samples = append(vf.samples, c.id) }
 		vf.count = cnt.Load(); vf.unique = seen
-		ok := vf.count > 0 && missCtx.Load() == 0 && missOut.Load() == 0 && badURL.Load() == 0 && dup.Load() == 0
-		rep.check("routes_and_files_"+fam, ok, map[string]any{"routes": vf.count, "missing_contexts": missCtx.Load(), "missing_outputs": missOut.Load(), "bad_urls": badURL.Load(), "duplicates": dup.Load()})
+		missingOut := missOut.Load()
+		var extraOut, badShard int64
+		if *walkOutputs {
+			extraOut, badShard, missingOut = verifyOutputsWalk(*root, fam, vf.unique, vf.count, wN)
+		}
+		ok := vf.count > 0 && missCtx.Load() == 0 && missingOut == 0 && extraOut == 0 && badShard == 0 && badURL.Load() == 0 && dup.Load() == 0 && badPart.Load() == 0
+		detail := map[string]any{"routes": vf.count, "missing_contexts": missCtx.Load(), "missing_outputs": missingOut, "bad_urls": badURL.Load(), "duplicates": dup.Load(), "wrong_partition": badPart.Load()}
+		if *walkOutputs { detail["extra_outputs"] = extraOut; detail["wrong_output_shard"] = badShard; detail["output_check"] = "directory_walk" }
+		rep.check("routes_and_files_"+fam, ok, detail)
 		if !ok { rep.errf("family %s route/file verification failed", fam) }
 		routes[fam] = vf
-		fmt.Fprintf(os.Stderr, "[verify] %s routes=%d missing_ctx=%d missing_out=%d dup=%d (%.1fs)\n", fam, vf.count, missCtx.Load(), missOut.Load(), dup.Load(), time.Since(t0).Seconds())
+		fmt.Fprintf(os.Stderr, "[verify] %s routes=%d missing_ctx=%d missing_out=%d extra_out=%d bad_shard=%d dup=%d (%.1fs)\n", fam, vf.count, missCtx.Load(), missingOut, extraOut, badShard, dup.Load(), time.Since(t0).Seconds())
 	}
 	// Stage 2: tracked registry reconciliation.
 	baseAllowed := map[string]bool{"/": true, "works": true, "authors": true, "about": true, "rights": true, "developers": true, "search": true, "books": true}
@@ -278,7 +339,11 @@ func runVerify(args []string) error {
 					parts := strings.Split(strings.TrimPrefix(u, "/"), "/")
 					if len(parts) >= 2 && (parts[0] == "works" || parts[0] == "authors" || parts[0] == "books") && allowed[parts[0]] {
 						targetFam := parts[0]; targetID := parts[1]
-						if _, err := os.Stat(verifyContextPath(*root, *mode, targetFam, targetID)); err != nil { linkBad++ }
+						samePart := true
+						if *partN > 1 { samePart = int(partitionHashKey(targetFam+"/"+targetID)%uint64(*partN)) == *partK }
+						if samePart {
+							if _, err := os.Stat(verifyContextPath(*root, *mode, targetFam, targetID)); err != nil { linkBad++ }
+						}
 					}
 				}
 			}

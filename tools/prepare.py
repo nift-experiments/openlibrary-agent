@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--bucket-workers", type=int, default=0)
     ap.add_argument("--keep-tmp", action="store_true")
     ap.add_argument("--report", default="")
+    ap.add_argument("--partitions", type=int, default=1)
+    ap.add_argument("--partition", type=int, default=0)
     ap.add_argument("--projects", default="both")
     ap.add_argument("--binary-only", action="store_true")
     a = ap.parse_args()
@@ -48,6 +50,8 @@ def main():
         args += ["--workers", str(a.workers)]
     if a.bucket_workers:
         args += ["--bucket-workers", str(a.bucket_workers)]
+    if a.partitions > 1:
+        args += ["--partitions", str(a.partitions), "--partition", str(a.partition)]
     if a.keep_tmp:
         args += ["--keep-tmp"]
     if a.report:

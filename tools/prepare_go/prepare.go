@@ -34,6 +34,8 @@ type prepOpts struct {
 	SkipContents    bool
 	IncludeWA       bool
 	IncludeEds      bool
+	PartitionN      int
+	PartitionK      int
 }
 
 type PreparedStats struct {
@@ -589,6 +591,8 @@ func runPrepare(args []string) error {
 	keepTmp := fs.Bool("keep-tmp", false, "keep temporary bucket files")
 	report := fs.String("report", "", "write JSON report here")
 	projectsFlag := fs.String("projects", "both", "both, works-and-authors or editions")
+	partitions := fs.Int("partitions", 1, "split output pages into this many disjoint hash partitions")
+	partition := fs.Int("partition", 0, "zero-based partition index to output")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -612,6 +616,10 @@ func runPrepare(args []string) error {
 	if o.BucketWorkers > 32 {
 		o.BucketWorkers = 32
 	}
+	if *partitions < 1 { return fmt.Errorf("--partitions must be >= 1") }
+	if *partition < 0 || *partition >= *partitions { return fmt.Errorf("--partition must be in [0,partitions)") }
+	o.PartitionN = *partitions
+	o.PartitionK = *partition
 	o.TmpDir = filepath.Join(o.Root, ".tmp-prepare")
 	stats := &PreparedStats{Seconds: map[string]float64{}}
 	t0 := time.Now()

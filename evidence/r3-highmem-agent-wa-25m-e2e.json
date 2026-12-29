@@ -1,0 +1,134 @@
+{
+  "mode": "agent",
+  "project": "works-and-authors",
+  "author": "OL10000325A",
+  "subset": "25000000",
+  "apply": {
+    "wall_seconds": 0.2434,
+    "report": {
+      "mode": "agent",
+      "events": 1,
+      "seconds": 0.1933,
+      "stages": {
+        "apply_contexts": 0.0491,
+        "tracking_registry": 0.0,
+        "nift_build": 0.019,
+        "search_update": 0.0843
+      },
+      "stage_rss_mib": {
+        "apply_contexts": 15.625,
+        "tracking_registry": 0.0,
+        "nift_build": 15.625,
+        "search_update": null
+      },
+      "targets": 1,
+      "tracked_ops": 0,
+      "search_rows": 1,
+      "search_deletes": 0,
+      "touched_buckets": 1,
+      "detail": {
+        "apply_contexts": {
+          "command": [
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent/.build/ol-prepare",
+            "apply",
+            "--root",
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent",
+            "--mode",
+            "agent",
+            "--events",
+            "/tmp/e2e-apply.jsonl",
+            "--redirects-dir",
+            "/data/raw/ol_dump_2026-11-30",
+            "--out",
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent/.tmp-apply"
+          ],
+          "seconds": 0.0491,
+          "max_rss_mib": 15.625,
+          "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 0,\n  \"search_rows\": 1,\n  \"seconds\": 0.041,\n  \"stats\": {\n    \"authors_update\": 1,\n    \"events\": 1,\n    \"seconds\": 41\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "seconds": 0.0,
+          "max_rss_mib": 0.0,
+          "ops": 0
+        },
+        "nift_build": {
+          "seconds": 0.019,
+          "max_rss_mib": 15.625,
+          "targets": 1
+        },
+        "search_update": {
+          "seconds": 0.0843,
+          "rows": 1,
+          "deletes": 0
+        }
+      }
+    }
+  },
+  "revert": {
+    "wall_seconds": 0.2201,
+    "report": {
+      "mode": "agent",
+      "events": 1,
+      "seconds": 0.1718,
+      "stages": {
+        "apply_contexts": 0.0412,
+        "tracking_registry": 0.0,
+        "nift_build": 0.0135,
+        "search_update": 0.0781
+      },
+      "stage_rss_mib": {
+        "apply_contexts": 15.5,
+        "tracking_registry": 0.0,
+        "nift_build": 15.5,
+        "search_update": null
+      },
+      "targets": 1,
+      "tracked_ops": 0,
+      "search_rows": 1,
+      "search_deletes": 0,
+      "touched_buckets": 1,
+      "detail": {
+        "apply_contexts": {
+          "command": [
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent/.build/ol-prepare",
+            "apply",
+            "--root",
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent",
+            "--mode",
+            "agent",
+            "--events",
+            "/tmp/e2e-revert.jsonl",
+            "--redirects-dir",
+            "/data/raw/ol_dump_2026-11-30",
+            "--out",
+            "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent/.tmp-apply"
+          ],
+          "seconds": 0.0412,
+          "max_rss_mib": 15.5,
+          "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 0,\n  \"search_rows\": 1,\n  \"seconds\": 0.036,\n  \"stats\": {\n    \"authors_update\": 1,\n    \"events\": 1,\n    \"seconds\": 36\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "seconds": 0.0,
+          "max_rss_mib": 0.0,
+          "ops": 0
+        },
+        "nift_build": {
+          "seconds": 0.0135,
+          "max_rss_mib": 15.5,
+          "targets": 1
+        },
+        "search_update": {
+          "seconds": 0.0781,
+          "rows": 1,
+          "deletes": 0
+        }
+      }
+    }
+  },
+  "marker_absent_after_revert": true,
+  "checks": {
+    "marker_absent_after_revert": true
+  }
+}

@@ -96,6 +96,7 @@ def main():
         if a.mode: cmd += ["--mode", a.mode]
         if a.workers: cmd += ["--workers", str(a.workers)]
         if a.bucket_workers: cmd += ["--bucket-workers", str(a.bucket_workers)]
+        if a.partitions > 1: cmd += ["--partitions", str(a.partitions), "--partition", str(a.partition)]
         stages["prepare"] = run_measured(cmd, "prepare")
     if a.skip_build:
         stages['nift_build'] = {'seconds': 0.0, 'skipped': True}

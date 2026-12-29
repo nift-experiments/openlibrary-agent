@@ -1,0 +1,81 @@
+{
+  "round3_estimate_note": "Five round-3 high-memory hosts and their then-attached volumes from creation to cleanup; excludes earlier G8/highmem probe periods and deleted round-3 volumes; billing-rounded invoice may differ.",
+  "five_hosts": [
+    {
+      "host": "olh3",
+      "linode_id": 115157966,
+      "hours": 11.24,
+      "host_cost": 4.05,
+      "volumes": [
+        [
+          20094963,
+          1024
+        ]
+      ],
+      "volume_cost": 1.58,
+      "total": 5.63
+    },
+    {
+      "host": "olh3b",
+      "linode_id": 115168206,
+      "hours": 8.69,
+      "host_cost": 3.13,
+      "volumes": [
+        [
+          20093677,
+          250
+        ],
+        [
+          20095008,
+          1024
+        ]
+      ],
+      "volume_cost": 1.52,
+      "total": 4.65
+    },
+    {
+      "host": "olh3c",
+      "linode_id": 115168812,
+      "hours": 8.5,
+      "host_cost": 3.06,
+      "volumes": [
+        [
+          20095722,
+          1024
+        ]
+      ],
+      "volume_cost": 1.19,
+      "total": 4.25
+    },
+    {
+      "host": "olh3d",
+      "linode_id": 115183356,
+      "hours": 5.56,
+      "host_cost": 2.0,
+      "volumes": [
+        [
+          20098375,
+          250
+        ]
+      ],
+      "volume_cost": 0.19,
+      "total": 2.19
+    },
+    {
+      "host": "olh3e",
+      "linode_id": 115183361,
+      "hours": 5.56,
+      "host_cost": 2.0,
+      "volumes": [
+        [
+          20098377,
+          250
+        ]
+      ],
+      "volume_cost": 0.19,
+      "total": 2.19
+    }
+  ],
+  "five_total_usd": 18.9,
+  "generated": "2026-12-29T20:18:17Z"
+}

@@ -1,0 +1,44 @@
+{
+  "project": "/mnt/xfs/projects/ol-agent-25m-wa/openlibrary-agent/works-and-authors",
+  "fraction": 0.1,
+  "baseline_meta_bytes": 5972784665,
+  "samples": 180,
+  "cancel": {
+    "wall_s": 510.913,
+    "signal_to_exit_ms": 123092.0,
+    "exit_code": 143,
+    "peak_rss_kib": 12477680,
+    "progress_done": 1643126,
+    "progress_total": 16429977,
+    "summary_completed": 1643122,
+    "summary_remaining": 14786855,
+    "stdout_tail": "\u2819 building 1643126/16429977  10%\r  \u2839 building 1643126/16429977  10%\r  \u2838 building 1643126/16429977  10%\r  \u283c building 1643126/16429977  10%\r  \u2834 building 1643126/16429977  10%\r  \u2826 building 1643126/16429977  10%\r  \u2827 building 1643126/16429977  10%\r  \u2807 building 1643126/16429977  10%\r  \u280f building 1643126/16429977  10%\r  \u280b building 1643126/16429977  10%\r  \u2819 building 1643126/16429977  10%\r  \u2839 building 1643126/16429977  10%\r  \u2838 building 1643126/16429977  10%\r  \u283c building 1643126/16429977  10%\r  \u2834 building 1643126/16429977  10%\r  \u2826 building 1643126/16429977  10%\r  \u2827 building 1643126/16429977  10%\r  \u2807 building 1643126/16429977  10%\r  \u280f building 1643126/16429977  10%\r  \u280b building 1643126/16429977  10%\r  \u2819 building 1643126/16429977  10%\r  \u2839 building 1643126/16429977  10%\r  \u2838 building 1643126/16429977  10%\r  \u283c building 1643126/16429977  10%\r  \u2834 building 1643126/16429977  10%\r  \u2826 building 1643126/16429977  10%\r  \u2827 building 1643126/16429977  10%\r  \u2807 building 1643126/16429977  10%\r  \u280f building 1643126/16429977  10%\rwarning: Cancelling build safely...\r\n\r\n1643122 pages completed.\r\n14786855 pages remaining.\r\n\r\nBuild state saved successfully.\r\nRun nift build to continue.\r\ntime taken: 510.10124 seconds\r\n"
+  },
+  "after_cancel_meta_bytes": 7162222178,
+  "after_cancel_files": {
+    "failed.json": true,
+    ".unfinished": false
+  },
+  "resume": {
+    "wall_s": 3808.352,
+    "rc": 0,
+    "log_tail": "rebuild causes:\n  \u21b3 previous build was interrupted before this page completed \u2192 14786855 files\naffected files: works/023/OL7272023W, works/015/OL7273015W, works/288/OL7273288W, works/230/OL7274230W, works/651/OL7275651W  +14786850 more\n\ud83d\udce6 14786855 files rebuilt successfully\ntime taken: 3807.0323 seconds\n",
+    "peak_rss_kib": 20948144
+  },
+  "after_resume_meta_bytes": 5971822027,
+  "after_resume_files": {
+    "failed.json": false,
+    ".unfinished": false
+  },
+  "noop_after": {
+    "wall_s": 42.331,
+    "rc": 0,
+    "tail": "\u2713 16429977 tracked files are up to date\ntime taken: 42.323943 seconds\n"
+  },
+  "sample_check": {
+    "samples": 180,
+    "changed": 0,
+    "missing": 0,
+    "ok": true
+  }
+}
