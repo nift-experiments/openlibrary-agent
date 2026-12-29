@@ -1,4 +1,4 @@
-$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/records/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]
+$[p := "generated/data/compact/" + page.name + ".json"]$[d := inject(p)]
 <!doctype html>
 <html lang="en">
 <head>

@@ -48,7 +48,11 @@ func newCensusWorker() *censusWorker {
 
 var (
 	redirectMap map[string]string
+	lazyRedirectLookup func(string) (string, bool)
 	deleteSet   map[string]bool
+	deleteHashes map[hash128]struct{}
+	prepRedirectShards map[int]map[string]string
+	prepRedirectRoot string
 	authorKeys  map[string]int32
 	worksKeys   map[string]int32
 )
@@ -57,7 +61,13 @@ func resolveRedirect(key string, maxSteps int) (string, int, bool) {
 	seen := 0
 	cur := key
 	for {
-		nxt, ok := redirectMap[cur]
+		var nxt string
+		var ok bool
+		if lazyRedirectLookup != nil {
+			nxt, ok = lazyRedirectLookup(cur)
+		} else {
+			nxt, ok = redirectMap[cur]
+		}
 		if !ok {
 			return cur, seen, true
 		}
@@ -431,6 +441,17 @@ func censusFamily(rawDir, family string, workers int, keepKeys bool) (map[string
 var authorWorksCounts = map[uint64]int32{}
 var workEditionCounts = map[uint64]int32{}
 var authorWorksCountsMu sync.Mutex
+
+func isDeletedKey(key string) bool {
+	if deleteSet != nil && len(deleteSet) > 0 {
+		if deleteSet[key] { return true }
+	}
+	if deleteHashes != nil {
+		_, ok := deleteHashes[keyHash128(key)]
+		return ok
+	}
+	return false
+}
 
 func keyHash128(s string) hash128 {
 	b := []byte(s)

@@ -2,6 +2,8 @@ package main
 
 import (
 	"bufio"
+	"bytes"
+	"runtime"
 	"compress/gzip"
 	"encoding/json"
 	"flag"
@@ -30,6 +32,8 @@ type prepOpts struct {
 	ReportPath      string
 	Snapshot        string
 	SkipContents    bool
+	IncludeWA       bool
+	IncludeEds      bool
 }
 
 type PreparedStats struct {
@@ -98,7 +102,7 @@ func (o *prepOpts) templateForFamily(family string) string {
 }
 
 func (o *prepOpts) trackedName(family, id string) string {
-	return ctxFamilyForDump(family) + "/" + id
+	return ctxFamilyForDump(family) + "/" + contextShard(id) + "/" + id
 }
 
 func (o *prepOpts) publicURL(family, id string) string {
@@ -161,7 +165,7 @@ func iterRawFamily(rawRoot, family string, fn func(key string, payload []byte, l
 				lines++
 				line = trimLineEnd(line)
 				if len(line) > 0 {
-					if i := strings.IndexByte(string(line), '\t'); i >= 0 {
+					if i := bytes.IndexByte(line, '\t'); i >= 0 {
 						key := string(line[:i])
 						payload := line[i+1:]
 						if e := fn(key, payload, lines); e != nil {
@@ -415,40 +419,163 @@ func partitionEditions(files []string, outDir string) error {
 }
 
 
+
+func prepLazyLookup(key string) (string, bool) {
+	b := hashBucket(key, NBuckets)
+	m, ok := prepRedirectShards[b]
+	if !ok {
+		m = map[string]string{}
+		p := filepath.Join(prepRedirectRoot, "redirect-shards", fmt.Sprintf("b%03d.tsv.gz", b))
+		if f, err := os.Open(p); err == nil {
+			if gz, e := gzip.NewReader(bufio.NewReaderSize(f, 1<<20)); e == nil {
+				r := bufio.NewReaderSize(gz, 1<<20)
+				for {
+					line, err := r.ReadBytes('\n')
+					if len(line) > 0 {
+						line = trimLineEnd(line)
+						parts := strings.SplitN(string(line), "\t", 2)
+						if len(parts) == 2 && parts[0] != parts[1] { m[parts[0]] = parts[1] }
+					}
+					if err != nil { break }
+				}
+				gz.Close()
+			}
+			f.Close()
+		}
+		prepRedirectShards[b] = m
+	}
+	v, ok := m[key]
+	return v, ok
+}
+
 func loadPrepareRedirects(root, rawDir string) error {
 	p := filepath.Join(root, "shared", "generated", "redirects.tsv.gz")
 	if st, err := os.Stat(p); err == nil && st.Size() > 100 {
+		shared := filepath.Join(root, "shared", "generated")
+		if err := writeRedirectShardsFromCache(shared); err != nil { return err }
 		redirectMap = map[string]string{}
-		f, err := os.Open(p)
-		if err != nil { return err }
-		gz, err := gzip.NewReader(bufio.NewReaderSize(f, 1<<20))
-		if err != nil { f.Close(); return err }
-		r := bufio.NewReaderSize(gz, 1<<20)
-		for {
-			line, err := r.ReadBytes('\n')
-			if len(line) > 0 {
-				line = trimLineEnd(line)
-				parts := strings.SplitN(string(line), "\t", 2)
-				if len(parts) == 2 && parts[0] != parts[1] {
-					redirectMap[parts[0]] = parts[1]
-				}
-			}
-			if err != nil { break }
-		}
-		gz.Close(); f.Close()
+		prepRedirectRoot = shared
+		prepRedirectShards = map[int]map[string]string{}
+		lazyRedirectLookup = prepLazyLookup
 		deleteSet = map[string]bool{}
+		deleteHashes = nil
+		cachePath := filepath.Join(root, "shared", "generated", "deletes-hashes.bin")
+		if b, err := os.ReadFile(cachePath); err == nil && len(b)%16 == 0 && len(b) > 0 {
+			deleteHashes = make(map[hash128]struct{}, len(b)/16)
+			for i := 0; i+16 <= len(b); i += 16 {
+				var h hash128
+				h.a = uint64(b[i])<<56 | uint64(b[i+1])<<48 | uint64(b[i+2])<<40 | uint64(b[i+3])<<32 |
+					uint64(b[i+4])<<24 | uint64(b[i+5])<<16 | uint64(b[i+6])<<8 | uint64(b[i+7])
+				h.b = uint64(b[i+8])<<56 | uint64(b[i+9])<<48 | uint64(b[i+10])<<40 | uint64(b[i+11])<<32 |
+					uint64(b[i+12])<<24 | uint64(b[i+13])<<16 | uint64(b[i+14])<<8 | uint64(b[i+15])
+				deleteHashes[h] = struct{}{}
+			}
+			return nil
+		}
 		delPath := filepath.Join(rawDir, fmt.Sprintf("ol_dump_deletes_%s.txt.gz", SnapshotDate))
 		if _, err := os.Stat(delPath); err == nil {
+			deleteHashes = map[hash128]struct{}{}
+			buf := bytes.NewBuffer(make([]byte, 0, 1<<20))
 			_, err = iterTSV(delPath, func(key string, payload []byte, line int64) error {
-				deleteSet[key] = true
+				h := keyHash128(key)
+				deleteHashes[h] = struct{}{}
+				var raw [16]byte
+				raw[0] = byte(h.a >> 56); raw[1] = byte(h.a >> 48); raw[2] = byte(h.a >> 40); raw[3] = byte(h.a >> 32)
+				raw[4] = byte(h.a >> 24); raw[5] = byte(h.a >> 16); raw[6] = byte(h.a >> 8); raw[7] = byte(h.a)
+				raw[8] = byte(h.b >> 56); raw[9] = byte(h.b >> 48); raw[10] = byte(h.b >> 40); raw[11] = byte(h.b >> 32)
+				raw[12] = byte(h.b >> 24); raw[13] = byte(h.b >> 16); raw[14] = byte(h.b >> 8); raw[15] = byte(h.b)
+				buf.Write(raw[:])
 				return nil
 			})
 			if err != nil { return err }
+			_ = writeFile(cachePath, buf.Bytes())
 		}
 		return nil
 	}
 	_, _, err := loadRedirectsAndDeletes(rawDir)
 	return err
+}
+
+
+// bucketSink routes complete TSV lines from ingest workers into 256 bucket
+// files without an intermediate worker-file partition pass.
+type bucketSink struct {
+	dir  string
+	ch   []chan []byte
+	wg   sync.WaitGroup
+	mu   sync.Mutex
+	first error
+}
+
+func newBucketSink(dir string) (*bucketSink, error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	s := &bucketSink{dir: dir, ch: make([]chan []byte, NBuckets)}
+	for b := 0; b < NBuckets; b++ {
+		ch := make(chan []byte, 128)
+		s.ch[b] = ch
+		s.wg.Add(1)
+		go func(b int, ch chan []byte) {
+			defer s.wg.Done()
+			f, err := os.Create(filepath.Join(s.dir, fmt.Sprintf("b%03d.tsv", b)))
+			if err != nil {
+				s.mu.Lock()
+				if s.first == nil { s.first = err }
+				s.mu.Unlock()
+				for range ch { }
+				return
+			}
+			bw := bufio.NewWriterSize(f, 256<<10)
+			for line := range ch {
+				if _, err := bw.Write(line); err != nil {
+					s.mu.Lock()
+					if s.first == nil { s.first = err }
+					s.mu.Unlock()
+				}
+			}
+			if err := bw.Flush(); err != nil {
+				s.mu.Lock()
+				if s.first == nil { s.first = err }
+				s.mu.Unlock()
+			}
+			if err := f.Close(); err != nil {
+				s.mu.Lock()
+				if s.first == nil { s.first = err }
+				s.mu.Unlock()
+			}
+		}(b, ch)
+	}
+	return s, nil
+}
+
+func (s *bucketSink) sendRecord(b int, key string, payload []byte) {
+	if b < 0 || b >= NBuckets { return }
+	line := make([]byte, len(key)+1+len(payload)+1)
+	n := copy(line, key)
+	line[n] = '\t'; n++
+	n += copy(line[n:], payload)
+	line[n] = '\n'
+	s.ch[b] <- line
+}
+
+func (s *bucketSink) sendFields(b int, fields ...string) {
+	if b < 0 || b >= NBuckets { return }
+	total := 1
+	for _, f := range fields { total += len(f) + 1 }
+	line := make([]byte, 0, total)
+	for i, f := range fields {
+		if i > 0 { line = append(line, '\t') }
+		line = append(line, f...)
+	}
+	line = append(line, '\n')
+	s.ch[b] <- line
+}
+
+func (s *bucketSink) close() error {
+	for _, ch := range s.ch { close(ch) }
+	s.wg.Wait()
+	return s.first
 }
 
 func runPrepare(args []string) error {
@@ -461,13 +588,24 @@ func runPrepare(args []string) error {
 	bucketWorkers := fs.Int("bucket-workers", 4, "parallel bucket processing workers")
 	keepTmp := fs.Bool("keep-tmp", false, "keep temporary bucket files")
 	report := fs.String("report", "", "write JSON report here")
+	projectsFlag := fs.String("projects", "both", "both, works-and-authors or editions")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	includeWA, includeEds := true, true
+	switch *projectsFlag {
+	case "both", "":
+	case "works-and-authors":
+		includeEds = false
+	case "editions":
+		includeWA = false
+	default:
+		return fmt.Errorf("projects must be both, works-and-authors or editions")
 	}
 	if *mode != "faithful" && *mode != "agent" {
 		return fmt.Errorf("mode must be faithful or agent")
 	}
-	o := &prepOpts{Root: *root, Mode: *mode, Raw: *raw, RedirectsDir: *redirDir, Workers: workerCount(*workers), BucketWorkers: *bucketWorkers, KeepTmp: *keepTmp, Snapshot: SnapshotDate, ReportPath: *report}
+	o := &prepOpts{Root: *root, Mode: *mode, Raw: *raw, RedirectsDir: *redirDir, Workers: workerCount(*workers), BucketWorkers: *bucketWorkers, KeepTmp: *keepTmp, Snapshot: SnapshotDate, ReportPath: *report, IncludeWA: includeWA, IncludeEds: includeEds}
 	if o.BucketWorkers < 1 {
 		o.BucketWorkers = 1
 	}
@@ -480,9 +618,11 @@ func runPrepare(args []string) error {
 	fmt.Fprintf(os.Stderr, "[prepare] root=%s mode=%s raw=%s workers=%d bucket-workers=%d\n", o.Root, o.Mode, o.Raw, o.Workers, o.BucketWorkers)
 
 	// Load redirects/deletes from cache when available, else snapshot dumps.
+	tLoad := time.Now()
 	if err := loadPrepareRedirects(o.Root, o.RedirectsDir); err != nil {
 		return err
 	}
+	fmt.Fprintf(os.Stderr, "[prepare] snapshot redirect/delete maps loaded (%.2fs)\n", time.Since(tLoad).Seconds())
 	// Fresh prepare state.
 	for _, p := range []string{o.TmpDir} {
 		if err := os.RemoveAll(p); err != nil {
@@ -508,7 +648,7 @@ func runPrepare(args []string) error {
 	// snapshot; it is independent of subset/mode and expensive to recompress.
 	if entries, err := os.ReadDir(sharedGen); err == nil {
 		for _, ent := range entries {
-			if ent.Name() == "redirects.tsv.gz" {
+			if ent.Name() == "redirects.tsv.gz" || ent.Name() == "deletes-hashes.bin" || ent.Name() == "redirect-shards" {
 				continue
 			}
 			if err := os.RemoveAll(filepath.Join(sharedGen, ent.Name())); err != nil {
@@ -530,9 +670,13 @@ func runPrepare(args []string) error {
 	var authorRaw atomic.Int64
 	var authorSkippedRedirect, authorSkippedDelete atomic.Int64
 	{
-		wfs, err := newWorkerFileSet(filepath.Join(o.TmpDir, "authors-w"), "authors", ".tsv")
-		if err != nil {
-			return err
+		var authSink *bucketSink
+		if o.IncludeWA {
+			var err error
+			authSink, err = newBucketSink(filepath.Join(o.TmpDir, "authors"))
+			if err != nil {
+				return err
+			}
 		}
 		chans := make([]chan *lineRecord, o.Workers)
 		var wg sync.WaitGroup
@@ -541,7 +685,6 @@ func runPrepare(args []string) error {
 			wg.Add(1)
 			go func(wi int) {
 				defer wg.Done()
-				bw, _ := wfs.writer(wi)
 				localNames := map[string]string{}
 				var locRedirect, locDelete int64
 				for lr := range chans[wi] {
@@ -553,7 +696,7 @@ func runPrepare(args []string) error {
 						locRedirect++
 						continue
 					}
-					if deleteSet[key] {
+					if isDeletedKey(key) {
 						locDelete++
 						continue
 					}
@@ -566,7 +709,9 @@ func runPrepare(args []string) error {
 						name = idOfKey(key)
 					}
 					localNames[key] = name
-					writeLine(bw, key, string(lr.line))
+					if authSink != nil {
+						authSink.sendRecord(hashBucket(key, NBuckets), key, lr.line)
+					}
 				}
 				authorNamesMu.Lock()
 				for k, v := range localNames {
@@ -593,11 +738,10 @@ func runPrepare(args []string) error {
 		if err != nil {
 			return err
 		}
-		if err := wfs.close(); err != nil {
-			return err
-		}
-		if err := partitionByKey(wfs.paths(), filepath.Join(o.TmpDir, "authors"), 0, o.Workers); err != nil {
-			return err
+		if authSink != nil {
+			if err := authSink.close(); err != nil {
+				return err
+			}
 		}
 	}
 	stats.AuthorsRaw = authorRaw.Load()
@@ -613,13 +757,18 @@ func runPrepare(args []string) error {
 	var workSkippedRedirect, workSkippedDelete, workMissingAuthor atomic.Int64
 	var workRelCount atomic.Int64
 	{
-		wfs, err := newWorkerFileSet(filepath.Join(o.TmpDir, "works-w"), "works", ".tsv")
+		workSink, err := newBucketSink(filepath.Join(o.TmpDir, "works"))
 		if err != nil {
 			return err
 		}
-		rfs, err := newWorkerFileSet(filepath.Join(o.TmpDir, "rels-w"), "author_works", ".tsv")
-		if err != nil {
-			return err
+		var awSink *bucketSink
+		if o.IncludeWA {
+			var err error
+			awSink, err = newBucketSink(filepath.Join(o.TmpDir, "author_works"))
+			if err != nil {
+				workSink.close()
+				return err
+			}
 		}
 		chans := make([]chan *lineRecord, o.Workers)
 		var wg sync.WaitGroup
@@ -628,8 +777,6 @@ func runPrepare(args []string) error {
 			wg.Add(1)
 			go func(wi int) {
 				defer wg.Done()
-				bw, _ := wfs.writer(wi)
-				rw, _ := rfs.writer(wi)
 				var locRedirect, locDelete, locMissing, locRel int64
 				for lr := range chans[wi] {
 					key := lr.key
@@ -640,7 +787,7 @@ func runPrepare(args []string) error {
 						locRedirect++
 						continue
 					}
-					if deleteSet[key] {
+					if isDeletedKey(key) {
 						locDelete++
 						continue
 					}
@@ -648,7 +795,7 @@ func runPrepare(args []string) error {
 					if err != nil {
 						continue
 					}
-					writeLine(bw, key, string(lr.line))
+					workSink.sendRecord(hashBucket(key, NBuckets), key, lr.line)
 					title := firstString(r, "title")
 					year := extractYear(firstString(r, "first_publish_date"))
 					arefs := extractAuthors(r)
@@ -668,7 +815,9 @@ func runPrepare(args []string) error {
 						}
 						seen[canon] = true
 						titleJSON, _ := json.Marshal(title)
-						writeLine(rw, canon, key, string(titleJSON), year)
+						if awSink != nil {
+							awSink.sendFields(hashBucket(canon, NBuckets), canon, key, string(titleJSON), year)
+						}
 						if exists {
 							locRel++
 						}
@@ -694,17 +843,13 @@ func runPrepare(args []string) error {
 		if err != nil {
 			return err
 		}
-		if err := wfs.close(); err != nil {
+		if err := workSink.close(); err != nil {
 			return err
 		}
-		if err := rfs.close(); err != nil {
-			return err
-		}
-		if err := partitionByKey(wfs.paths(), filepath.Join(o.TmpDir, "works"), 0, o.Workers); err != nil {
-			return err
-		}
-		if err := partitionByKey(rfs.paths(), filepath.Join(o.TmpDir, "author_works"), 0, o.Workers); err != nil {
-			return err
+		if awSink != nil {
+			if err := awSink.close(); err != nil {
+				return err
+			}
 		}
 		stats.AuthorWorksLinks = workRelCount.Load()
 	}
@@ -721,17 +866,23 @@ func runPrepare(args []string) error {
 	var edSkippedRedirect, edSkippedDelete, edMissingWork, edMissingAuthor atomic.Int64
 	var workEdLinks, edAuthorLinks atomic.Int64
 	{
-		wfs, err := newWorkerFileSet(filepath.Join(o.TmpDir, "editions-w"), "editions", ".tsv")
+		edSink, err := newBucketSink(filepath.Join(o.TmpDir, "editions"))
 		if err != nil {
 			return err
 		}
-		wfsWe, err := newWorkerFileSet(filepath.Join(o.TmpDir, "rels-w"), "work_editions", ".tsv")
-		if err != nil {
-			return err
-		}
-		wfsAe, err := newWorkerFileSet(filepath.Join(o.TmpDir, "rels-w"), "author_editions", ".tsv")
-		if err != nil {
-			return err
+		var weSink, aeSink *bucketSink
+		if o.IncludeEds {
+			var err error
+			weSink, err = newBucketSink(filepath.Join(o.TmpDir, "work_editions"))
+			if err != nil {
+				edSink.close()
+				return err
+			}
+			aeSink, err = newBucketSink(filepath.Join(o.TmpDir, "author_editions"))
+			if err != nil {
+				edSink.close(); weSink.close()
+				return err
+			}
 		}
 		chans := make([]chan *lineRecord, o.Workers)
 		var wg sync.WaitGroup
@@ -740,9 +891,6 @@ func runPrepare(args []string) error {
 			wg.Add(1)
 			go func(wi int) {
 				defer wg.Done()
-				bw, _ := wfs.writer(wi)
-				bwe, _ := wfsWe.writer(wi)
-				bwa, _ := wfsAe.writer(wi)
 				var locRedirect, locDelete, locMissW, locMissA, locWE, locAE int64
 				for lr := range chans[wi] {
 					key := lr.key
@@ -753,7 +901,7 @@ func runPrepare(args []string) error {
 						locRedirect++
 						continue
 					}
-					if deleteSet[key] {
+					if isDeletedKey(key) {
 						locDelete++
 						continue
 					}
@@ -777,22 +925,27 @@ func runPrepare(args []string) error {
 						}
 						seenW[canon] = true
 						canonWorks = append(canonWorks, canon)
-						writeLine(bwe, canon, key)
+						if weSink != nil {
+							weSink.sendFields(hashBucket(canon, NBuckets), canon, key)
+						}
 						locWE++
 					}
 					primary := ""
-					otherBuckets := []string{}
 					if len(canonWorks) > 0 {
 						primary = canonWorks[0]
-						for _, w := range canonWorks[1:] {
-							otherBuckets = append(otherBuckets, strconv.Itoa(hashBucket(w, NBuckets)))
-						}
 					}
 					b := hashBucket(key, NBuckets)
 					if primary != "" {
 						b = hashBucket(primary, NBuckets)
 					}
-					writeLine(bw, strconv.Itoa(b), strings.Join(otherBuckets, ","), key, string(lr.line))
+					edSink.sendRecord(b, key, lr.line)
+					if len(canonWorks) > 1 {
+						for _, w := range canonWorks[1:] {
+							if ob := hashBucket(w, NBuckets); ob != b {
+								edSink.sendRecord(ob, key, lr.line)
+							}
+						}
+					}
 					arefs := extractAuthors(r)
 					seenA := map[string]bool{}
 					for _, aref := range arefs {
@@ -809,7 +962,9 @@ func runPrepare(args []string) error {
 							continue
 						}
 						seenA[canon] = true
-						writeLine(bwa, canon, key)
+						if aeSink != nil {
+							aeSink.sendFields(hashBucket(canon, NBuckets), canon, key)
+						}
 						if exists {
 							locAE++
 						}
@@ -837,19 +992,18 @@ func runPrepare(args []string) error {
 		if err != nil {
 			return err
 		}
-		for _, ws := range []*workerFileSet{wfs, wfsWe, wfsAe} {
-			if err := ws.close(); err != nil {
+		if err := edSink.close(); err != nil {
+			return err
+		}
+		if weSink != nil {
+			if err := weSink.close(); err != nil {
 				return err
 			}
 		}
-		if err := partitionEditions(wfs.paths(), filepath.Join(o.TmpDir, "editions")); err != nil {
-			return err
-		}
-		if err := partitionByKey(wfsWe.paths(), filepath.Join(o.TmpDir, "work_editions"), 0, o.Workers); err != nil {
-			return err
-		}
-		if err := partitionByKey(wfsAe.paths(), filepath.Join(o.TmpDir, "author_editions"), 0, o.Workers); err != nil {
-			return err
+		if aeSink != nil {
+			if err := aeSink.close(); err != nil {
+				return err
+			}
 		}
 	}
 	stats.EditionsRaw = edRaw.Load()
@@ -872,8 +1026,10 @@ func runPrepare(args []string) error {
 	fmt.Fprintf(os.Stderr, "[prepare] work/edition buckets done (%.1fs)\n", time.Since(st).Seconds())
 
 	st = time.Now()
-	if err := ctx.processAuthorBuckets(); err != nil {
-		return err
+	if o.IncludeWA {
+		if err := ctx.processAuthorBuckets(); err != nil {
+			return err
+		}
 	}
 	stats.Seconds["author_buckets"] = round3(time.Since(st).Seconds())
 	fmt.Fprintf(os.Stderr, "[prepare] author buckets done (%.1fs)\n", time.Since(st).Seconds())
@@ -890,21 +1046,28 @@ func runPrepare(args []string) error {
 	stats.Seconds["total"] = round3(time.Since(t0).Seconds())
 
 	// write indexes as gzipped TSV shards (explicit dependency relationships)
-	if err := compressIndexDir(filepath.Join(o.TmpDir, "author_works"), filepath.Join(sharedGen, "index", "author_works")); err != nil {
-		return err
+	if o.IncludeWA {
+		if err := compressIndexDir(filepath.Join(o.TmpDir, "author_works"), filepath.Join(sharedGen, "index", "author_works")); err != nil {
+			return err
+		}
 	}
-	if err := compressIndexDir(filepath.Join(o.TmpDir, "author_editions"), filepath.Join(sharedGen, "index", "author_editions")); err != nil {
-		return err
+	if o.IncludeEds {
+		if err := compressIndexDir(filepath.Join(o.TmpDir, "author_editions"), filepath.Join(sharedGen, "index", "author_editions")); err != nil {
+			return err
+		}
+		if err := compressIndexDir(filepath.Join(o.TmpDir, "work_editions"), filepath.Join(sharedGen, "index", "work_editions")); err != nil {
+			return err
+		}
 	}
-	if err := compressIndexDir(filepath.Join(o.TmpDir, "work_editions"), filepath.Join(sharedGen, "index", "work_editions")); err != nil {
-		return err
-	}
-	// redirects map for the unified serving layer (cached per snapshot)
+	// redirects map and sharded lookup index for serving and incremental apply
 	rmPath := filepath.Join(sharedGen, "redirects.tsv.gz")
 	if st, err := os.Stat(rmPath); err != nil || st.Size() < 100 {
 		if err := writeRedirectsMap(sharedGen); err != nil {
 			return err
 		}
+	}
+	if err := writeRedirectShardsFromCache(sharedGen); err != nil {
+		return err
 	}
 	reportBytes, _ := json.MarshalIndent(stats, "", "  ")
 	reportBytes = append(reportBytes, '\n')
@@ -930,30 +1093,45 @@ func compressIndexDir(srcDir, dstDir string) error {
 	if err != nil {
 		return nil
 	}
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".tsv") {
-			continue
-		}
-		in, err := os.Open(filepath.Join(srcDir, e.Name()))
-		if err != nil {
-			return err
-		}
-		outp := filepath.Join(dstDir, strings.TrimSuffix(e.Name(), ".tsv")+".tsv.gz")
-		out, err := os.Create(outp)
-		if err != nil {
-			in.Close()
-			return err
-		}
-		gz, _ := gzip.NewWriterLevel(out, gzip.BestSpeed)
-		_, cerr := copyBuffered(gz, in)
-		gz.Close()
-		out.Close()
-		in.Close()
-		if cerr != nil {
-			return cerr
-		}
+	jobs := make(chan string)
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	var firstErr error
+	nw := runtime.NumCPU()
+	if nw > 16 { nw = 16 }
+	if nw < 1 { nw = 1 }
+	for i := 0; i < nw; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for name := range jobs {
+				in, err := os.Open(filepath.Join(srcDir, name))
+				if err != nil {
+					mu.Lock(); if firstErr == nil { firstErr = err }; mu.Unlock()
+					continue
+				}
+				outp := filepath.Join(dstDir, strings.TrimSuffix(name, ".tsv")+".tsv.gz")
+				out, err := os.Create(outp)
+				if err != nil {
+					in.Close(); mu.Lock(); if firstErr == nil { firstErr = err }; mu.Unlock()
+					continue
+				}
+				gz, _ := gzip.NewWriterLevel(out, gzip.BestSpeed)
+				_, cerr := copyBuffered(gz, in)
+				gz.Close(); out.Close(); in.Close()
+				if cerr != nil {
+					mu.Lock(); if firstErr == nil { firstErr = cerr }; mu.Unlock()
+				}
+			}
+		}()
 	}
-	return nil
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".tsv") { continue }
+		jobs <- e.Name()
+	}
+	close(jobs)
+	wg.Wait()
+	return firstErr
 }
 
 func copyBuffered(dst *gzip.Writer, src *os.File) (int64, error) {

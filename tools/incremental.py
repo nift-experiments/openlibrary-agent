@@ -160,13 +160,17 @@ def main():
         shards = manifest["shards"]
         root = ROOT / "shared" / "generated" / "search"
         ops = {}
+        def search_shard_for(fam, rid, bucket_hint=None):
+            if bucket_hint is not None:
+                return int(bucket_hint) % shards
+            return sl.shard_for_key("/" + fam + "/" + rid, shards)
         for d in search_deletes:
             fam = d["family"]; rid = d["id"]
-            s = sl.shard_for_key("/" + fam + "/" + rid, shards)
+            s = search_shard_for(fam, rid, d.get("bucket", d.get("route_bucket")))
             ops.setdefault((fam, s), {"del": [], "ins": []})["del"].append(rid)
         for row in search_rows:
             fam = row["family"]; rid = row["id"]
-            s = sl.shard_for_key("/" + fam + "/" + rid, shards)
+            s = search_shard_for(fam, rid, row.get("route_bucket"))
             ops.setdefault((fam, s), {"del": [], "ins": []})
             ops[(fam, s)]["ins"].append(row)
         for (fam, s), group in ops.items():

@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Build sharded SQLite FTS5 search indexes from prepared search source."""
+"""Build sharded SQLite FTS5 search indexes in parallel from prepared source shards.
+
+Source files are partitioned by preparation bucket b (000..255). The search
+shard for every row in a source file is b % shards, matching the incremental
+routing used by apply/incremental (works/authors by key bucket; editions by
+primary-work bucket). Each shard database is built independently in a worker
+process with bulk SQLite pragmas.
+"""
 from __future__ import annotations
-import argparse, gzip, json, os, sys, time
+import argparse, concurrent.futures, gzip, json, os, re, shutil, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,65 +20,78 @@ FAMILIES = {
     "authors": ROOT / "works-and-authors" / "generated" / "search" / "authors",
     "books": ROOT / "editions" / "generated" / "search" / "books",
 }
-FAMILY_KEY = {"works": "works", "authors": "authors", "books": "books"}
+BUCKET_RE = re.compile(r"b(\d{3})\.jsonl\.gz$")
+
+
+def _build_task(args):
+    out, fam, shard, files, shards = args
+    p = sl.db_path(Path(out), fam, shard)
+    if p.exists():
+        p.unlink()
+    c = sl.init_db(p, bulk=True)
+    next_rid = 0
+    total = 0
+    cur = c.cursor()
+    cur.executemany("INSERT OR REPLACE INTO meta VALUES (?,?)", [("shard", str(shard)), ("family", fam)])
+    for fp in files:
+        with gzip.open(fp, "rt", encoding="utf-8") as f:
+            buf = []
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                buf.append(json.loads(line))
+                if len(buf) >= 4000:
+                    n, next_rid = sl.bulk_insert_rows(c, buf, next_rid, batch=4000)
+                    total += n
+                    buf = []
+            if buf:
+                n, next_rid = sl.bulk_insert_rows(c, buf, next_rid, batch=4000)
+                total += n
+    c.commit()
+    c.execute("PRAGMA optimize")
+    c.close()
+    return fam, shard, total
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shards", type=int, default=int(os.environ.get("OPENLIBRARY_SEARCH_SHARDS", "8")))
     ap.add_argument("--out", default="")
+    ap.add_argument("--workers", type=int, default=0)
     a = ap.parse_args()
+    if 256 % a.shards != 0 or a.shards < 1:
+        raise SystemExit("--shards must divide 256 (e.g. 8, 16, 32)")
     out = Path(a.out) if a.out else ROOT / "shared" / "generated" / "search"
-    if out.exists():
-        for p in out.glob("*.sqlite*"):
-            p.unlink()
     out.mkdir(parents=True, exist_ok=True)
+    for p in out.glob("*.sqlite*"):
+        p.unlink()
     t0 = time.perf_counter()
-    conns = {}
-    counts = {}
-    for fam in FAMILIES:
-        for s in range(a.shards):
-            p = sl.db_path(out, fam, s)
-            conns[(fam, s)] = sl.init_db(p)
-            counts[(fam, s)] = 0
-    fam_totals = {f: 0 for f in FAMILIES}
+    tasks = []
     for fam, src in FAMILIES.items():
+        groups = {s: [] for s in range(a.shards)}
         files = sorted(src.glob("b*.jsonl.gz")) if src.exists() else []
-        if not files:
-            continue
-        ft = time.perf_counter()
         for fp in files:
-            with gzip.open(fp, "rt", encoding="utf-8") as f:
-                bufs = {}
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    row = json.loads(line)
-                    key = "/" + fam + "/" + row.get("id", "")
-                    s = sl.shard_for_key(key, a.shards)
-                    bufs.setdefault(s, []).append(row)
-                    if len(bufs[s]) >= 2000:
-                        counts[(fam, s)] += sl.insert_rows(conns[(fam, s)], bufs[s])
-                        fam_totals[fam] += len(bufs[s])
-                        bufs[s] = []
-                for s, buf in bufs.items():
-                    if buf:
-                        counts[(fam, s)] += sl.insert_rows(conns[(fam, s)], buf)
-                        fam_totals[fam] += len(buf)
-        print(f"[search] {fam}: {fam_totals[fam]} rows in {time.perf_counter()-ft:.1f}s", flush=True)
-    for (fam, s), c in conns.items():
-        c.execute("INSERT OR REPLACE INTO meta VALUES ('shard', ?)", (str(s),))
-        c.execute("INSERT OR REPLACE INTO meta VALUES ('family', ?)", (fam,))
-        c.commit()
-        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        c.close()
-    manifest = {"shards": a.shards, "families": fam_totals,
-                "counts": {f"{k[0]}-{k[1]:03d}": v for k, v in counts.items()},
-                "seconds": round(time.perf_counter() - t0, 3),
+            m = BUCKET_RE.search(fp.name)
+            if not m:
+                continue
+            b = int(m.group(1))
+            groups[b % a.shards].append(str(fp))
+        for s in range(a.shards):
+            tasks.append((str(out), fam, s, groups[s], a.shards))
+    workers = a.workers or min(len(tasks), max(1, os.cpu_count() or 1))
+    workers = max(1, min(workers, len(tasks)))
+    counts = {}
+    fam_totals = {f: 0 for f in FAMILIES}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+        for fam, shard, n in ex.map(_build_task, tasks):
+            counts[f"{fam}-{shard:03d}"] = n
+            fam_totals[fam] += n
+    manifest = {"shards": a.shards, "families": fam_totals, "counts": counts,
+                "workers": workers, "seconds": round(time.perf_counter() - t0, 3),
                 "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(json.dumps({"families": fam_totals, "seconds": manifest["seconds"]}, indent=2))
+    print(json.dumps({"families": fam_totals, "workers": workers, "seconds": manifest["seconds"]}, indent=2))
 
 
 if __name__ == "__main__":

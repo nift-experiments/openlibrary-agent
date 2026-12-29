@@ -296,72 +296,68 @@ func (bc *bucketContext) processWorkEditionBucket(b int, worksProj, edsProj stri
 	if len(works) == 0 && len(primaryEditions) == 0 {
 		return nil
 	}
-	worksBW, err := newBucketWriters(o, worksProj, o.TmpDir, []string{FamilyWorks})
-	if err != nil {
-		return err
+	var worksBW, edsBW *bucketWriters
+	var werr error
+	if o.IncludeWA {
+		worksBW, werr = newBucketWriters(o, worksProj, o.TmpDir, []string{FamilyWorks})
+		if werr != nil { return werr }
+		defer worksBW.close()
 	}
-	edsBW, err := newBucketWriters(o, edsProj, o.TmpDir, []string{FamilyEds})
-	if err != nil {
-		worksBW.close()
-		return err
+	if o.IncludeEds {
+		edsBW, werr = newBucketWriters(o, edsProj, o.TmpDir, []string{FamilyEds})
+		if werr != nil { return werr }
+		defer edsBW.close()
 	}
-	defer worksBW.close()
-	defer edsBW.close()
 	needWorks := false
-	for _, w := range works {
-		if w != nil {
-			needWorks = true
-			break
-		}
+	for _, w := range works { if w != nil { needWorks = true; break } }
+	if o.IncludeWA && needWorks {
+		if err := worksBW.openFamily(FamilyWorks, b); err != nil { return err }
 	}
-	if needWorks {
-		if err := worksBW.openFamily(FamilyWorks, b); err != nil {
-			return err
-		}
+	if o.IncludeEds && len(primaryEditions) > 0 {
+		if err := edsBW.openFamily(FamilyEds, b); err != nil { return err }
 	}
-	if len(primaryEditions) > 0 {
-		if err := edsBW.openFamily(FamilyEds, b); err != nil {
-			return err
-		}
-	}
-	sort.Slice(works, func(i, j int) bool { return works[i].ID < works[j].ID })
-	for _, wp := range works {
-		eds := editionsByWork[wp.Key]
-		sort.Slice(eds, func(i, j int) bool { return textOf(eds[i]["id"]) < textOf(eds[j]["id"]) })
-		w := &WorkEntry{Key: wp.Key, ID: wp.ID, Title: wp.Title, Subtitle: firstString(wp.Raw, "subtitle"), Authors: authorRefsNormalized(wp.Raw, bc.authorNames), Raw: wp.Raw}
-		w.Year = extractYear(firstString(wp.Raw, "first_publish_date"))
-		var ctx map[string]any
-		if o.Mode == "agent" {
-			ctx = buildWorkAgent(w, eds, bc.authorNames)
-		} else {
-			ctx = buildWorkFaithful(w, eds, bc.authorNames)
-		}
-		search := buildSearchRow(FamilyWorks, w.ID, o.publicURL(FamilyWorks, w.ID), w.Raw, w.Authors, nil, eds)
-		if err := worksBW.writeRecord(o, FamilyWorks, w.ID, ctx, search, normalizeDateValue(w.Raw["last_modified"])); err != nil {
-			return err
-		}
-		bc.worksPrepared.Add(1)
-	}
-	// Build work lookup by key for editions.
+	// Build work lookup by key for editions and (if included) work pages.
 	weLookup := map[string]*WorkEntry{}
 	for _, wp := range works {
 		weLookup[wp.Key] = &WorkEntry{Key: wp.Key, ID: wp.ID, Title: wp.Title, Subtitle: firstString(wp.Raw, "subtitle"), Raw: wp.Raw}
 	}
-	sort.Slice(primaryEditions, func(i, j int) bool { return primaryEditions[i].ID < primaryEditions[j].ID })
-	for _, e := range primaryEditions {
-		var ctx map[string]any
-		if o.Mode == "agent" {
-			ctx = buildEditionAgent(e, weLookup, bc.authorNames)
-		} else {
-			ctx = buildEditionFaithful(e, weLookup, bc.authorNames)
+	sort.Slice(works, func(i, j int) bool { return works[i].ID < works[j].ID })
+	if o.IncludeWA {
+		for _, wp := range works {
+			eds := editionsByWork[wp.Key]
+			sort.Slice(eds, func(i, j int) bool { return textOf(eds[i]["id"]) < textOf(eds[j]["id"]) })
+			w := &WorkEntry{Key: wp.Key, ID: wp.ID, Title: wp.Title, Subtitle: firstString(wp.Raw, "subtitle"), Authors: authorRefsNormalized(wp.Raw, bc.authorNames), Raw: wp.Raw}
+			w.Year = extractYear(firstString(wp.Raw, "first_publish_date"))
+			var ctx map[string]any
+			if o.Mode == "agent" {
+				ctx = buildWorkAgent(w, eds, bc.authorNames)
+			} else {
+				ctx = buildWorkFaithful(w, eds, bc.authorNames)
+			}
+			search := buildSearchRow(FamilyWorks, w.ID, o.publicURL(FamilyWorks, w.ID), w.Raw, w.Authors, nil, eds)
+			if err := worksBW.writeRecord(o, FamilyWorks, w.ID, ctx, search, normalizeDateValue(w.Raw["last_modified"])); err != nil {
+				return err
+			}
+			bc.worksPrepared.Add(1)
 		}
-		authors := authorRefsNormalized(e.Raw, bc.authorNames)
-		worksN := workRefsNormalized(e.Raw, weLookup)
-		search := buildSearchRow(FamilyEds, e.ID, o.publicURL(FamilyEds, e.ID), e.Raw, authors, worksN, nil)
-		if err := edsBW.writeRecord(o, FamilyEds, e.ID, ctx, search, normalizeDateValue(e.Raw["last_modified"])); err != nil {
-			return err
+	}
+	if o.IncludeEds {
+		sort.Slice(primaryEditions, func(i, j int) bool { return primaryEditions[i].ID < primaryEditions[j].ID })
+		for _, e := range primaryEditions {
+			var ctx map[string]any
+			if o.Mode == "agent" {
+				ctx = buildEditionAgent(e, weLookup, bc.authorNames)
+			} else {
+				ctx = buildEditionFaithful(e, weLookup, bc.authorNames)
+			}
+			authors := authorRefsNormalized(e.Raw, bc.authorNames)
+			worksN := workRefsNormalized(e.Raw, weLookup)
+			search := buildSearchRow(FamilyEds, e.ID, o.publicURL(FamilyEds, e.ID), e.Raw, authors, worksN, nil)
+			if err := edsBW.writeRecord(o, FamilyEds, e.ID, ctx, search, normalizeDateValue(e.Raw["last_modified"])); err != nil {
+				return err
+			}
+			bc.editionsPrepared.Add(1)
 		}
-		bc.editionsPrepared.Add(1)
 	}
 	return nil
 }
@@ -601,13 +597,14 @@ func (bc *bucketContext) finalize() error {
 		}
 		// Write to both projects: works pages into works-and-authors, books into editions.
 		proj := "works-and-authors"
-		if name == "books" {
-			proj = "editions"
-		}
+		if name == "books" { proj = "editions" }
+		if proj == "works-and-authors" && !o.IncludeWA { continue }
+		if proj == "editions" && !o.IncludeEds { continue }
 		p := filepath.Join(o.Root, proj, "generated", "data", "pages", name+".json")
 		b, _ := json.Marshal(ctx)
-		if err := writeFile(p, b); err != nil {
-			return err
+		if err := writeFile(p, b); err != nil { return err }
+		if o.Mode == "agent" && name == "index" {
+			if err := writeFile(filepath.Join(o.Root, proj, "generated", "data", "pages", ".json"), b); err != nil { return err }
 		}
 	}
 	// tracked registries
@@ -633,11 +630,11 @@ func (bc *bucketContext) finalize() error {
 		}
 		baseEds = []trackedEntry{{Name: "books", Title: "Editions", Template: "templates/base.html"}}
 	}
-	if err := mergeTrackedRegistry(o, "works-and-authors", baseWorks, []string{"works", "authors"}); err != nil {
-		return err
+	if o.IncludeWA {
+		if err := mergeTrackedRegistry(o, "works-and-authors", baseWorks, []string{"works", "authors"}); err != nil { return err }
 	}
-	if err := mergeTrackedRegistry(o, "editions", baseEds, []string{"books"}); err != nil {
-		return err
+	if o.IncludeEds {
+		if err := mergeTrackedRegistry(o, "editions", baseEds, []string{"books"}); err != nil { return err }
 	}
 	return nil
 }

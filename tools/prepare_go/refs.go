@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"strings"
 )
@@ -71,7 +72,7 @@ func extractWorks(r map[string]any) []string {
 }
 
 func parseRecord(payload []byte) (map[string]any, error) {
-	dec := json.NewDecoder(strings.NewReader(string(payload)))
+	dec := json.NewDecoder(bytes.NewReader(payload))
 	dec.UseNumber()
 	var r map[string]any
 	if err := dec.Decode(&r); err != nil {

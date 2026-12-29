@@ -1,0 +1,33 @@
+{
+  "snapshot": "ol_dump_2026-11-30",
+  "nift": "v4.24.0",
+  "round2_hosts": [
+    "ol4",
+    "ol2",
+    "ol6",
+    "ol7"
+  ],
+  "largest_complete_subset_per_migration": {
+    "25M": 28635062,
+    "12M": 12156769
+  },
+  "pages_25m": {
+    "works_authors": 16429970,
+    "editions": 12205092,
+    "total": 28635062
+  },
+  "round2_estimated_cost_usd": 15.05,
+  "storage_observations": {
+    "root_inode_limit_approx": 21000000,
+    "wa_25m_files_contexts_plus_outputs": 32859940,
+    "editions_25m_files_contexts_plus_outputs": 24410184,
+    "loop_image_physical_gb_range": [
+      156,
+      203
+    ],
+    "root_seq_gbps": 2.8,
+    "block_seq_gbps": 0.54,
+    "block_flat_12m_build_abandoned_after_min": 25
+  },
+  "agent_wa_25m_caveat": "Nift OOM after outputs written; outputs verified; recovery rebuild OOM; 25M agent WA targeted/incremental not run; 12M agent WA evidence retained."
+}

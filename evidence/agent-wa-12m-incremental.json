@@ -1,0 +1,91 @@
+{
+  "mode": "agent",
+  "noop": {
+    "works-and-authors": {
+      "samples": [
+        {
+          "seconds": 30.743,
+          "max_rss_mib": 927.23,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 7273632 tracked files are up to date\ntime taken: 30.716051 seconds\n"
+        },
+        {
+          "seconds": 29.9999,
+          "max_rss_mib": 1146.29,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 7273632 tracked files are up to date\ntime taken: 29.98821 seconds\n"
+        }
+      ],
+      "median_seconds": 30.3714,
+      "median_rss_mib": 1036.76
+    }
+  },
+  "status": {
+    "works-and-authors": {
+      "median_seconds": 29.7731,
+      "median_rss_mib": 1157.33
+    }
+  },
+  "edits": {
+    "1": {
+      "seconds": 39.4002,
+      "max_rss_mib": 2960.77,
+      "rebuilt": 1,
+      "stdout_tail": "built works/412/OL15354412W\n    \u21b3 dependency changed: generated/data/compact/works/412/OL15354412W.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 39.232784 seconds\n",
+      "total_seconds": 39.4216,
+      "revert": {
+        "seconds": 37.4023,
+        "max_rss_mib": 2906.09,
+        "rebuilt": 1,
+        "stdout_tail": "built works/412/OL15354412W\n    \u21b3 dependency changed: generated/data/compact/works/412/OL15354412W.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 37.261114 seconds\n"
+      }
+    },
+    "10": {
+      "seconds": 36.5762,
+      "max_rss_mib": 3160.28,
+      "rebuilt": 10,
+      "stdout_tail": "/OL11984455W.json\nbuilt works/184/OL12078184W\n    \u21b3 dependency changed: generated/data/compact/works/184/OL12078184W.json\nbuilt works/927/OL13342927W\n    \u21b3 dependency changed: generated/data/compact/works/927/OL13342927W.json\nbuilt works/935/OL15093935W\n    \u21b3 dependency changed: generated/data/compact/works/935/OL15093935W.json\nbuilt works/949/OL16132949W\n    \u21b3 dependency changed: generated/data/compact/works/949/OL16132949W.json\nbuilt works/704/OL16630704W\n    \u21b3 dependency changed: generated/data/compact/works/704/OL16630704W.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 36.453941 seconds\n",
+      "total_seconds": 36.5764,
+      "revert": {
+        "seconds": 36.3209,
+        "max_rss_mib": 3152.65,
+        "rebuilt": 10,
+        "stdout_tail": "/OL11984455W.json\nbuilt works/184/OL12078184W\n    \u21b3 dependency changed: generated/data/compact/works/184/OL12078184W.json\nbuilt works/927/OL13342927W\n    \u21b3 dependency changed: generated/data/compact/works/927/OL13342927W.json\nbuilt works/935/OL15093935W\n    \u21b3 dependency changed: generated/data/compact/works/935/OL15093935W.json\nbuilt works/949/OL16132949W\n    \u21b3 dependency changed: generated/data/compact/works/949/OL16132949W.json\nbuilt works/704/OL16630704W\n    \u21b3 dependency changed: generated/data/compact/works/704/OL16630704W.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 36.200938 seconds\n"
+      }
+    },
+    "100": {
+      "seconds": 36.1253,
+      "max_rss_mib": 3154.91,
+      "rebuilt": 100,
+      "stdout_tail": "hanged: generated/data/compact/works/948/OL11567948W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/963/OL13557963W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/972/OL13160972W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/989/OL1077989W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/996/OL16125996W.json \u2192 1 file\naffected files: works/030/OL10029030W, works/545/OL10048545W, works/465/OL10207465W, works/349/OL1026349W, works/741/OL10327741W  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 36.001526 seconds\n",
+      "total_seconds": 36.1258,
+      "revert": {
+        "seconds": 37.4109,
+        "max_rss_mib": 3154.91,
+        "rebuilt": 100,
+        "stdout_tail": "hanged: generated/data/compact/works/948/OL11567948W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/963/OL13557963W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/972/OL13160972W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/989/OL1077989W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/996/OL16125996W.json \u2192 1 file\naffected files: works/030/OL10029030W, works/545/OL10048545W, works/465/OL10207465W, works/349/OL1026349W, works/741/OL10327741W  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 37.281807 seconds\n"
+      }
+    },
+    "1000": {
+      "seconds": 40.587,
+      "max_rss_mib": 3156.0,
+      "rebuilt": 1000,
+      "stdout_tail": "nged: generated/data/compact/works/997/OL10173997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/997/OL13187997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/997/OL15004997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/998/OL10107998W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/999/OL15378999W.json \u2192 1 file\naffected files: works/827/OL1001827W, works/646/OL10031646W, works/545/OL10048545W, works/072/OL1007072W, works/425/OL10078425W  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 40.467216 seconds\n",
+      "total_seconds": 40.5896,
+      "revert": {
+        "seconds": 40.6019,
+        "max_rss_mib": 3152.3,
+        "rebuilt": 1000,
+        "stdout_tail": "nged: generated/data/compact/works/997/OL10173997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/997/OL13187997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/997/OL15004997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/998/OL10107998W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/compact/works/999/OL15378999W.json \u2192 1 file\naffected files: works/827/OL1001827W, works/646/OL10031646W, works/545/OL10048545W, works/072/OL1007072W, works/425/OL10078425W  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 40.471152 seconds\n"
+      }
+    }
+  },
+  "targeted_edit": {
+    "1": {
+      "seconds": 0.043,
+      "max_rss_mib": 14.75,
+      "rebuilt": null,
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.019081 seconds\n"
+    }
+  }
+}

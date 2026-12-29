@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "mode": "agent",
+  "root": ".",
+  "seconds": 0.724,
+  "checks": {
+    "routes_and_files_authors": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 51994
+    },
+    "routes_and_files_books": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 48409
+    },
+    "routes_and_files_works": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 36039
+    },
+    "sample_html_and_links": {
+      "contexts_checked": 360,
+      "html_bad": 0,
+      "link_bad": 0,
+      "ok": true
+    },
+    "search_manifest_counts": {
+      "manifest": {
+        "authors": 51994,
+        "books": 48409,
+        "works": 36039
+      },
+      "ok": true,
+      "routes": {
+        "authors": 51994,
+        "books": 48409,
+        "works": 36039
+      }
+    },
+    "sitemap_authors": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 51994
+    },
+    "sitemap_base": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8
+    },
+    "sitemap_books": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 48409
+    },
+    "sitemap_works": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 36039
+    },
+    "tracked_editions": {
+      "base_entries": 1,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_books": 0,
+      "missing_in_tracked_books": 0,
+      "ok": true,
+      "tracked_books": 48409,
+      "unknown": 0
+    },
+    "tracked_works-and-authors": {
+      "base_entries": 7,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_authors": 0,
+      "extra_in_tracked_works": 0,
+      "missing_in_tracked_authors": 0,
+      "missing_in_tracked_works": 0,
+      "ok": true,
+      "tracked_authors": 51994,
+      "tracked_works": 36039,
+      "unknown": 0
+    }
+  },
+  "errors": []
+}

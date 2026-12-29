@@ -28,6 +28,14 @@ def run_once(proj: Path, names: list[str], timeout=3600):
     return {"seconds": round(wall, 4), "max_rss_mib": rss, "rebuilt": rebuilt}
 
 
+def _shard(rid: str) -> str:
+    return rid[-4:-1] if len(rid) >= 4 else ("000" + rid)[-4:-1]
+
+
+def _tracked(fam: str, rid: str) -> str:
+    return f"{fam}/{_shard(rid)}/{rid}"
+
+
 def sample_ids(fam: str, n: int, seed=20261130):
     ids = []
     dirs = {"works": ROOT / "works-and-authors" / "generated" / "routes" / "works",
@@ -56,17 +64,19 @@ def main():
     ap.add_argument("--cold-first", action="store_true", help="run each case once cold then warm")
     a = ap.parse_args()
     out = {"mode": "agent" if "agent" in ROOT.name else "faithful", "cases": {}}
-    cases = {"home": (ROOT / "works-and-authors", ["/"])}
+    cases = {}
+    if (ROOT / "works-and-authors" / ".nift" / "tracked.json").exists() and (ROOT / "works-and-authors" / "generated" / "routes" / "works").exists():
+        cases["home"] = (ROOT / "works-and-authors", ["/"])
     w1 = sample_ids("works", 1, 1); a1 = sample_ids("authors", 1, 2); b1 = sample_ids("books", 1, 3)
-    if w1: cases["work_1"] = (ROOT / "works-and-authors", ["works/" + w1[0]])
-    if a1: cases["author_1"] = (ROOT / "works-and-authors", ["authors/" + a1[0]])
-    if b1: cases["edition_1"] = (ROOT / "editions", ["books/" + b1[0]])
+    if w1: cases["work_1"] = (ROOT / "works-and-authors", [_tracked("works", w1[0])])
+    if a1: cases["author_1"] = (ROOT / "works-and-authors", [_tracked("authors", a1[0])])
+    if b1: cases["edition_1"] = (ROOT / "editions", [_tracked("books", b1[0])])
     w10 = sample_ids("works", 10, 4)
-    if w10: cases["work_10"] = (ROOT / "works-and-authors", ["works/" + x for x in w10])
+    if w10: cases["work_10"] = (ROOT / "works-and-authors", [_tracked("works", x) for x in w10])
     w100 = sample_ids("works", 100, 5)
-    if w100: cases["work_100"] = (ROOT / "works-and-authors", ["works/" + x for x in w100])
+    if w100: cases["work_100"] = (ROOT / "works-and-authors", [_tracked("works", x) for x in w100])
     w1000 = sample_ids("works", 1000, 6)
-    if w1000: cases["work_1000"] = (ROOT / "works-and-authors", ["works/" + x for x in w1000])
+    if w1000: cases["work_1000"] = (ROOT / "works-and-authors", [_tracked("works", x) for x in w1000])
     for name, (proj, names) in cases.items():
         recs = []
         for i in range(a.samples):

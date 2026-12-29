@@ -7,8 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {"works-and-authors": ROOT / "works-and-authors", "editions": ROOT / "editions"}
 FAMILY_PROJECT = {"works": "works-and-authors", "authors": "works-and-authors", "books": "editions"}
-FAMILY_DIR = {"works": "generated/data/records/works", "authors": "generated/data/records/authors", "books": "generated/data/records/books"}
-FAMILY_COMPACT = {"works": "generated/data/compact/works", "authors": "generated/data/compact/authors", "books": "generated/data/compact/books"}
+
+def _ctx_path(proj, mode_agent, fam, rid):
+    sub = "compact" if mode_agent else "records"
+    return proj / "generated" / "data" / sub / fam / _shard(rid) / (rid + ".json")
+
 
 
 def load_report():
@@ -108,7 +111,12 @@ def main():
     for fam in ("works", "authors", "books"):
         proj = PROJECTS[FAMILY_PROJECT[fam]]
         pname = FAMILY_PROJECT[fam]
-        rec_names = {n[len(fam)+1:] for n in expected_names[pname] if n.startswith(fam + "/")}
+        rec_names = set()
+        for n in expected_names[pname]:
+            if n.startswith(fam + "/"):
+                parts = n.split("/")
+                if len(parts) == 3:
+                    rec_names.add(parts[2])
         # base names: '/', works, authors, about, rights, developers, search, books
         missing = route_info[fam]["ids"] - rec_names
         extra = rec_names - route_info[fam]["ids"]
@@ -121,8 +129,7 @@ def main():
             if exp is not None:
                 check(f"prepared_count_{fam}", route_info[fam]["count"] == exp, {"prepared": exp, "routes": route_info[fam]["count"]})
     # 2. context and output existence
-    mode_agent = (ROOT / "works-and-authors" / ".nift" / "config.json").read_text().find('"compact"') >= 0 if False else "agent" in ROOT.name
-    ctx_dirs = FAMILY_COMPACT if mode_agent else FAMILY_DIR
+    mode_agent = "agent" in ROOT.name
     checked_ctx = 0; missing_ctx = 0; checked_out = 0; missing_out = 0
     sample_ids = {}
     rng = random.Random(20261130)
@@ -132,10 +139,10 @@ def main():
         chosen = ids if (a.full_outputs and len(ids) <= 200000) else rng.sample(ids, min(len(ids), max(1, a.sample // 3)))
         sample_ids[fam] = chosen
         for rid in chosen:
-            ctxp = proj / ctx_dirs[fam] / _shard(rid) / (rid + ".json")
+            ctxp = _ctx_path(proj, mode_agent, fam, rid)
             checked_ctx += 1
             if not ctxp.exists(): missing_ctx += 1
-            outp = proj / "public" / fam / (rid + ".html")
+            outp = proj / "public" / fam / _shard(rid) / (rid + ".html")
             checked_out += 1
             if not outp.exists(): missing_out += 1
     check("context_files", missing_ctx == 0, {"checked": checked_ctx, "missing": missing_ctx})
@@ -146,7 +153,7 @@ def main():
     for fam in ("works", "authors", "books"):
         proj = PROJECTS[FAMILY_PROJECT[fam]]
         for rid in sample_ids[fam][:max(5, a.sample // 3)]:
-            outp = proj / "public" / fam / (rid + ".html")
+            outp = proj / "public" / fam / _shard(rid) / (rid + ".html")
             try:
                 html = outp.read_text(encoding="utf-8")
             except Exception:
@@ -156,7 +163,7 @@ def main():
             if 'id="main"' not in html: details["missing_main"] += 1; html_ok = False
             if 'class="skip"' not in html: details["missing_skip"] += 1; html_ok = False
             if '<script>alert(' in html: details["unescaped_script"] += 1; html_ok = False
-            ctxp = proj / ctx_dirs[fam] / _shard(rid) / (rid + ".json")
+            ctxp = _ctx_path(proj, mode_agent, fam, rid)
             try:
                 ctx = json.loads(ctxp.read_text(encoding="utf-8"))
             except Exception:
@@ -191,12 +198,12 @@ def main():
     for fam in ("works", "authors", "books"):
         proj = PROJECTS[FAMILY_PROJECT[fam]]
         for rid in sample_ids[fam]:
-            ctxp = proj / ctx_dirs[fam] / _shard(rid) / (rid + ".json")
+            ctxp = _ctx_path(proj, mode_agent, fam, rid)
             try: ctx = json.loads(ctxp.read_text(encoding="utf-8"))
             except Exception: continue
             title = ctx.get("title") or ctx.get("t") or ""
             if any(ord(c) > 127 for c in title) or any(c in title for c in '<>&"'):
-                outp = proj / "public" / fam / (rid + ".html")
+                outp = proj / "public" / fam / _shard(rid) / (rid + ".html")
                 if outp.exists():
                     html = outp.read_text(encoding="utf-8")
                     unicode_checked += 1
@@ -217,20 +224,25 @@ def main():
         for fam in ("works", "authors", "books"):
             if not sample_ids[fam]: continue
             rid = sample_ids[fam][0]
-            ctxp = PROJECTS[FAMILY_PROJECT[fam]] / ctx_dirs[fam] / _shard(rid) / (rid + ".json")
+            ctxp = _ctx_path(PROJECTS[FAMILY_PROJECT[fam]], mode_agent, fam, rid)
             try: ctx = json.loads(ctxp.read_text(encoding="utf-8"))
             except Exception: continue
             title = (ctx.get("title") or ctx.get("t") or "").strip()
             # Direct indexed row integrity check
-            s = sl.shard_for_key("/" + fam + "/" + rid, manifest["shards"])
-            dbp = sl.db_path(search_root, fam, s)
             direct = 0
-            if dbp.exists():
+            for sh in range(manifest["shards"]):
+                dbp = sl.db_path(search_root, fam, sh)
+                if not dbp.exists():
+                    continue
                 c = sqlite3.connect(str(dbp))
                 try:
-                    direct = c.execute("SELECT count(*) FROM records WHERE id = ?", (rid,)).fetchone()[0]
+                    direct += c.execute("SELECT count(*) FROM records WHERE id = ?", (rid,)).fetchone()[0]
+                except Exception:
+                    pass
                 finally:
                     c.close()
+                if direct:
+                    break
             found = direct == 1
             total = 0
             if len(title) >= 3:

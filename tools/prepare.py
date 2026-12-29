@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--bucket-workers", type=int, default=0)
     ap.add_argument("--keep-tmp", action="store_true")
     ap.add_argument("--report", default="")
+    ap.add_argument("--projects", default="both")
     ap.add_argument("--binary-only", action="store_true")
     a = ap.parse_args()
     binp = ensure_binary()
@@ -42,7 +43,7 @@ def main():
         print(binp); return
     mode = a.mode or ("agent" if "agent" in ROOT.name else detect_mode())
     args = [str(binp), "prepare", "--root", str(ROOT), "--mode", mode,
-            "--raw", a.raw, "--redirects-dir", a.redirects_dir]
+            "--raw", a.raw, "--redirects-dir", a.redirects_dir, "--projects", a.projects]
     if a.workers:
         args += ["--workers", str(a.workers)]
     if a.bucket_workers:

@@ -3,9 +3,15 @@ package main
 import (
 	"fmt"
 	"os"
+	"syscall"
 )
 
 func main() {
+	var rl syscall.Rlimit
+	if syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rl) == nil {
+		rl.Cur = rl.Max
+		_ = syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rl)
+	}
 	if len(os.Args) < 2 {
 		fmt.Fprintln(os.Stderr, "usage: openlibrary-prepare census|extract|prepare [flags]")
 		os.Exit(2)
@@ -22,6 +28,8 @@ func main() {
 		err = runDiff(os.Args[2:])
 	case "apply":
 		err = runApply(os.Args[2:])
+	case "verify":
+		err = runVerify(os.Args[2:])
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}

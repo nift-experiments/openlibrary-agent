@@ -1,4 +1,4 @@
-$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/compact/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]$[crumb := d.k == "work" ? "Works" : d.k == "author" ? "Authors" : "Editions"]$[crumbURL := d.k == "work" ? "/works" : d.k == "author" ? "/authors" : "/books"]
+$[p := "generated/data/compact/" + page.name + ".json"]$[d := inject(p)]
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +7,7 @@ $[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.su
 <body class="record-page">
 @input('templates/partials/header.html')
 <main id="main" class="wrap page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open Library</a><span aria-hidden="true">/</span><a href="$[attr_escape(crumbURL)]">$[html_escape(crumb)]</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.i)]</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open Library</a><span aria-hidden="true">/</span><a href="$[attr_escape(d.crumbURL)]">$[html_escape(d.crumb)]</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.i)]</span></nav>
 <article class="record">
 <header class="record-head">
   <p class="kicker">$[html_escape(d.k)] · $[html_escape(d.i)]</p>

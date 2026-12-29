@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NIFT = os.environ.get("NIFT_BIN", "nift")
-PROJECTS = [ROOT / "works-and-authors", ROOT / "editions"]
+PROJECTS = [p for p in [ROOT / "works-and-authors", ROOT / "editions"] if (p / '.nift' / 'tracked.json').exists()]
 
 
 def run_measured(proj: Path, args: list[str], timeout=86400):
@@ -27,11 +27,26 @@ def run_measured(proj: Path, args: list[str], timeout=86400):
     return {"seconds": wall, "max_rss_mib": round(ru.ru_maxrss / 1024.0, 2), "rebuilt": rebuilt, "stdout_tail": text[-600:]}
 
 
+def _shard(rid: str) -> str:
+    return rid[-4:-1] if len(rid) >= 4 else ("000" + rid)[-4:-1]
+
+
+def _tracked(fam: str, rid: str) -> str:
+    return f"{fam}/{_shard(rid)}/{rid}"
+
+
 def ctx_path(fam: str, rid: str):
     proj = ROOT / ("editions" if fam == "books" else "works-and-authors")
     sh = rid[-4:-1] if len(rid) >= 4 else ("000" + rid)[-4:-1]
     base = proj / "generated" / "data" / ("compact" if "agent" in ROOT.name else "records") / fam / sh / (rid + ".json")
     return base
+
+def edit_target():
+    for proj_name, fam in [("works-and-authors", "works"), ("editions", "books")]:
+        proj = ROOT / proj_name
+        if (proj / ".nift" / "tracked.json").exists() and (proj / "generated" / "routes" / fam).exists():
+            return proj, fam
+    raise SystemExit("no tracked editable project")
 
 
 def list_ids(fam: str, limit=5000):
@@ -71,7 +86,9 @@ def main():
             srecs.append(run_measured(proj, ["status"]))
         out["status"][proj.name] = {"median_seconds": round(statistics.median(r["seconds"] for r in srecs), 4),
                                      "median_rss_mib": round(statistics.median(r["max_rss_mib"] for r in srecs), 2)}
-    ids = list_ids("works", 2000)
+    edit_proj, edit_fam = edit_target()
+    out["edit_family"] = edit_fam
+    ids = list_ids(edit_fam, 2000)
     rng = random.Random(20261130)
     for n in [int(x) for x in a.counts.split(",") if x.strip()]:
         if len(ids) < n:
@@ -79,11 +96,11 @@ def main():
         chosen = rng.sample(ids, n)
         backups = []
         for rid in chosen:
-            p = ctx_path("works", rid)
+            p = ctx_path(edit_fam, rid)
             backups.append((p, p.read_bytes()))
         try:
             for rid in chosen:
-                p = ctx_path("works", rid)
+                p = ctx_path(edit_fam, rid)
                 d = json.loads(p.read_text(encoding="utf-8"))
                 if "title" in d:
                     d["title"] = (d.get("title") or "") + " [incremental-bench]"
@@ -91,16 +108,16 @@ def main():
                     d["t"] = (d.get("t") or "") + " [incremental-bench]"
                 p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
             t = time.perf_counter()
-            rec = run_measured(ROOT / "works-and-authors", ["build"], timeout=86400)
+            rec = run_measured(edit_proj, ["build"], timeout=86400)
             rec["total_seconds"] = round(time.perf_counter() - t, 4)
             out["edits"][str(n)] = rec
             if n == 1:
-                tgt = run_measured(ROOT / "works-and-authors", ["build", "works/" + chosen[0]], timeout=3600)
+                tgt = run_measured(edit_proj, ["build", _tracked(edit_fam, chosen[0])], timeout=3600)
                 out["targeted_edit"]["1"] = tgt
         finally:
             for p, b in backups:
                 p.write_bytes(b)
-        out["edits"][str(n)]["revert"] = run_measured(ROOT / "works-and-authors", ["build"], timeout=86400)
+        out["edits"][str(n)]["revert"] = run_measured(edit_proj, ["build"], timeout=86400)
     rp = Path(a.report); rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps({"noop": {k: v["median_seconds"] for k, v in out["noop"].items()},

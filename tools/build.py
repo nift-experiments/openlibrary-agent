@@ -80,7 +80,9 @@ def main():
     ap.add_argument("--mode", default=None)
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--bucket-workers", type=int, default=0)
+    ap.add_argument("--projects", default="both")
     ap.add_argument("--skip-prepare", action="store_true")
+    ap.add_argument("--skip-build", action="store_true")
     ap.add_argument("--skip-search", action="store_true")
     ap.add_argument("--skip-sitemaps", action="store_true")
     ap.add_argument("--search-shards", type=int, default=int(os.environ.get("OPENLIBRARY_SEARCH_SHARDS", "8")))
@@ -90,12 +92,14 @@ def main():
     stages = {}
     if not a.skip_prepare:
         cmd = [sys.executable, str(ROOT / "tools" / "prepare.py"),
-               "--raw", a.raw, "--redirects-dir", a.redirects_dir]
+               "--raw", a.raw, "--redirects-dir", a.redirects_dir, "--projects", a.projects]
         if a.mode: cmd += ["--mode", a.mode]
         if a.workers: cmd += ["--workers", str(a.workers)]
         if a.bucket_workers: cmd += ["--bucket-workers", str(a.bucket_workers)]
         stages["prepare"] = run_measured(cmd, "prepare")
-    if a.target:
+    if a.skip_build:
+        stages['nift_build'] = {'seconds': 0.0, 'skipped': True}
+    elif a.target:
         stages["nift_targeted"] = []
         for spec in a.target:
             proj_name, name = spec.split(":", 1)
@@ -109,7 +113,12 @@ def main():
         cmd = [nift_binary(), "build", "--all"] if a.cold else [nift_binary(), "build"]
         tproj = time.perf_counter()
         proj_recs = []
-        for proj in PROJECTS:
+        selected = PROJECTS
+        if a.projects == "works-and-authors":
+            selected = [ROOT / "works-and-authors"]
+        elif a.projects == "editions":
+            selected = [ROOT / "editions"]
+        for proj in selected:
             rec = run_measured(cmd, f"nift:{proj.name}", cwd=proj)
             proj_recs.append(rec)
         stages["nift_build"] = {"seconds": round(time.perf_counter() - tproj, 4),

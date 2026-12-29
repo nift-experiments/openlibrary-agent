@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "mode": "agent",
+  "root": ".",
+  "seconds": 6.22,
+  "checks": {
+    "routes_and_files_authors": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 474571
+    },
+    "routes_and_files_books": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 484603
+    },
+    "routes_and_files_works": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 358237
+    },
+    "sample_html_and_links": {
+      "contexts_checked": 360,
+      "html_bad": 0,
+      "link_bad": 0,
+      "ok": true
+    },
+    "search_manifest_counts": {
+      "manifest": {
+        "authors": 474571,
+        "books": 484603,
+        "works": 358237
+      },
+      "ok": true,
+      "routes": {
+        "authors": 474571,
+        "books": 484603,
+        "works": 358237
+      }
+    },
+    "sitemap_authors": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 474571
+    },
+    "sitemap_base": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8
+    },
+    "sitemap_books": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 484603
+    },
+    "sitemap_works": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 358237
+    },
+    "tracked_editions": {
+      "base_entries": 1,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_books": 0,
+      "missing_in_tracked_books": 0,
+      "ok": true,
+      "tracked_books": 484603,
+      "unknown": 0
+    },
+    "tracked_works-and-authors": {
+      "base_entries": 7,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_authors": 0,
+      "extra_in_tracked_works": 0,
+      "missing_in_tracked_authors": 0,
+      "missing_in_tracked_works": 0,
+      "ok": true,
+      "tracked_authors": 474571,
+      "tracked_works": 358237,
+      "unknown": 0
+    }
+  },
+  "errors": []
+}

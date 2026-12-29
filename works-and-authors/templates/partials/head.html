@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$[html_escape(d.title)]</title>
-<meta name="description" content="@if(d.get("description", "")){$[attr_escape(d.get("description", "").substr(0, 155))]} else {Agent-optimised experimental static migration of public Open Library catalogue metadata.}">
+<meta name="description" content="@if(d.title){$[attr_escape(d.title)] — experimental static migration of public Open Library catalogue metadata.} else {Experimental static migration of public Open Library catalogue metadata.}">
 <link rel="canonical" href="https://openlibrary.lab.nift.dev$[attr_escape(d.url)]">
 <meta name="theme-color" content="#f6f2e8">
 <link rel="stylesheet" href="@path('public/assets/ol.css')">

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import json, sqlite3
+import json, sqlite3, threading
 from pathlib import Path
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS docs (id TEXT PRIMARY KEY, rid INTEGER NOT NULL);
 CREATE VIRTUAL TABLE IF NOT EXISTS records USING fts5(
   id UNINDEXED, family UNINDEXED, url UNINDEXED,
   title, subtitle, authors_json UNINDEXED, subjects_json UNINDEXED,
@@ -14,7 +15,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS records USING fts5(
 );
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 """
-INSERT = "INSERT INTO records VALUES (" + ",".join(["?"]*14) + ")"
+INSERT = "INSERT INTO records(rowid,id,family,url,title,subtitle,authors_json,subjects_json,description,publish_date,year,publishers_json,identifiers_json,work_titles,text) VALUES (" + ",".join(["?"]*15) + ")"
 
 def fnv64a(data: bytes) -> int:
     h = 0xcbf29ce484222325
@@ -29,17 +30,22 @@ def shard_for_key(key: str, shards: int) -> int:
 def db_path(search_root: Path, family: str, shard: int) -> Path:
     return search_root / f"{family}-{shard:03d}.sqlite"
 
-def connect(path: Path) -> sqlite3.Connection:
-    c = sqlite3.connect(str(path), timeout=60)
-    c.execute("PRAGMA journal_mode=WAL")
-    c.execute("PRAGMA synchronous=NORMAL")
+def connect(path: Path, bulk: bool = False) -> sqlite3.Connection:
+    c = sqlite3.connect(str(path), timeout=120)
+    if bulk:
+        c.execute("PRAGMA journal_mode=OFF")
+        c.execute("PRAGMA synchronous=OFF")
+        c.execute("PRAGMA locking_mode=EXCLUSIVE")
+    else:
+        c.execute("PRAGMA journal_mode=WAL")
+        c.execute("PRAGMA synchronous=NORMAL")
     c.execute("PRAGMA temp_store=MEMORY")
     c.execute("PRAGMA cache_size=-131072")
     return c
 
-def init_db(path: Path) -> sqlite3.Connection:
+def init_db(path: Path, bulk: bool = False) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
-    c = connect(path)
+    c = connect(path, bulk=bulk)
     c.executescript(SCHEMA)
     return c
 
@@ -61,28 +67,68 @@ def row_values(row: dict):
         " | ".join(lst("work_titles")), txt("text"),
     )
 
-def insert_rows(conn: sqlite3.Connection, rows, batch: int = 2000) -> int:
+def bulk_insert_rows(conn: sqlite3.Connection, rows, next_rid: int, batch: int = 5000):
     cur = conn.cursor()
-    buf = []
+    docs_buf = []; rec_buf = []
     n = 0
     for r in rows:
-        buf.append(row_values(r))
-        if len(buf) >= batch:
-            cur.executemany(INSERT, buf)
-            n += len(buf)
-            buf = []
-    if buf:
-        cur.executemany(INSERT, buf)
-        n += len(buf)
+        next_rid += 1
+        rid = next_rid
+        vals = row_values(r)
+        docs_buf.append((vals[0], rid))
+        rec_buf.append((rid,) + vals)
+        if len(rec_buf) >= batch:
+            cur.executemany("INSERT INTO docs(id,rid) VALUES (?,?)", docs_buf)
+            cur.executemany(INSERT, rec_buf)
+            conn.commit()
+            n += len(rec_buf); docs_buf = []; rec_buf = []
+    if rec_buf:
+        cur.executemany("INSERT INTO docs(id,rid) VALUES (?,?)", docs_buf)
+        cur.executemany(INSERT, rec_buf)
+        conn.commit()
+        n += len(rec_buf)
+    return n, next_rid
+
+def insert_rows(conn: sqlite3.Connection, rows, batch: int = 2000) -> int:
+    cur = conn.cursor()
+    row = cur.execute("SELECT COALESCE(MAX(rid),0) FROM docs").fetchone()
+    max_rid = int(row[0]) if row else 0
+    n = 0
+    buf_docs = []; buf_rec = []
+    def flush():
+        nonlocal n
+        if not buf_rec: return
+        cur.executemany("INSERT OR REPLACE INTO docs(id,rid) VALUES (?,?)", buf_docs)
+        cur.executemany(INSERT, buf_rec)
+        n += len(buf_rec)
+        buf_docs.clear(); buf_rec.clear()
+    for r in rows:
+        rid_str = r.get("id", "")
+        existing = cur.execute("SELECT rid FROM docs WHERE id=?", (rid_str,)).fetchone()
+        if existing:
+            rid = int(existing[0])
+            cur.execute("DELETE FROM records WHERE rowid=?", (rid,))
+        else:
+            max_rid += 1
+            rid = max_rid
+        vals = row_values(r)
+        buf_docs.append((vals[0], rid))
+        buf_rec.append((rid,) + vals)
+        if len(buf_rec) >= batch:
+            flush()
+    flush()
     conn.commit()
     return n
 
 def delete_ids(conn: sqlite3.Connection, ids) -> int:
     cur = conn.cursor()
     n = 0
-    for rid in ids:
-        cur.execute("DELETE FROM records WHERE id = ?", (rid,))
-        n += cur.rowcount
+    for rid_str in ids:
+        row = cur.execute("SELECT rid FROM docs WHERE id=?", (rid_str,)).fetchone()
+        if row:
+            cur.execute("DELETE FROM records WHERE rowid=?", (int(row[0]),))
+            cur.execute("DELETE FROM docs WHERE id=?", (rid_str,))
+            n += 1
     conn.commit()
     return n
 
@@ -123,6 +169,23 @@ def decode_result(row):
 
 SELECT_COLS = "id,family,url,title,subtitle,authors_json,subjects_json,description,publish_date,year,publishers_json,identifiers_json,work_titles,bm25(records)"
 
+_tls = threading.local()
+
+
+def _read_conn(path: Path):
+    cache = getattr(_tls, "conns", None)
+    if cache is None:
+        cache = {}
+        _tls.conns = cache
+    key = str(path)
+    c = cache.get(key)
+    if c is None:
+        c = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=60)
+        c.execute("PRAGMA query_only=ON")
+        cache[key] = c
+    return c
+
+
 def query_search(search_root: Path, shards: int, q: str, family: str = "", page: int = 1, per_page: int = 20):
     fq = sanitize_query(q)
     if not fq:
@@ -135,8 +198,8 @@ def query_search(search_root: Path, shards: int, q: str, family: str = "", page:
             p = db_path(search_root, fam, s)
             if not p.exists():
                 continue
-            c = sqlite3.connect(str(p), timeout=60)
             try:
+                c = _read_conn(p)
                 try:
                     total += c.execute("SELECT count(*) FROM records WHERE records MATCH ?", (fq,)).fetchone()[0]
                 except sqlite3.OperationalError:
@@ -146,8 +209,6 @@ def query_search(search_root: Path, shards: int, q: str, family: str = "", page:
             except sqlite3.OperationalError as e:
                 if "no such table" not in str(e):
                     raise
-            finally:
-                c.close()
     rows.sort(key=lambda r: r[13])
     off = max(0, (page - 1) * per_page)
     sliced = rows[off:off + per_page]

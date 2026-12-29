@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
@@ -104,26 +105,24 @@ func iterTSV(path string, fn func(key string, payload []byte, lineNo int64) erro
 	defer gz.Close()
 	r := bufio.NewReaderSize(gz, 1<<20)
 	var lineNo int64
-	var acc []byte
 	for {
 		line, err := r.ReadBytes('\n')
 		if len(line) > 0 {
 			lineNo++
-			acc = append(acc[:0], line...)
-			acc = trimLineEnd(acc)
-			if len(acc) > 0 {
+			line = trimLineEnd(line)
+			if len(line) > 0 {
 				// TSV: type, key, revision, last_modified, JSON
-				t1 := strings.IndexByte(string(acc), '\t')
+				t1 := bytes.IndexByte(line, '\t')
 				if t1 > 0 {
-					rest := acc[t1+1:]
-					t2 := strings.IndexByte(string(rest), '\t')
+					rest := line[t1+1:]
+					t2 := bytes.IndexByte(rest, '\t')
 					if t2 > 0 {
 						key := string(rest[:t2])
 						rest = rest[t2+1:]
-						t3 := strings.IndexByte(string(rest), '\t')
+						t3 := bytes.IndexByte(rest, '\t')
 						if t3 > 0 {
 							rest = rest[t3+1:]
-							t4 := strings.IndexByte(string(rest), '\t')
+							t4 := bytes.IndexByte(rest, '\t')
 							if t4 >= 0 {
 								payload := rest[t4+1:]
 								if e := fn(key, payload, lineNo); e != nil {

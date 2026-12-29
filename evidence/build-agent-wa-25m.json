@@ -1,0 +1,36 @@
+{
+  "mode": "agent",
+  "project": "works-and-authors",
+  "scale": 25000000,
+  "pages": 16429970,
+  "partial": true,
+  "seconds": 4273.15,
+  "stages": {
+    "prepare": {
+      "seconds": 1593.0,
+      "estimated_from_monitoring": true
+    },
+    "nift_build": {
+      "seconds": 2528.0,
+      "status": "killed SIGKILL/oom after outputs written",
+      "rss_kib": 12901752
+    },
+    "recovery_rebuild": {
+      "seconds": 3531.57,
+      "status": "killed SIGKILL/oom; unfinished-build marker remains"
+    },
+    "search_build": {
+      "seconds": 137.73
+    },
+    "sitemaps": {
+      "seconds": 14.42
+    }
+  },
+  "verification": {
+    "seconds": 309.107,
+    "ok": true,
+    "checks": 9,
+    "errors": []
+  },
+  "notes": "Agent WA 25M Nift output pass wrote all pages but was OOM-killed during finalisation on the 16 GiB host; Go verify of outputs passes before and after an interrupted recovery attempt. Clean Nift metadata finalisation and 25M agent WA targeted/incremental benchmarks were not achieved; 12M agent WA evidence covers those operations."
+}

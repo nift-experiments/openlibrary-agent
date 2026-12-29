@@ -23,6 +23,14 @@ def tree_digest(public: Path):
     return h.hexdigest(), count
 
 
+def _shard(rid: str) -> str:
+    return rid[-4:-1] if len(rid) >= 4 else ("000" + rid)[-4:-1]
+
+
+def _tracked(fam: str, rid: str) -> str:
+    return f"{fam}/{_shard(rid)}/{rid}"
+
+
 def run_measured(cmd, cwd, timeout=86400):
     t = time.perf_counter()
     with tempfile.TemporaryFile() as outf:
@@ -111,7 +119,8 @@ def main():
             rec["output_parity"] = (d == digest)
             rec["html_files_after"] = c
         elif sc == "targeted-int":
-            names = ["works/" + x if a.project == "works-and-authors" else "books/" + x for x in target_names[:800]]
+            fam = "works" if a.project == "works-and-authors" else "books"
+            names = [f"{fam}/{_shard(x)}/{x}" for x in target_names[:800]]
             if not names:
                 rec["error"] = "no targets"
             else:

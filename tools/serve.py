@@ -77,7 +77,16 @@ class State:
         safe = posixpath.normpath(rel)
         if safe.startswith("..") or safe.startswith("/"):
             return None
-        candidates = [base / safe]
+        candidates = []
+        parts = safe.split("/")
+        if len(parts) == 2 and parts[0] in ("works", "authors", "books"):
+            fam, rid = parts
+            sh = _shard(rid)
+            candidates.append(base / fam / sh / (rid + ".html"))
+        elif len(parts) == 3 and parts[0] in ("works", "authors", "books"):
+            # also accept the actual tracked/output path directly
+            candidates.append(base / safe + ".html")
+        candidates.append(base / safe)
         if "." not in posixpath.basename(safe):
             candidates.append(base / (safe + ".html"))
             candidates.append(base / safe / "index.html")
@@ -85,6 +94,12 @@ class State:
             if p.is_file():
                 return p
         return None
+
+
+def _shard(rid: str) -> str:
+    if len(rid) >= 4:
+        return rid[-4:-1]
+    return ("000" + rid)[-4:-1]
 
 
 def make_handler(state: State):

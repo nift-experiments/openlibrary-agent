@@ -6,7 +6,7 @@
     "output-ext": ".html",
     "default-template": "templates/template.html",
     "build-threads": -1,
-    "incremental-mode": "hybrid",
+    "incremental-mode": "modified",
     "template-engine": "vm",
     "minify-exts": [],
     "optional-content": true

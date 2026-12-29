@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"encoding/json"
 	"flag"
@@ -25,6 +26,8 @@ type applyState struct {
 	redirectOps   []map[string]any
 	indexOverlay  map[string]map[string][]string // index name -> bucket filename -> lines
 	stats         map[string]int64
+	redirectShards map[int]map[string]string
+	redirectOverlay map[string]string
 }
 
 func (st *applyState) ctxPath(family, key string) string {
@@ -1322,6 +1325,126 @@ type event struct {
 	RedirectTo string          `json:"redirect_to"`
 }
 
+
+func (st *applyState) initRedirectStore(root string) error {
+	st.redirectShards = map[int]map[string]string{}
+	st.redirectOverlay = map[string]string{}
+	shared := filepath.Join(root, "shared", "generated")
+	if err := writeRedirectShardsFromCache(shared); err != nil {
+		return err
+	}
+	ov := filepath.Join(shared, "redirects.overlay.tsv")
+	if f, err := os.Open(ov); err == nil {
+		r := bufio.NewReaderSize(f, 1<<20)
+		for {
+			line, err := r.ReadBytes('\n')
+			if len(line) > 0 {
+				line = trimLineEnd(line)
+				parts := strings.SplitN(string(line), "\t", 2)
+				if len(parts) == 2 {
+					st.redirectOverlay[parts[0]] = parts[1]
+				}
+			}
+			if err != nil { break }
+		}
+		f.Close()
+	}
+	lazyRedirectLookup = st.redirectLookup
+	return nil
+}
+
+func (st *applyState) redirectLookup(key string) (string, bool) {
+	if v, ok := st.redirectOverlay[key]; ok {
+		if v == "!" || v == "" {
+			return "", false
+		}
+		return v, true
+	}
+	b := hashBucket(key, NBuckets)
+	m, ok := st.redirectShards[b]
+	if !ok {
+		m = map[string]string{}
+		p := filepath.Join(st.o.Root, "shared", "generated", "redirect-shards", fmt.Sprintf("b%03d.tsv.gz", b))
+		if f, err := os.Open(p); err == nil {
+			if gz, e := gzip.NewReader(bufio.NewReaderSize(f, 1<<20)); e == nil {
+				r := bufio.NewReaderSize(gz, 1<<20)
+				for {
+					line, err := r.ReadBytes('\n')
+					if len(line) > 0 {
+						line = trimLineEnd(line)
+						parts := strings.SplitN(string(line), "\t", 2)
+						if len(parts) == 2 && parts[0] != parts[1] {
+							m[parts[0]] = parts[1]
+						}
+					}
+					if err != nil { break }
+				}
+				gz.Close()
+			}
+			f.Close()
+		}
+		st.redirectShards[b] = m
+	}
+	v, ok := m[key]
+	return v, ok
+}
+
+func writeRedirectShardsFromCache(shared string) error {
+	dir := filepath.Join(shared, "redirect-shards")
+	if entries, err := os.ReadDir(dir); err == nil && len(entries) >= NBuckets {
+		return nil
+	}
+	src := filepath.Join(shared, "redirects.tsv.gz")
+	sf, err := os.Open(src)
+	if err != nil {
+		if os.IsNotExist(err) { return nil }
+		return err
+	}
+	defer sf.Close()
+	gz, err := gzip.NewReader(bufio.NewReaderSize(sf, 1<<20))
+	if err != nil { return err }
+	defer gz.Close()
+	if err := os.MkdirAll(dir, 0o755); err != nil { return err }
+	writers := make([]*gzip.Writer, NBuckets)
+	files := make([]*os.File, NBuckets)
+	defer func() {
+		for i := 0; i < NBuckets; i++ {
+			if writers[i] != nil { writers[i].Close() }
+			if files[i] != nil { files[i].Close() }
+		}
+	}()
+	get := func(b int) (*gzip.Writer, error) {
+		if writers[b] != nil { return writers[b], nil }
+		f, err := os.Create(filepath.Join(dir, fmt.Sprintf("b%03d.tsv.gz", b)))
+		if err != nil { return nil, err }
+		zw, _ := gzip.NewWriterLevel(f, gzip.BestSpeed)
+		files[b] = f; writers[b] = zw
+		return zw, nil
+	}
+	r := bufio.NewReaderSize(gz, 1<<20)
+	for {
+		line, err := r.ReadBytes('\n')
+		if len(line) > 0 {
+			line = trimLineEnd(line)
+			i := bytes.IndexByte(line, '\t')
+			if i > 0 {
+				from := string(line[:i])
+				b := hashBucket(from, NBuckets)
+				w, e := get(b)
+				if e == nil { w.Write(line); w.Write([]byte("\n")) }
+			}
+		}
+		if err != nil { break }
+	}
+	for i := 0; i < NBuckets; i++ {
+		if writers[i] != nil {
+			writers[i].Close(); writers[i] = nil
+			files[i].Close(); files[i] = nil
+		}
+	}
+	return nil
+}
+
 func loadCachedRedirects(root string) error {
 	redirectMap = map[string]string{}
 	deleteSet = map[string]bool{}
@@ -1386,12 +1509,12 @@ func runApply(args []string) error {
 	if err := os.MkdirAll(*outDir, 0o755); err != nil {
 		return err
 	}
-	if err := loadCachedRedirects(o.Root); err != nil {
-		return err
-	}
 	st := &applyState{o: o, authorCache: map[string]string{}, authorMissing: map[string]bool{},
 		targets: map[string]map[string]bool{}, searchRows: map[string]map[string]any{},
 		searchDeletes: map[string]bool{}, deleteBuckets: map[string]int{}, indexOverlay: map[string]map[string][]string{}, stats: map[string]int64{}}
+	if err := st.initRedirectStore(o.Root); err != nil {
+		return err
+	}
 	t0 := time.Now()
 	f, err := os.Open(*eventsPath)
 	if err != nil {

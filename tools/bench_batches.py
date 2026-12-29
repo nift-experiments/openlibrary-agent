@@ -8,6 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 NIFT = os.environ.get("NIFT_BIN", "nift")
 
 
+def _shard(rid: str) -> str:
+    return rid[-4:-1] if len(rid) >= 4 else ("000" + rid)[-4:-1]
+
+
+def _tracked(fam: str, rid: str) -> str:
+    return f"{fam}/{_shard(rid)}/{rid}"
+
+
 def raw_part_files(raw: Path, fam: str):
     return sorted((raw / fam).glob("part-*.tsv"))
 
@@ -86,7 +94,7 @@ def main():
     ed_ids_available = first_keys(raw, "editions", max(sizes) + 10)
     base_files = {}
     for wid in work_ids_available[:max(sizes) + 5]:
-        p = ROOT / "works-and-authors" / "public" / "works" / (wid + ".html")
+        p = ROOT / "works-and-authors" / "public" / "works" / _shard(wid) / (wid + ".html")
         base_files[("works", wid)] = file_sha(p)
     for eid in ed_ids_available[:max(sizes) + 5]:
         p = ROOT / "editions" / "public" / "books" / (eid + ".html")
@@ -113,10 +121,10 @@ def main():
         rec = run_incremental(ep, ROOT / "benchmarks" / "out" / f"batches-mod-{n}.json")
         marker_ok = True
         for key in ids[:3]:
-            html = (ROOT / "works-and-authors" / "public" / "works" / (key.split("/")[-1] + ".html")).read_text(encoding="utf-8", errors="replace")
+            html = (ROOT / "works-and-authors" / "public" / "works" / _shard(key.split("/")[-1]) / (key.split("/")[-1] + ".html")).read_text(encoding="utf-8", errors="replace")
             if "[batch-edit]" not in html: marker_ok = False
         rec2 = run_incremental(rp, ROOT / "benchmarks" / "out" / f"batches-mod-{n}-revert.json")
-        restored = all(file_sha(ROOT / "works-and-authors" / "public" / "works" / (k.split("/")[-1] + ".html")) == base_files.get(("works", k.split("/")[-1])) for k in ids if ("works", k.split("/")[-1]) in base_files)
+        restored = all(file_sha(ROOT / "works-and-authors" / "public" / "works" / _shard(k.split("/")[-1]) / (k.split("/")[-1] + ".html")) == base_files.get(("works", k.split("/")[-1])) for k in ids if ("works", k.split("/")[-1]) in base_files)
         after = nift_state("works-and-authors")
         out["workloads"][f"modify_works_{n}"] = {"apply": rec, "revert": rec2, "marker_ok": marker_ok,
                                                  "restored_output": restored, "state_before": before, "state_after": after}
@@ -145,10 +153,10 @@ def main():
         rp.write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in revert) + "\n")
         before = nift_state("editions")
         rec = run_incremental(ep, ROOT / "benchmarks" / "out" / f"batches-add-{n}.json")
-        exists = all((ROOT / "editions" / "public" / "books" / (eid + ".html")).exists() for eid in added_ids[:5])
+        exists = all((ROOT / "editions" / "public" / "books" / _shard(eid) / (eid + ".html")).exists() for eid in added_ids[:5])
         rec2 = run_incremental(rp, ROOT / "benchmarks" / "out" / f"batches-add-{n}-remove.json")
-        gone = all(not (ROOT / "editions" / "public" / "books" / (eid + ".html")).exists() for eid in added_ids[:5])
-        restored = all(file_sha(ROOT / "works-and-authors" / "public" / "works" / (k.split("/")[-1] + ".html")) == base_files.get(("works", k.split("/")[-1])) for k in work_keys[:5] if ("works", k.split("/")[-1]) in base_files)
+        gone = all(not (ROOT / "editions" / "public" / "books" / _shard(eid) / (eid + ".html")).exists() for eid in added_ids[:5])
+        restored = all(file_sha(ROOT / "works-and-authors" / "public" / "works" / _shard(k.split("/")[-1]) / (k.split("/")[-1] + ".html")) == base_files.get(("works", k.split("/")[-1])) for k in work_keys[:5] if ("works", k.split("/")[-1]) in base_files)
         after = nift_state("editions")
         out["workloads"][f"add_delete_editions_{n}"] = {"add": rec, "delete": rec2, "outputs_exist": exists,
                                                        "outputs_removed": gone, "works_restored": restored,

@@ -314,7 +314,7 @@ func buildWorkAgent(w *WorkEntry, eds []map[string]any, authorNames map[string]s
 	addSec("Provenance", prov)
 	title := firstString(r, "title")
 	return map[string]any{
-		"k": "work", "i": w.ID, "u": "/works/" + w.ID, "url": "/works/" + w.ID, "title": title,
+		"k": "work", "i": w.ID, "u": "/works/" + w.ID, "url": "/works/" + w.ID, "title": title, "crumb": "Works", "crumbURL": "/works",
 		"t": title, "st": firstString(r, "subtitle"),
 		"au": au, "sec": secs,
 	}
@@ -605,7 +605,7 @@ func buildEditionAgent(e *EditionEntry, workLookup map[string]*WorkEntry, author
 	addSec("Provenance", prov)
 	title := firstString(r, "title")
 	return map[string]any{
-		"k": "edition", "i": e.ID, "u": "/books/" + e.ID, "url": "/books/" + e.ID, "title": title,
+		"k": "edition", "i": e.ID, "u": "/books/" + e.ID, "url": "/books/" + e.ID, "title": title, "crumb": "Editions", "crumbURL": "/books",
 		"t": title, "st": firstString(r, "subtitle"),
 		"au": au, "sec": secs,
 	}
@@ -757,7 +757,7 @@ func buildAuthorAgent(id, key string, r map[string]any, works []map[string]any) 
 	addSec("Provenance", prov)
 	name := firstString(r, "name", "personal_name", "fuller_name")
 	return map[string]any{
-		"k": "author", "i": id, "u": "/authors/" + id, "url": "/authors/" + id, "title": name,
+		"k": "author", "i": id, "u": "/authors/" + id, "url": "/authors/" + id, "title": name, "crumb": "Authors", "crumbURL": "/authors",
 		"t": name,
 		"st": strings.Join(stringList(r, "alternate_names"), ", "),
 		"au": []any{}, "sec": secs,

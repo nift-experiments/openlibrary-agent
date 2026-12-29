@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "mode": "agent",
+  "root": ".",
+  "seconds": 109.558,
+  "checks": {
+    "routes_and_files_books": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "routes": 4883144
+    },
+    "sample_html_and_links": {
+      "contexts_checked": 120,
+      "html_bad": 0,
+      "link_bad": 0,
+      "ok": true
+    },
+    "search_manifest_counts": {
+      "manifest": {
+        "authors": 0,
+        "books": 4883144,
+        "works": 0
+      },
+      "ok": true,
+      "routes": {
+        "books": 4883144
+      }
+    },
+    "search_sqlite_counts": {
+      "docs_rows": 4883144,
+      "ok": true,
+      "shards_bad": 0
+    },
+    "sitemap_base": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8
+    },
+    "sitemap_books": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 4883144
+    },
+    "tracked_editions": {
+      "base_entries": 1,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_books": 0,
+      "missing_in_tracked_books": 0,
+      "ok": true,
+      "tracked_books": 4883144,
+      "unknown": 0
+    }
+  },
+  "errors": []
+}
