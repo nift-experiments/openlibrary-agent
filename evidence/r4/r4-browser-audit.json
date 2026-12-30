@@ -1,0 +1,944 @@
+{
+  "url": "http://127.0.0.1:18092/sites/openlibrary/",
+  "viewports": {
+    "desktop": {
+      "status": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 31569,
+      "pageOverflow": false,
+      "wideElements": [
+        {
+          "tag": "A",
+          "cls": "skip",
+          "text": "Skip to report",
+          "left": -999,
+          "right": -865
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "11 Verification",
+          "left": 1444,
+          "right": 1527
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "12 Production",
+          "left": 1543,
+          "right": 1625
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "13 Opinion",
+          "left": 1641,
+          "right": 1705
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "14 Limits",
+          "left": 1721,
+          "right": 1774
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "15 Evidence",
+          "left": 1790,
+          "right": 1859
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Faithful stages",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Agent stages",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 1.4972, \"tracking_registry\": 0.0, \"nift_b",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 1.5182, \"tracking_registry\": 0.0, \"nift_b",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 3.4388, \"tracking_registry\": 0.0, \"nift_b",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 3.247, \"tracking_registry\": 0.0, \"nift_bu",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "add then delete",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "add then delete",
+          "left": 1477,
+          "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "",
+          "left": 1477,
+          "right": 2262
+        }
+      ],
+      "charts": [
+        {
+          "index": 0,
+          "w": 671,
+          "h": 545,
+          "texts": 1,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 1,
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "w": 352,
+          "h": 171,
+          "texts": 17,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 2,
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "w": 352,
+          "h": 160,
+          "texts": 11,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 3,
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "w": 352,
+          "h": 66,
+          "texts": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 4,
+          "label": "Nift full build time vs catalogue size",
+          "w": 352,
+          "h": 160,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 5,
+          "label": "Complete publication pipeline vs catalogue size",
+          "w": 352,
+          "h": 160,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 6,
+          "label": "Worker scaling — works-and-authors 100k full build",
+          "w": 352,
+          "h": 165,
+          "texts": 13,
+          "clipped": [],
+          "overlaps": []
+        }
+      ],
+      "missingFragments": [],
+      "h1": "115,143,338 Open Library records.Two complete migration architectures, one coherent catalogue.",
+      "hasMain": true,
+      "hasSkip": true,
+      "hasNav": true,
+      "imgsMissingAlt": 0,
+      "emptyLinks": 0
+    },
+    "tablet": {
+      "status": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "height": 33075,
+      "pageOverflow": false,
+      "wideElements": [
+        {
+          "tag": "A",
+          "cls": "skip",
+          "text": "Skip to report",
+          "left": -999,
+          "right": -865
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "07 Batches",
+          "left": 976,
+          "right": 1040
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "08 Recovery",
+          "left": 1056,
+          "right": 1127
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "09 Portability",
+          "left": 1143,
+          "right": 1220
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "10 Serving",
+          "left": 1236,
+          "right": 1298
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "11 Verification",
+          "left": 1314,
+          "right": 1397
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "12 Production",
+          "left": 1413,
+          "right": 1495
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "13 Opinion",
+          "left": 1511,
+          "right": 1575
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "14 Limits",
+          "left": 1591,
+          "right": 1644
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "15 Evidence",
+          "left": 1660,
+          "right": 1729
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Pipeline",
+          "left": 939,
+          "right": 1037
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Go verify",
+          "left": 1037,
+          "right": 1148
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "3168.95 s",
+          "left": 939,
+          "right": 1037
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "214.32 s PASS",
+          "left": 1037,
+          "right": 1148
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "2745.41 s",
+          "left": 939,
+          "right": 1037
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "112.78 s PASS",
+          "left": 1037,
+          "right": 1148
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "5914.37 s",
+          "left": 939,
+          "right": 1037
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "327.10 s PASS",
+          "left": 1037,
+          "right": 1148
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "4148.01 s",
+          "left": 939,
+          "right": 1037
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "172.64 s PASS",
+          "left": 1037,
+          "right": 1148
+        }
+      ],
+      "charts": [
+        {
+          "index": 0,
+          "w": 576,
+          "h": 468,
+          "texts": 1,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 1,
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "w": 300,
+          "h": 146,
+          "texts": 17,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 2,
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "w": 300,
+          "h": 136,
+          "texts": 11,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 3,
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "w": 300,
+          "h": 56,
+          "texts": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 4,
+          "label": "Nift full build time vs catalogue size",
+          "w": 300,
+          "h": 136,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 5,
+          "label": "Complete publication pipeline vs catalogue size",
+          "w": 300,
+          "h": 136,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 6,
+          "label": "Worker scaling — works-and-authors 100k full build",
+          "w": 300,
+          "h": 141,
+          "texts": 13,
+          "clipped": [],
+          "overlaps": []
+        }
+      ],
+      "missingFragments": [],
+      "h1": "115,143,338 Open Library records.Two complete migration architectures, one coherent catalogue.",
+      "hasMain": true,
+      "hasSkip": true,
+      "hasNav": true,
+      "imgsMissingAlt": 0,
+      "emptyLinks": 0
+    },
+    "mobile": {
+      "status": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 70189,
+      "pageOverflow": false,
+      "wideElements": [
+        {
+          "tag": "A",
+          "cls": "skip",
+          "text": "Skip to report",
+          "left": -999,
+          "right": -865
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "02 Snapshot",
+          "left": 371,
+          "right": 443
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "03 Architecture",
+          "left": 459,
+          "right": 548
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "03b Industry",
+          "left": 564,
+          "right": 639
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "04 Scaling & builds",
+          "left": 655,
+          "right": 765
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "05 Incremental",
+          "left": 781,
+          "right": 869
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "06 Targeted",
+          "left": 885,
+          "right": 955
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "07 Batches",
+          "left": 971,
+          "right": 1035
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "08 Recovery",
+          "left": 1051,
+          "right": 1121
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "09 Portability",
+          "left": 1137,
+          "right": 1215
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "10 Serving",
+          "left": 1231,
+          "right": 1292
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "11 Verification",
+          "left": 1308,
+          "right": 1392
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "12 Production",
+          "left": 1408,
+          "right": 1489
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "13 Opinion",
+          "left": 1505,
+          "right": 1570
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "14 Limits",
+          "left": 1586,
+          "right": 1638
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "15 Evidence",
+          "left": 1654,
+          "right": 1724
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Search (R2)",
+          "left": 303,
+          "right": 404
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Sitemaps (R2)",
+          "left": 404,
+          "right": 519
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Pipeline R1",
+          "left": 519,
+          "right": 620
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Pipeline R2",
+          "left": 620,
+          "right": 722
+        }
+      ],
+      "charts": [
+        {
+          "index": 0,
+          "w": 363,
+          "h": 295,
+          "texts": 1,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 1,
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "w": 332,
+          "h": 161,
+          "texts": 17,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 2,
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "w": 332,
+          "h": 151,
+          "texts": 11,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 3,
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "w": 332,
+          "h": 62,
+          "texts": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 4,
+          "label": "Nift full build time vs catalogue size",
+          "w": 332,
+          "h": 151,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 5,
+          "label": "Complete publication pipeline vs catalogue size",
+          "w": 332,
+          "h": 151,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 6,
+          "label": "Worker scaling — works-and-authors 100k full build",
+          "w": 332,
+          "h": 156,
+          "texts": 13,
+          "clipped": [],
+          "overlaps": []
+        }
+      ],
+      "missingFragments": [],
+      "h1": "115,143,338 Open Library records.Two complete migration architectures, one coherent catalogue.",
+      "hasMain": true,
+      "hasSkip": true,
+      "hasNav": true,
+      "imgsMissingAlt": 0,
+      "emptyLinks": 0
+    },
+    "narrow": {
+      "status": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "height": 81564,
+      "pageOverflow": false,
+      "wideElements": [
+        {
+          "tag": "A",
+          "cls": "skip",
+          "text": "Skip to report",
+          "left": -999,
+          "right": -865
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "01c Round 3",
+          "left": 283,
+          "right": 355
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "02 Snapshot",
+          "left": 371,
+          "right": 443
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "03 Architecture",
+          "left": 459,
+          "right": 548
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "03b Industry",
+          "left": 564,
+          "right": 639
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "04 Scaling & builds",
+          "left": 655,
+          "right": 765
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "05 Incremental",
+          "left": 781,
+          "right": 869
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "06 Targeted",
+          "left": 885,
+          "right": 955
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "07 Batches",
+          "left": 971,
+          "right": 1035
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "08 Recovery",
+          "left": 1051,
+          "right": 1121
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "09 Portability",
+          "left": 1137,
+          "right": 1215
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "10 Serving",
+          "left": 1231,
+          "right": 1292
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "11 Verification",
+          "left": 1308,
+          "right": 1392
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "12 Production",
+          "left": 1408,
+          "right": 1489
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "13 Opinion",
+          "left": 1505,
+          "right": 1570
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "14 Limits",
+          "left": 1586,
+          "right": 1638
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "15 Evidence",
+          "left": 1654,
+          "right": 1724
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Search (R2)",
+          "left": 303,
+          "right": 404
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Sitemaps (R2)",
+          "left": 404,
+          "right": 519
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "text": "Pipeline R1",
+          "left": 519,
+          "right": 620
+        }
+      ],
+      "charts": [
+        {
+          "index": 0,
+          "w": 293,
+          "h": 238,
+          "texts": 1,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 1,
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "w": 262,
+          "h": 127,
+          "texts": 17,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 2,
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "w": 262,
+          "h": 119,
+          "texts": 11,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 3,
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "w": 262,
+          "h": 49,
+          "texts": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 4,
+          "label": "Nift full build time vs catalogue size",
+          "w": 262,
+          "h": 119,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 5,
+          "label": "Complete publication pipeline vs catalogue size",
+          "w": 262,
+          "h": 119,
+          "texts": 10,
+          "clipped": [],
+          "overlaps": []
+        },
+        {
+          "index": 6,
+          "label": "Worker scaling — works-and-authors 100k full build",
+          "w": 262,
+          "h": 123,
+          "texts": 13,
+          "clipped": [],
+          "overlaps": []
+        }
+      ],
+      "missingFragments": [],
+      "h1": "115,143,338 Open Library records.Two complete migration architectures, one coherent catalogue.",
+      "hasMain": true,
+      "hasSkip": true,
+      "hasNav": true,
+      "imgsMissingAlt": 0,
+      "emptyLinks": 0
+    }
+  },
+  "home": {
+    "home_desktop": {
+      "status": 200,
+      "title": "Nift Labs — ideas put to the test",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pageOverflow": false,
+      "wideElements": [],
+      "hasOpenLibrary": true,
+      "text": true,
+      "descriptionRound4": true
+    },
+    "sites_desktop": {
+      "status": 200,
+      "title": "Website experiments — Nift Labs",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pageOverflow": false,
+      "wideElements": [],
+      "hasOpenLibrary": true,
+      "text": true,
+      "descriptionRound4": true
+    },
+    "home_mobile": {
+      "status": 200,
+      "title": "Nift Labs — ideas put to the test",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pageOverflow": false,
+      "wideElements": [],
+      "hasOpenLibrary": true,
+      "text": true,
+      "descriptionRound4": true
+    },
+    "sites_mobile": {
+      "status": 200,
+      "title": "Website experiments — Nift Labs",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pageOverflow": false,
+      "wideElements": [],
+      "hasOpenLibrary": true,
+      "text": true,
+      "descriptionRound4": true
+    }
+  },
+  "errors": []
+}

@@ -15,6 +15,7 @@ Canonical final evidence (prefer these files when citing results):
 - `r4-infrastructure-lifecycle.json` — estimated Round-4/cumulative spend and verified cleanup inventory.
 - `r4-benchmark-summary.md` — concise outreach/infographic benchmark summary with qualifications.
 - `r4-publication-validation.json` — local full-site validation diagnostic (stale ignored public assets for concurrent campaigns; Open Library had zero validation errors; remaining errors were pre-existing LeftToSolve styling issues).
+- `r4-browser-audit.json` — Playwright desktop/tablet/mobile/narrow layout audit (four viewports, zero console/request errors, zero page overflow, zero chart clipping/overlaps, all fragment anchors valid; homepage/sites inventory also checked).
 - `nift-mon-r4-*.jsonl`, `time-r4-*.txt`, `r4-p*-*.log`, `links-r4-p*.json` — per-partition resource monitoring, timing and logs.
 
 Superseded/intermediate evidence retained for transparency (not for headline figures):

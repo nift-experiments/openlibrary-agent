@@ -49,5 +49,16 @@
     "method": "cache-busted HTTP requests after GitHub Pages deployment run 52689480382 completed",
     "result": "local/deployed byte hashes matched for /, /sites/, /sites/openlibrary/; assets 200"
   },
-  "generated": "2026-12-30T06:12:16.132596+00:00"
+  "generated": "2026-12-30T06:12:16.132596+00:00",
+  "browser_audit": {
+    "file": "r4-browser-audit.json",
+    "viewports": [
+      "desktop 1440x900",
+      "tablet 1024x768",
+      "mobile 390x844",
+      "narrow 320x640"
+    ],
+    "result": "All four report viewports passed: status 200, zero console/page errors, zero failed requests, no page horizontal overflow, no SVG chart label clipping or overlaps, no missing fragment anchors. Homepage and /sites/ passed desktop+mobile no-overflow and Open Library card/description checks.",
+    "fixes": "Wrapped search benchmark table in .table-scroll div; widened three chart SVGs by 20 viewBox units; shortened overlapping industry chart labels and hero SVG caption; added responsive CSS for .grid2/chart-grid and card text wrapping in Open Library report.css."
+  }
 }

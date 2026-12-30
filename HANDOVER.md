@@ -392,3 +392,8 @@ Report source commit `d7495ea8cb3496d03b5644bd6c1e946f974444c7` on `origin/metho
 - Concise outreach/infographic summary: `evidence/r4/r4-benchmark-summary.md` (with qualifications and no world-record claim).
 - Evidence map distinguishing canonical final files from superseded pre-repair/intermediate files: `evidence/r4/README.md`.
 - Remaining engineering opportunities recorded for future work (not another infrastructure round): (1) large-scale search optimisation/calibrated global ranking without sacrificing exact totals; (2) full monthly reconciliation against a complete October baseline for all 2.4M events; (3) production deployment hardening (CDN/proxy, atomic release/rollback, HA, monitoring/SLOs, auth/rate limits, full accessibility audit); (4) large-project graceful cancellation latency (the p0 WA incident took 680.2 s wall from start to exit, ≈80 s signal-to-exit at 600 s timeout; resumption rebuilt exactly the remaining 9,105,544 pages).
+
+### Editorial publication audit follow-up
+
+- Fixed Open Library-specific presentation defects found by browser audit: wrapped the new search benchmark table in `.table-scroll`; widened three SVG chart viewBoxes to prevent 2–3 px clipping; shortened overlapping industry chart labels and the hero caption; added narrow-screen CSS for `.grid2`, `.chart-grid` and card text wrapping in Open Library `report.css`.
+- Playwright audit across 1440×900, 1024×768, 390×844 and 320×640 passed with zero page horizontal overflow, zero chart label clipping/overlaps, zero console/page errors, zero failed requests and all local fragment anchors valid. Homepage and `/sites/` passed desktop/mobile checks. Evidence: `evidence/r4/r4-browser-audit.json` and `r4-publication-validation.json`.
