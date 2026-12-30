@@ -1,0 +1,9 @@
+
+[prepare] root=/mnt/out/projects/ol-agent-p2of5/openlibrary-agent mode=agent raw=/mnt/out/raw/ol_dump_2026-11-30 workers=4 bucket-workers=4
+[prepare] snapshot redirect/delete maps loaded (24.26s)
+[prepare] authors raw=15635340 prepared=15635340 (118.4s)
+[prepare] works raw=42129289 links=45689756 missing-author=42 (440.8s)
+[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1084.2s)
+[prepare] work/edition buckets done (3392.5s)
+[prepare] author buckets done (434.1s)
+[prepare] complete: works=8421638 authors=3126355 editions=11475166 total=5550.7s

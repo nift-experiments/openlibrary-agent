@@ -186,29 +186,45 @@ def _read_conn(path: Path):
     return c
 
 
-def query_search(search_root: Path, shards: int, q: str, family: str = "", page: int = 1, per_page: int = 20):
+def _query_shard(task):
+    search_root, fq, fam, s, limit = task
+    p = db_path(Path(search_root), fam, s)
+    if not p.exists():
+        return 0, []
+    total = 0
+    rows = []
+    try:
+        c = _read_conn(p)
+        try:
+            total = c.execute("SELECT count(*) FROM records WHERE records MATCH ?", (fq,)).fetchone()[0]
+        except sqlite3.OperationalError:
+            pass
+        cur = c.execute(f"SELECT {SELECT_COLS} FROM records WHERE records MATCH ? ORDER BY bm25(records) LIMIT ?", (fq, limit))
+        rows = cur.fetchall()
+    except sqlite3.OperationalError as e:
+        if "no such table" not in str(e):
+            raise
+    return total, rows
+
+def query_search(search_root: Path, shards: int, q: str, family: str = "", page: int = 1, per_page: int = 20, executor=None, workers: int = 8):
     fq = sanitize_query(q)
     if not fq:
         return {"query": q, "total": 0, "page": page, "per_page": per_page, "results": []}
     fams = [family] if family in ("works", "authors", "books") else ["works", "authors", "books"]
+    tasks = [(str(search_root), fq, fam, s, per_page * 4) for fam in fams for s in range(shards)]
+    if executor is not None:
+        out = list(executor.map(_query_shard, tasks))
+    elif workers and len(tasks) > 1:
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            out = list(ex.map(_query_shard, tasks))
+    else:
+        out = [_query_shard(t) for t in tasks]
     rows = []
     total = 0
-    for fam in fams:
-        for s in range(shards):
-            p = db_path(search_root, fam, s)
-            if not p.exists():
-                continue
-            try:
-                c = _read_conn(p)
-                try:
-                    total += c.execute("SELECT count(*) FROM records WHERE records MATCH ?", (fq,)).fetchone()[0]
-                except sqlite3.OperationalError:
-                    pass
-                cur = c.execute(f"SELECT {SELECT_COLS} FROM records WHERE records MATCH ? ORDER BY bm25(records) LIMIT ?", (fq, per_page * 4))
-                rows.extend(cur.fetchall())
-            except sqlite3.OperationalError as e:
-                if "no such table" not in str(e):
-                    raise
+    for t, rs in out:
+        total += t
+        rows.extend(rs)
     rows.sort(key=lambda r: r[13])
     off = max(0, (page - 1) * per_page)
     sliced = rows[off:off + per_page]

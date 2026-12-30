@@ -1,0 +1,18 @@
+{
+  "bad_format": 0,
+  "broken": 0,
+  "canonical_links": 14378,
+  "link_files": 5,
+  "link_observations": 14379,
+  "ok": true,
+  "redirect_links_broken": 0,
+  "redirect_links_resolved": 1,
+  "redirect_map_entries": 1844015,
+  "route_ids": 115143338,
+  "sample_broken": [],
+  "sample_redirect_links": [
+    "works/OL17673674W -\u003e /works/OL455515W -\u003e /works/OL455238W"
+  ],
+  "seconds": 137.927,
+  "unique_source_target_pairs": 14379
+}

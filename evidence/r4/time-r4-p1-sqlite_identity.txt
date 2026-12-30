@@ -1,0 +1,23 @@
+	Command being timed: "python3 /root/in/check_sqlite_identity.py --root /mnt/out/projects/ol-agent-p1of5/openlibrary-agent --out /root/out/sqlite-identity-p1.json --partition 1 --partitions 5"
+	User time (seconds): 358.20
+	System time (seconds): 70.44
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:05.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3956180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2395500
+	Voluntary context switches: 1217481
+	Involuntary context switches: 1824
+	Swaps: 0
+	File system inputs: 18000362
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

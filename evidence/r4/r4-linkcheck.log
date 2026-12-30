@@ -1,0 +1,15 @@
+{
+  "bad_format": 0,
+  "broken": 1,
+  "link_files": 5,
+  "link_observations": 14379,
+  "ok": false,
+  "route_ids": 115143338,
+  "sample_broken": [
+    "works/OL17673674W -\u003e /works/OL455515W"
+  ],
+  "seconds": 117.418,
+  "unique_source_target_pairs": 14379
+}
+
+error: linkcheck failed

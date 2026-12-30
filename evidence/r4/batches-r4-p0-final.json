@@ -1,0 +1,792 @@
+{
+  "partition": 0,
+  "partitions": 5,
+  "mode": "agent",
+  "workloads": {
+    "add_delete_editions_1": {
+      "add": {
+        "wall_seconds": 3.73566,
+        "report": {
+          "mode": "agent",
+          "events": 2,
+          "seconds": 3.6751,
+          "stages": {
+            "apply_contexts": 0.0242,
+            "tracking_registry": 0.0447,
+            "nift_build": 0.1449,
+            "search_update": 2.676,
+            "sitemaps": 0.7263
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.625,
+            "tracking_registry": 15.625,
+            "nift_build": 18.785,
+            "search_update": null,
+            "sitemaps": 49.75
+          },
+          "targets": 2,
+          "tracked_ops": 1,
+          "search_rows": 2,
+          "search_deletes": 0,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-add-1.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.0242,
+              "max_rss_mib": 15.625,
+              "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 0,\n  \"search_rows\": 2,\n  \"seconds\": 0.014,\n  \"stats\": {\n    \"editions_add\": 1,\n    \"events\": 1,\n    \"seconds\": 14\n  },\n  \"targets\": {\n    \"editions\": 1,\n    \"works-and-authors\": 1\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.0447,
+              "max_rss_mib": 15.625,
+              "ops": 1
+            },
+            "nift_build": {
+              "seconds": 0.1449,
+              "max_rss_mib": 18.785,
+              "targets": 2
+            },
+            "search_update": {
+              "seconds": 2.676,
+              "rows": 2,
+              "deletes": 0
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.7263,
+              "max_rss_mib": 49.75,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.671\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "delete": {
+        "wall_seconds": 1.00868,
+        "report": {
+          "mode": "agent",
+          "events": 2,
+          "seconds": 0.9578,
+          "stages": {
+            "apply_contexts": 0.0047,
+            "tracking_registry": 0.1091,
+            "nift_build": 0.0122,
+            "search_update": 0.0856,
+            "sitemaps": 0.7057
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.625,
+            "tracking_registry": 19.219,
+            "nift_build": 15.625,
+            "search_update": null,
+            "sitemaps": 41.125
+          },
+          "targets": 1,
+          "tracked_ops": 1,
+          "search_rows": 1,
+          "search_deletes": 1,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-del-1.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.0047,
+              "max_rss_mib": 15.625,
+              "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 1,\n  \"search_rows\": 1,\n  \"seconds\": 0.001,\n  \"stats\": {\n    \"editions_delete\": 1,\n    \"events\": 1,\n    \"seconds\": 1\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.1091,
+              "max_rss_mib": 19.219,
+              "ops": 1
+            },
+            "nift_build": {
+              "seconds": 0.0122,
+              "max_rss_mib": 15.625,
+              "targets": 1
+            },
+            "search_update": {
+              "seconds": 0.0856,
+              "rows": 1,
+              "deletes": 1
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.7057,
+              "max_rss_mib": 41.125,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.654\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "outputs_exist": true,
+      "outputs_removed": true,
+      "works_restored": true
+    },
+    "add_delete_editions_10": {
+      "add": {
+        "wall_seconds": 1.24432,
+        "report": {
+          "mode": "agent",
+          "events": 20,
+          "seconds": 1.1886,
+          "stages": {
+            "apply_contexts": 0.0316,
+            "tracking_registry": 0.0387,
+            "nift_build": 0.1849,
+            "search_update": 0.1855,
+            "sitemaps": 0.7031
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.5,
+            "tracking_registry": 15.625,
+            "nift_build": 19.035,
+            "search_update": null,
+            "sitemaps": 50.125
+          },
+          "targets": 20,
+          "tracked_ops": 10,
+          "search_rows": 20,
+          "search_deletes": 0,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-add-10.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.0316,
+              "max_rss_mib": 15.5,
+              "stdout_tail": "{\n  \"events\": 10,\n  \"search_deletes\": 0,\n  \"search_rows\": 20,\n  \"seconds\": 0.028,\n  \"stats\": {\n    \"editions_add\": 10,\n    \"events\": 10,\n    \"seconds\": 27\n  },\n  \"targets\": {\n    \"editions\": 10,\n    \"works-and-authors\": 10\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.0387,
+              "max_rss_mib": 15.625,
+              "ops": 10
+            },
+            "nift_build": {
+              "seconds": 0.1849,
+              "max_rss_mib": 19.035,
+              "targets": 20
+            },
+            "search_update": {
+              "seconds": 0.1855,
+              "rows": 20,
+              "deletes": 0
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.7031,
+              "max_rss_mib": 50.125,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.649\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "delete": {
+        "wall_seconds": 0.96594,
+        "report": {
+          "mode": "agent",
+          "events": 20,
+          "seconds": 0.9164,
+          "stages": {
+            "apply_contexts": 0.0106,
+            "tracking_registry": 0.0584,
+            "nift_build": 0.0198,
+            "search_update": 0.0881,
+            "sitemaps": 0.6972
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.625,
+            "tracking_registry": 20.703,
+            "nift_build": 15.625,
+            "search_update": null,
+            "sitemaps": 41.125
+          },
+          "targets": 10,
+          "tracked_ops": 10,
+          "search_rows": 10,
+          "search_deletes": 10,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-del-10.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.0106,
+              "max_rss_mib": 15.625,
+              "stdout_tail": "{\n  \"events\": 10,\n  \"search_deletes\": 10,\n  \"search_rows\": 10,\n  \"seconds\": 0.007,\n  \"stats\": {\n    \"editions_delete\": 10,\n    \"events\": 10,\n    \"seconds\": 6\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 10\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.0584,
+              "max_rss_mib": 20.703,
+              "ops": 10
+            },
+            "nift_build": {
+              "seconds": 0.0198,
+              "max_rss_mib": 15.625,
+              "targets": 10
+            },
+            "search_update": {
+              "seconds": 0.0881,
+              "rows": 10,
+              "deletes": 10
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.6972,
+              "max_rss_mib": 41.125,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.643\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "outputs_exist": true,
+      "outputs_removed": true,
+      "works_restored": true
+    },
+    "add_delete_editions_100": {
+      "add": {
+        "wall_seconds": 2.14891,
+        "report": {
+          "mode": "agent",
+          "events": 200,
+          "seconds": 2.0958,
+          "stages": {
+            "apply_contexts": 0.1423,
+            "tracking_registry": 0.061,
+            "nift_build": 0.9241,
+            "search_update": 0.2051,
+            "sitemaps": 0.694
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.625,
+            "tracking_registry": 16.227,
+            "nift_build": 19.293,
+            "search_update": null,
+            "sitemaps": 50.855
+          },
+          "targets": 200,
+          "tracked_ops": 100,
+          "search_rows": 200,
+          "search_deletes": 0,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-add-100.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.1423,
+              "max_rss_mib": 15.625,
+              "stdout_tail": "{\n  \"events\": 100,\n  \"search_deletes\": 0,\n  \"search_rows\": 200,\n  \"seconds\": 0.138,\n  \"stats\": {\n    \"editions_add\": 100,\n    \"events\": 100,\n    \"seconds\": 137\n  },\n  \"targets\": {\n    \"editions\": 100,\n    \"works-and-authors\": 100\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.061,
+              "max_rss_mib": 16.227,
+              "ops": 100
+            },
+            "nift_build": {
+              "seconds": 0.9241,
+              "max_rss_mib": 19.293,
+              "targets": 200
+            },
+            "search_update": {
+              "seconds": 0.2051,
+              "rows": 200,
+              "deletes": 0
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.694,
+              "max_rss_mib": 50.855,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.643\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "delete": {
+        "wall_seconds": 1.08155,
+        "report": {
+          "mode": "agent",
+          "events": 200,
+          "seconds": 1.0292,
+          "stages": {
+            "apply_contexts": 0.0482,
+            "tracking_registry": 0.0595,
+            "nift_build": 0.0678,
+            "search_update": 0.0951,
+            "sitemaps": 0.6981
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 15.625,
+            "tracking_registry": 20.688,
+            "nift_build": 16.125,
+            "search_update": null,
+            "sitemaps": 41.75
+          },
+          "targets": 100,
+          "tracked_ops": 100,
+          "search_rows": 100,
+          "search_deletes": 100,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-del-100.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.0482,
+              "max_rss_mib": 15.625,
+              "stdout_tail": "{\n  \"events\": 100,\n  \"search_deletes\": 100,\n  \"search_rows\": 100,\n  \"seconds\": 0.044,\n  \"stats\": {\n    \"editions_delete\": 100,\n    \"events\": 100,\n    \"seconds\": 43\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 100\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.0595,
+              "max_rss_mib": 20.688,
+              "ops": 100
+            },
+            "nift_build": {
+              "seconds": 0.0678,
+              "max_rss_mib": 16.125,
+              "targets": 100
+            },
+            "search_update": {
+              "seconds": 0.0951,
+              "rows": 100,
+              "deletes": 100
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.6981,
+              "max_rss_mib": 41.75,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.647\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "outputs_exist": true,
+      "outputs_removed": true,
+      "works_restored": true
+    },
+    "add_delete_editions_1000": {
+      "add": {
+        "wall_seconds": 8.20687,
+        "report": {
+          "mode": "agent",
+          "events": 2000,
+          "seconds": 8.1515,
+          "stages": {
+            "apply_contexts": 1.0185,
+            "tracking_registry": 0.2963,
+            "nift_build": 5.2105,
+            "search_update": 0.6101,
+            "sitemaps": 0.708
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 30.625,
+            "tracking_registry": 24.473,
+            "nift_build": 25.473,
+            "search_update": null,
+            "sitemaps": 62.848
+          },
+          "targets": 2000,
+          "tracked_ops": 1000,
+          "search_rows": 2000,
+          "search_deletes": 0,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-add-1000.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 1.0185,
+              "max_rss_mib": 30.625,
+              "stdout_tail": "{\n  \"events\": 1000,\n  \"search_deletes\": 0,\n  \"search_rows\": 2000,\n  \"seconds\": 1.012,\n  \"stats\": {\n    \"editions_add\": 1000,\n    \"events\": 1000,\n    \"seconds\": 1011\n  },\n  \"targets\": {\n    \"editions\": 1000,\n    \"works-and-authors\": 1000\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.2963,
+              "max_rss_mib": 24.473,
+              "ops": 1000
+            },
+            "nift_build": {
+              "seconds": 5.2105,
+              "max_rss_mib": 25.473,
+              "targets": 2000
+            },
+            "search_update": {
+              "seconds": 0.6101,
+              "rows": 2000,
+              "deletes": 0
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.708,
+              "max_rss_mib": 62.848,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.657\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "delete": {
+        "wall_seconds": 2.52423,
+        "report": {
+          "mode": "agent",
+          "events": 2000,
+          "seconds": 2.4706,
+          "stages": {
+            "apply_contexts": 0.4798,
+            "tracking_registry": 0.0788,
+            "nift_build": 0.5532,
+            "search_update": 0.4096,
+            "sitemaps": 0.7082
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 21.625,
+            "tracking_registry": 21.504,
+            "nift_build": 21.066,
+            "search_update": null,
+            "sitemaps": 48.098
+          },
+          "targets": 1000,
+          "tracked_ops": 1000,
+          "search_rows": 1000,
+          "search_deletes": 1000,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-del-1000.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 0.4798,
+              "max_rss_mib": 21.625,
+              "stdout_tail": "{\n  \"events\": 1000,\n  \"search_deletes\": 1000,\n  \"search_rows\": 1000,\n  \"seconds\": 0.473,\n  \"stats\": {\n    \"editions_delete\": 1000,\n    \"events\": 1000,\n    \"seconds\": 473\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1000\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.0788,
+              "max_rss_mib": 21.504,
+              "ops": 1000
+            },
+            "nift_build": {
+              "seconds": 0.5532,
+              "max_rss_mib": 21.066,
+              "targets": 1000
+            },
+            "search_update": {
+              "seconds": 0.4096,
+              "rows": 1000,
+              "deletes": 1000
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.7082,
+              "max_rss_mib": 48.098,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.658\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "outputs_exist": true,
+      "outputs_removed": true,
+      "works_restored": true
+    },
+    "add_delete_editions_10000": {
+      "add": {
+        "wall_seconds": 37.31533,
+        "report": {
+          "mode": "agent",
+          "events": 20000,
+          "seconds": 37.2293,
+          "stages": {
+            "apply_contexts": 8.4907,
+            "tracking_registry": 2.0214,
+            "nift_build": 21.1185,
+            "search_update": 2.6585,
+            "sitemaps": 0.7908
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 190.75,
+            "tracking_registry": 110.602,
+            "nift_build": 113.977,
+            "search_update": null,
+            "sitemaps": 132.477
+          },
+          "targets": 20000,
+          "tracked_ops": 10000,
+          "search_rows": 20000,
+          "search_deletes": 0,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-add-10000.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 8.4907,
+              "max_rss_mib": 190.75,
+              "stdout_tail": "{\n  \"events\": 10000,\n  \"search_deletes\": 0,\n  \"search_rows\": 20000,\n  \"seconds\": 8.467,\n  \"stats\": {\n    \"editions_add\": 10000,\n    \"events\": 10000,\n    \"seconds\": 8467\n  },\n  \"targets\": {\n    \"editions\": 10000,\n    \"works-and-authors\": 10000\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 2.0214,
+              "max_rss_mib": 110.602,
+              "ops": 10000
+            },
+            "nift_build": {
+              "seconds": 21.1185,
+              "max_rss_mib": 113.977,
+              "targets": 20000
+            },
+            "search_update": {
+              "seconds": 2.6585,
+              "rows": 20000,
+              "deletes": 0
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.7908,
+              "max_rss_mib": 132.477,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 770,\n  \"seconds\": 0.738\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "delete": {
+        "wall_seconds": 18.02622,
+        "report": {
+          "mode": "agent",
+          "events": 20000,
+          "seconds": 17.9502,
+          "stages": {
+            "apply_contexts": 5.219,
+            "tracking_registry": 0.2626,
+            "nift_build": 5.7146,
+            "search_update": 3.7506,
+            "sitemaps": 0.8761
+          },
+          "stage_rss_mib": {
+            "apply_contexts": 122.0,
+            "tracking_registry": 73.996,
+            "nift_build": 74.301,
+            "search_update": null,
+            "sitemaps": 112.176
+          },
+          "targets": 10000,
+          "tracked_ops": 10000,
+          "search_rows": 10000,
+          "search_deletes": 10000,
+          "touched_buckets": 2,
+          "detail": {
+            "apply_contexts": {
+              "command": [
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+                "apply",
+                "--root",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+                "--mode",
+                "agent",
+                "--events",
+                "/root/out/r4-batch-del-10000.jsonl",
+                "--redirects-dir",
+                "/mnt/out/raw/ol_dump_2026-11-30",
+                "--out",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+              ],
+              "seconds": 5.219,
+              "max_rss_mib": 122.0,
+              "stdout_tail": "{\n  \"events\": 10000,\n  \"search_deletes\": 10000,\n  \"search_rows\": 10000,\n  \"seconds\": 5.202,\n  \"stats\": {\n    \"editions_delete\": 10000,\n    \"events\": 10000,\n    \"seconds\": 5202\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 10000\n  }\n}\n",
+              "stderr_tail": ""
+            },
+            "tracking_registry": {
+              "seconds": 0.2626,
+              "max_rss_mib": 73.996,
+              "ops": 10000
+            },
+            "nift_build": {
+              "seconds": 5.7146,
+              "max_rss_mib": 74.301,
+              "targets": 10000
+            },
+            "search_update": {
+              "seconds": 3.7506,
+              "rows": 10000,
+              "deletes": 10000
+            },
+            "sitemaps": {
+              "command": [
+                "/usr/bin/python3",
+                "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py",
+                "--buckets",
+                "books:000,works:000"
+              ],
+              "seconds": 0.8761,
+              "max_rss_mib": 112.176,
+              "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"books:000\",\n    \"works:000\"\n  ],\n  \"parts\": 769,\n  \"seconds\": 0.824\n}\n",
+              "stderr_tail": ""
+            }
+          }
+        }
+      },
+      "outputs_exist": true,
+      "outputs_removed": true,
+      "works_restored": true
+    }
+  }
+}

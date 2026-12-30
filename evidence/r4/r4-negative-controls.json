@@ -1,0 +1,86 @@
+{
+  "baseline_verify": {
+    "detected": false,
+    "rc": 0,
+    "ok": true
+  },
+  "missing_output": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "missing_context": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "duplicate_route": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "wrong_partition": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "missing_search_shard": {
+    "detected": true,
+    "rc": 1,
+    "search_check": {
+      "docs_rows": 44,
+      "family_docs": {
+        "authors": 9,
+        "books": 16,
+        "works": 19
+      },
+      "ok": false,
+      "shards_bad": 1,
+      "shards_expected": 24,
+      "shards_seen": 23
+    }
+  },
+  "incorrect_search_document": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "broken_cross_partition_link": {
+    "detected": true,
+    "rc": 1,
+    "broken": 1,
+    "ok": false
+  },
+  "incorrect_sitemap_entry": {
+    "detected": true,
+    "rc": 1,
+    "ok": false
+  },
+  "stale_deleted_record": {
+    "detected": true,
+    "rc": 1,
+    "ok": false,
+    "works": {
+      "source_unique": 80,
+      "route_lines": 81,
+      "route_unique": 80,
+      "missing_from_routes": 0,
+      "extra_in_routes": 1,
+      "wrong_partition": 1,
+      "route_duplicates": 1,
+      "redirect_source_routes": 0,
+      "stale_deleted_routes": 2,
+      "sample_missing": null,
+      "sample_extra": [
+        "/works/OL20000000W"
+      ],
+      "ok": false
+    }
+  },
+  "baseline_after_restore": {
+    "detected": false,
+    "rc": 0,
+    "ok": true
+  },
+  "all_detected": true
+}

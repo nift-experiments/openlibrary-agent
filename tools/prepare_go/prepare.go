@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"runtime"
 	"compress/gzip"
+	"encoding/gob"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -28,6 +29,7 @@ type prepOpts struct {
 	Workers         int
 	BucketWorkers   int
 	KeepTmp         bool
+	ReuseTmp        bool
 	TmpDir          string
 	ReportPath      string
 	Snapshot        string
@@ -589,6 +591,7 @@ func runPrepare(args []string) error {
 	workers := fs.Int("workers", 8, "ingest worker goroutines")
 	bucketWorkers := fs.Int("bucket-workers", 4, "parallel bucket processing workers")
 	keepTmp := fs.Bool("keep-tmp", false, "keep temporary bucket files")
+	reuseTmp := fs.Bool("reuse-tmp", false, "reuse existing complete .tmp-prepare buckets and author-name cache from a previous keep-tmp run")
 	report := fs.String("report", "", "write JSON report here")
 	projectsFlag := fs.String("projects", "both", "both, works-and-authors or editions")
 	partitions := fs.Int("partitions", 1, "split output pages into this many disjoint hash partitions")
@@ -609,7 +612,7 @@ func runPrepare(args []string) error {
 	if *mode != "faithful" && *mode != "agent" {
 		return fmt.Errorf("mode must be faithful or agent")
 	}
-	o := &prepOpts{Root: *root, Mode: *mode, Raw: *raw, RedirectsDir: *redirDir, Workers: workerCount(*workers), BucketWorkers: *bucketWorkers, KeepTmp: *keepTmp, Snapshot: SnapshotDate, ReportPath: *report, IncludeWA: includeWA, IncludeEds: includeEds}
+	o := &prepOpts{Root: *root, Mode: *mode, Raw: *raw, RedirectsDir: *redirDir, Workers: workerCount(*workers), BucketWorkers: *bucketWorkers, KeepTmp: *keepTmp, ReuseTmp: *reuseTmp, Snapshot: SnapshotDate, ReportPath: *report, IncludeWA: includeWA, IncludeEds: includeEds}
 	if o.BucketWorkers < 1 {
 		o.BucketWorkers = 1
 	}
@@ -631,9 +634,9 @@ func runPrepare(args []string) error {
 		return err
 	}
 	fmt.Fprintf(os.Stderr, "[prepare] snapshot redirect/delete maps loaded (%.2fs)\n", time.Since(tLoad).Seconds())
-	// Fresh prepare state.
-	for _, p := range []string{o.TmpDir} {
-		if err := os.RemoveAll(p); err != nil {
+	// Fresh prepare state (unless explicitly reusing a cached raw bucket set).
+	if !o.ReuseTmp {
+		if err := os.RemoveAll(o.TmpDir); err != nil {
 			return err
 		}
 	}
@@ -670,9 +673,11 @@ func runPrepare(args []string) error {
 		}
 	}
 
-	// ---------- Stage 1: authors pass ----------
-	st := time.Now()
 	authorNames := map[string]string{}
+	cachePath := filepath.Join(o.TmpDir, "raw-cache.gob")
+	st := time.Now()
+	if !o.ReuseTmp {
+	// ---------- Stage 1: authors pass ----------
 	authorPreparedKeys := map[string]bool{}
 	var authorNamesMu sync.Mutex
 	var authorRaw atomic.Int64
@@ -1024,6 +1029,25 @@ func runPrepare(args []string) error {
 	stats.Seconds["editions_ingest"] = round3(time.Since(st).Seconds())
 	fmt.Fprintf(os.Stderr, "[prepare] editions raw=%d work-links=%d author-links=%d missing-work=%d missing-author=%d (%.1fs)\n", stats.EditionsRaw, stats.WorkEditionsLinks, stats.EditionAuthorLinks, stats.EditionsMissingWork, stats.EditionsMissingAuthor, time.Since(st).Seconds())
 
+	// Cache raw-pass state for later partitions on this host (same source snapshot).
+	if o.KeepTmp {
+		if f, err := os.Create(cachePath); err == nil {
+			enc := gob.NewEncoder(bufio.NewWriterSize(f, 1<<20))
+			_ = enc.Encode(authorNames)
+			_ = enc.Encode(stats)
+			_ = f.Close()
+		}
+	}
+	} else {
+		f, err := os.Open(cachePath)
+		if err != nil { return fmt.Errorf("reuse-tmp: %w", err) }
+		dec := gob.NewDecoder(bufio.NewReaderSize(f, 1<<20))
+		if err := dec.Decode(&authorNames); err != nil { f.Close(); return fmt.Errorf("reuse-tmp authors: %w", err) }
+		if err := dec.Decode(stats); err != nil { f.Close(); return fmt.Errorf("reuse-tmp stats: %w", err) }
+		_ = f.Close()
+		stats.Seconds["reuse_tmp"] = 0.0
+		fmt.Fprintf(os.Stderr, "[prepare] reused temporary buckets (%d author names)\n", len(authorNames))
+	}
 	// ---------- Stage 4: bucket processing ----------
 	st = time.Now()
 	ctx := &bucketContext{opts: o, authorNames: authorNames, stats: stats}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "seconds": 443.2,
+  "families": {
+    "works": {
+      "routes_unique": 8424519,
+      "docs_rows": 8424519,
+      "records_rows": 8424519,
+      "missing_docs": 0,
+      "extra_docs": 0,
+      "ok": true
+    },
+    "authors": {
+      "routes_unique": 3128852,
+      "docs_rows": 3128852,
+      "records_rows": 3128852,
+      "missing_docs": 0,
+      "extra_docs": 0,
+      "ok": true
+    },
+    "books": {
+      "routes_unique": 11478273,
+      "docs_rows": 11478273,
+      "records_rows": 11478273,
+      "missing_docs": 0,
+      "extra_docs": 0,
+      "ok": true
+    }
+  }
+}
+

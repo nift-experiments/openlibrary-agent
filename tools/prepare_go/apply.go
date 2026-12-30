@@ -515,6 +515,7 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 	description := ""
 	publishDate := ""
 	year := ""
+	lastModified := ""
 	if mode != "agent" {
 		switch family {
 		case FamilyWorks:
@@ -553,7 +554,11 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 		}
 	} else {
 		title = textOf(ctx["t"])
-		subtitle = textOf(ctx["st"])
+		if family == FamilyAuth {
+			subtitle = ""
+		} else {
+			subtitle = textOf(ctx["st"])
+		}
 		for _, a := range mapSlice(ctx["au"]) { authors = append(authors, textOf(a["n"])) }
 		for _, sec := range mapSlice(ctx["sec"]) {
 			h := textOf(sec["h"])
@@ -570,11 +575,15 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 						publishDate = textOf(r["v"])
 					case "Birth date":
 						publishDate = textOf(r["v"])
+					case "Personal name":
+						if family == FamilyAuth { subtitle = textOf(r["v"]) }
 					case "Publisher":
 						if s := textOf(r["v"]); s != "" { publishers = strings.Split(s, ", ") }
 					}
 				}
 			case "Subjects", "Subjects and classifications":
+				for _, r := range rows { if v := textOf(r["v"]); v != "" { subjects = append(subjects, v) } }
+			case "Alternate names":
 				for _, r := range rows { if v := textOf(r["v"]); v != "" { subjects = append(subjects, v) } }
 			case "Description", "Biography", "Notes":
 				for _, r := range rows { if v := textOf(r["v"]); v != "" { if description != "" { description += "\n" }; description += v } }
@@ -590,11 +599,11 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 				}
 			case "Link and identifiers":
 				for _, r := range rows { identifiers = append(identifiers, textOf(r["l"])+":"+textOf(r["v"])) }
+			case "Provenance":
+				for _, r := range rows {
+					if textOf(r["l"]) == "Last modified" { lastModified = textOf(r["v"]) }
+				}
 			}
-		}
-		// alternate names for authors appear as subtitle
-		if family == FamilyAuth && subtitle != "" {
-			for _, s := range strings.Split(subtitle, ", ") { if s != "" { subjects = append(subjects, s) } }
 		}
 	}
 	if year == "" {
@@ -611,43 +620,68 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 	row := map[string]any{"id": id, "family": fam, "url": url, "title": title, "subtitle": subtitle,
 		"authors": authors, "subjects": subjects, "description": description,
 		"publish_date": publishDate, "year": year, "publishers": publishers,
-		"identifiers": identifiers, "work_titles": workTitles, "last_modified": "",
+		"identifiers": identifiers, "work_titles": workTitles, "last_modified": lastModified,
 		"text": text}
 	return row
 }
 
 // ---- context mutation helpers ----
 
-func (st *applyState) setWorkEditions(workKey string, editionIDs []string) {
-	ctx, ok := st.loadCtx(FamilyWorks, workKey)
-	if !ok {
-		return
+
+func oldEditionEntriesFromWorkCtx(mode string, ctx map[string]any) map[string]map[string]any {
+	out := map[string]map[string]any{}
+	if ctx == nil {
+		return out
 	}
+	if mode != "agent" {
+		for _, e := range mapSlice(ctx["editions"]) {
+			if id := textOf(e["id"]); id != "" {
+				out[id] = e
+			}
+		}
+	} else if sec := sectionByName(ctx, "Editions"); sec != nil {
+		for _, r := range mapSlice(sec["r"]) {
+			u := textOf(r["u"])
+			if strings.HasPrefix(u, "/books/") {
+				out[strings.TrimPrefix(u, "/books/")] = r
+			}
+		}
+	}
+	return out
+}
+
+func (st *applyState) setWorkEditionsWithOld(ctx map[string]any, old map[string]map[string]any, editionIDs []string) {
 	seen := map[string]bool{}
-	var summaries []map[string]any
+	var ordered []string
 	for _, eid := range editionIDs {
 		if eid == "" || seen[eid] {
 			continue
 		}
 		seen[eid] = true
-		ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid)
-		if !ok {
-			continue
-		}
-		summaries = append(summaries, summaryFromEditionCtx(st.o.Mode, eid, ectx))
+		ordered = append(ordered, eid)
 	}
-	sort.Slice(summaries, func(i, j int) bool { return textOf(summaries[i]["id"]) < textOf(summaries[j]["id"]) })
-	wid := idOfKey(workKey)
+	sort.Strings(ordered)
 	if st.o.Mode != "agent" {
-		arr := make([]any, len(summaries))
-		for i, s := range summaries {
-			arr[i] = s
+		arr := make([]any, 0, len(ordered))
+		for _, eid := range ordered {
+			var e map[string]any
+			if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
+				e = summaryFromEditionCtx(st.o.Mode, eid, ectx)
+			} else if o, ok := old[eid]; ok {
+				e = o
+			} else {
+				continue
+			}
+			arr = append(arr, e)
 		}
 		ctx["editions"] = arr
-		ctx["edition_count"] = len(summaries)
-	} else {
-		var rows []map[string]any
-		for _, e := range summaries {
+		ctx["edition_count"] = len(arr)
+		return
+	}
+	rows := make([]map[string]any, 0, len(ordered))
+	for _, eid := range ordered {
+		if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
+			e := summaryFromEditionCtx(st.o.Mode, eid, ectx)
 			metaParts := []string{}
 			if s := textOf(e["publish_date"]); s != "" {
 				metaParts = append(metaParts, s)
@@ -658,18 +692,40 @@ func (st *applyState) setWorkEditions(workKey string, editionIDs []string) {
 			if s := textOf(e["pagination"]); s != "" {
 				metaParts = append(metaParts, s)
 			}
-			rows = append(rows, row(textOf(e["id"]), textOf(e["title"]), textOf(e["url"]), strings.Join(metaParts, " · ")))
+			rows = append(rows, row(eid, textOf(e["title"]), textOf(e["url"]), strings.Join(metaParts, " · ")))
+		} else if o, ok := old[eid]; ok {
+			rows = append(rows, o)
 		}
+	}
+	if len(rows) == 0 {
+		arr := mapSlice(ctx["sec"])
+		out := arr[:0]
+		for _, s := range arr {
+			if textOf(s["h"]) != "Editions" {
+				out = append(out, s)
+			}
+		}
+		ctx["sec"] = toAnySlice(out)
+	} else {
 		setSection(ctx, "Editions", rows)
-		// Update Overview edition count row
-		if sec := sectionByName(ctx, "Overview"); sec != nil {
-			for _, r := range mapSlice(sec["r"]) {
-				if textOf(r["l"]) == "Editions" {
-					r["v"] = itoa(len(summaries))
-				}
+	}
+	if sec := sectionByName(ctx, "Overview"); sec != nil {
+		for _, r := range mapSlice(sec["r"]) {
+			if textOf(r["l"]) == "Editions" {
+				r["v"] = itoa(len(rows))
 			}
 		}
 	}
+}
+
+func (st *applyState) setWorkEditions(workKey string, editionIDs []string) {
+	ctx, ok := st.loadCtx(FamilyWorks, workKey)
+	if !ok {
+		return
+	}
+	old := oldEditionEntriesFromWorkCtx(st.o.Mode, ctx)
+	st.setWorkEditionsWithOld(ctx, old, editionIDs)
+	wid := idOfKey(workKey)
 	if err := st.saveCtx(FamilyWorks, workKey, ctx); err != nil {
 		return
 	}
@@ -957,6 +1013,7 @@ func (st *applyState) buildAndSaveWork(raw map[string]any, key string, oldCtx ma
 	} else {
 		ctx = buildWorkFaithful(w, summaries, names)
 	}
+	st.setWorkEditionsWithOld(ctx, oldEditionEntriesFromWorkCtx(st.o.Mode, oldCtx), editionIDs)
 	_ = st.saveCtx(FamilyWorks, key, ctx)
 	st.addTarget(FamilyWorks, id)
 	st.queueSearchFromCtx(FamilyWorks, id, ctx)

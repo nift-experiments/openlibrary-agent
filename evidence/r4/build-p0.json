@@ -1,0 +1,179 @@
+{
+  "mode": "agent",
+  "partition_k": 0,
+  "partition_n": 5,
+  "stages": {
+    "prepare": 6053.4155,
+    "nift_wa": 2652.2902,
+    "nift_ed": 2896.9637,
+    "search_build": 520.2186,
+    "sitemaps": 45.3828,
+    "verify": 506.0876,
+    "sqlite_identity": 569.279,
+    "link_sample": 0.9199
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+        "prepare",
+        "--root",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+        "--mode",
+        "agent",
+        "--raw",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--redirects-dir",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--projects",
+        "both",
+        "--workers",
+        "4",
+        "--bucket-workers",
+        "4",
+        "--partitions",
+        "5",
+        "--partition",
+        "0"
+      ],
+      "rc": 0,
+      "seconds": 6053.4155,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/out/projects/ol-agent-p0of5/openlibrary-agent mode=agent raw=/mnt/out/raw/ol_dump_2026-11-30 workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (27.03s)\n[prepare] authors raw=15635340 prepared=15635340 (128.7s)\n[prepare] works raw=42129289 links=45689756 missing-author=42 (479.4s)\n[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1194.5s)\n[prepare] work/edition buckets done (3688.1s)\n[prepare] author buckets done (468.9s)\n[prepare] complete: works=8423052 authors=3128125 editions=11474764 total=6044.5s\n",
+      "max_rss_kib": 32339516,
+      "max_rss_mib": 31581.56
+    },
+    "nift_wa": {
+      "label": "nift_wa",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2652.2902,
+      "stdout_tail": "\ud83d\udce6 11551184 files built successfully\ntime taken: 2649.373677 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10529268,
+      "max_rss_mib": 10282.49
+    },
+    "nift_ed": {
+      "label": "nift_ed",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2896.9637,
+      "stdout_tail": "\ud83d\udce6 11474765 files built successfully\ntime taken: 2891.973068 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10473548,
+      "max_rss_mib": 10228.07
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "rc": 0,
+      "seconds": 520.2186,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 8423052,\n    \"authors\": 3128125,\n    \"books\": 11474764\n  },\n  \"workers\": 4,\n  \"seconds\": 520.139\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 177280,
+      "max_rss_mib": 173.12
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/tools/build_sitemaps.py"
+      ],
+      "rc": 0,
+      "seconds": 45.3828,
+      "stdout_tail": "{\n  \"urls\": 23025949,\n  \"parts\": 769,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 45.323,\n  \"generated\": \"2026-12-30T01:06:08Z\"\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 31776,
+      "max_rss_mib": 31.03
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "agent",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "0",
+        "--families",
+        "works,authors,books",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/verification/out/verify-go-p0.json"
+      ],
+      "rc": 0,
+      "seconds": 506.0876,
+      "stdout_tail": "",
+      "stderr_tail": "[verify] works routes=8423052 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (98.9s)\n[verify] authors routes=3128125 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (139.5s)\n[verify] books routes=11474764 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (260.0s)\n[verify] ok=true checks=12 errors=0 elapsed=505.8s\n",
+      "max_rss_kib": 3071868,
+      "max_rss_mib": 2999.87
+    },
+    "sqlite_identity": {
+      "label": "sqlite_identity",
+      "command": [
+        "python3",
+        "/root/in/check_sqlite_identity.py",
+        "--root",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+        "--out",
+        "/root/out/sqlite-identity-p0.json",
+        "--partition",
+        "0",
+        "--partitions",
+        "5"
+      ],
+      "rc": 0,
+      "seconds": 569.279,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"seconds\": 564.52,\n  \"families\": {\n    \"works\": {\n      \"routes_unique\": 8423052,\n      \"docs_rows\": 8423052,\n      \"records_rows\": 8423052,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"authors\": {\n      \"routes_unique\": 3128125,\n      \"docs_rows\": 3128125,\n      \"records_rows\": 3128125,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"books\": {\n      \"routes_unique\": 11474764,\n      \"docs_rows\": 11474764,\n      \"records_rows\": 11474764,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    }\n  }\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 3956168,
+      "max_rss_mib": 3863.45
+    },
+    "link_sample": {
+      "label": "link_sample",
+      "command": [
+        "python3",
+        "/root/in/extract_links_sample.py",
+        "--root",
+        "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+        "--out",
+        "/mnt/out/links-r4-p0.json",
+        "--partition",
+        "0",
+        "--partitions",
+        "5",
+        "--per-family",
+        "300"
+      ],
+      "rc": 0,
+      "seconds": 0.9199,
+      "stdout_tail": "{\"contexts_scanned\": 900, \"links\": 2783}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 21896,
+      "max_rss_mib": 21.38
+    }
+  },
+  "seconds": 13254.0678
+}

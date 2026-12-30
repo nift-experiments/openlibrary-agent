@@ -1,0 +1,53 @@
+{
+  "family_authors": {
+    "source_unique": 15635340,
+    "route_lines": 15635340,
+    "route_unique": 15635340,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_books": {
+    "source_unique": 57378709,
+    "route_lines": 57378709,
+    "route_unique": 57378709,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_works": {
+    "source_unique": 42129289,
+    "route_lines": 42129289,
+    "route_unique": 42129289,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "ok": true,
+  "partitions": 5,
+  "raw": "/mnt/out/raw/ol_dump_2026-11-30",
+  "routes": "/mnt/out/allroutes",
+  "seconds": 816.321
+}
+
+[sourcecheck] works source=42129289 routes=42129289 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0
+[sourcecheck] authors source=15635340 routes=15635340 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0
+[sourcecheck] books source=57378709 routes=57378709 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0

@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "partition_n": 5,
+  "mode": "agent",
+  "root": ".",
+  "seconds": 505.815,
+  "checks": {
+    "routes_and_files_authors": {
+      "bad_urls": 0,
+      "context_check": "directory_walk",
+      "duplicates": 0,
+      "extra_contexts": 0,
+      "extra_outputs": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "output_check": "directory_walk",
+      "routes": 3128125,
+      "wrong_context_shard": 0,
+      "wrong_output_shard": 0,
+      "wrong_partition": 0
+    },
+    "routes_and_files_books": {
+      "bad_urls": 0,
+      "context_check": "directory_walk",
+      "duplicates": 0,
+      "extra_contexts": 0,
+      "extra_outputs": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "output_check": "directory_walk",
+      "routes": 11474764,
+      "wrong_context_shard": 0,
+      "wrong_output_shard": 0,
+      "wrong_partition": 0
+    },
+    "routes_and_files_works": {
+      "bad_urls": 0,
+      "context_check": "directory_walk",
+      "duplicates": 0,
+      "extra_contexts": 0,
+      "extra_outputs": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "output_check": "directory_walk",
+      "routes": 8423052,
+      "wrong_context_shard": 0,
+      "wrong_output_shard": 0,
+      "wrong_partition": 0
+    },
+    "sample_html_and_links": {
+      "contexts_checked": 360,
+      "html_bad": 0,
+      "link_bad": 0,
+      "ok": true
+    },
+    "search_manifest_counts": {
+      "manifest": {
+        "authors": 3128125,
+        "books": 11474764,
+        "works": 8423052
+      },
+      "ok": true,
+      "routes": {
+        "authors": 3128125,
+        "books": 11474764,
+        "works": 8423052
+      }
+    },
+    "search_sqlite_counts": {
+      "docs_rows": 23025941,
+      "family_docs": {
+        "authors": 3128125,
+        "books": 11474764,
+        "works": 8423052
+      },
+      "ok": true,
+      "shards_bad": 0,
+      "shards_expected": 24,
+      "shards_seen": 24
+    },
+    "sitemap_authors": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 3128125
+    },
+    "sitemap_base": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8
+    },
+    "sitemap_books": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 11474764
+    },
+    "sitemap_works": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8423052
+    },
+    "tracked_editions": {
+      "base_entries": 1,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_books": 0,
+      "missing_in_tracked_books": 0,
+      "ok": true,
+      "tracked_books": 11474764,
+      "unknown": 0
+    },
+    "tracked_works-and-authors": {
+      "base_entries": 7,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_authors": 0,
+      "extra_in_tracked_works": 0,
+      "missing_in_tracked_authors": 0,
+      "missing_in_tracked_works": 0,
+      "ok": true,
+      "tracked_authors": 3128125,
+      "tracked_works": 8423052,
+      "unknown": 0
+    }
+  },
+  "errors": []
+}

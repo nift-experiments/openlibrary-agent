@@ -1,0 +1,23 @@
+	Command being timed: "python3 /mnt/out/projects/ol-agent-p3of5/openlibrary-agent/tools/build_search.py --shards 8"
+	User time (seconds): 1817.30
+	System time (seconds): 55.71
+	Percent of CPU this job got: 378%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:15.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 176236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 19
+	Minor (reclaiming a frame) page faults: 234696
+	Voluntary context switches: 3191
+	Involuntary context switches: 56354
+	Swaps: 0
+	File system inputs: 7817691
+	File system outputs: 47674400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

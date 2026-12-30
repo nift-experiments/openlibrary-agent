@@ -1,0 +1,131 @@
+{
+  "author": "OL10027645A",
+  "apply": {
+    "wall_seconds": 0.80508,
+    "report": {
+      "mode": "agent",
+      "events": 1,
+      "seconds": 0.7549,
+      "stages": {
+        "apply_contexts": 0.2498,
+        "tracking_registry": 0.0,
+        "nift_build": 0.0679,
+        "search_update": 0.3938
+      },
+      "stage_rss_mib": {
+        "apply_contexts": 21.25,
+        "tracking_registry": 0.0,
+        "nift_build": 20.219,
+        "search_update": null
+      },
+      "targets": 1,
+      "tracked_ops": 0,
+      "search_rows": 1,
+      "search_deletes": 0,
+      "touched_buckets": 1,
+      "detail": {
+        "apply_contexts": {
+          "command": [
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+            "apply",
+            "--root",
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+            "--mode",
+            "agent",
+            "--events",
+            "/tmp/r4-e2e-apply.jsonl",
+            "--redirects-dir",
+            "/mnt/out/raw/ol_dump_2026-11-30",
+            "--out",
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+          ],
+          "seconds": 0.2498,
+          "max_rss_mib": 21.25,
+          "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 0,\n  \"search_rows\": 1,\n  \"seconds\": 0.243,\n  \"stats\": {\n    \"authors_update\": 1,\n    \"events\": 1,\n    \"seconds\": 243\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "seconds": 0.0,
+          "max_rss_mib": 0.0,
+          "ops": 0
+        },
+        "nift_build": {
+          "seconds": 0.0679,
+          "max_rss_mib": 20.219,
+          "targets": 1
+        },
+        "search_update": {
+          "seconds": 0.3938,
+          "rows": 1,
+          "deletes": 0
+        }
+      }
+    }
+  },
+  "revert": {
+    "wall_seconds": 0.41098,
+    "report": {
+      "mode": "agent",
+      "events": 1,
+      "seconds": 0.358,
+      "stages": {
+        "apply_contexts": 0.2261,
+        "tracking_registry": 0.0,
+        "nift_build": 0.056,
+        "search_update": 0.0364
+      },
+      "stage_rss_mib": {
+        "apply_contexts": 21.875,
+        "tracking_registry": 0.0,
+        "nift_build": 19.711,
+        "search_update": null
+      },
+      "targets": 1,
+      "tracked_ops": 0,
+      "search_rows": 1,
+      "search_deletes": 0,
+      "touched_buckets": 1,
+      "detail": {
+        "apply_contexts": {
+          "command": [
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare",
+            "apply",
+            "--root",
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent",
+            "--mode",
+            "agent",
+            "--events",
+            "/tmp/r4-e2e-revert.jsonl",
+            "--redirects-dir",
+            "/mnt/out/raw/ol_dump_2026-11-30",
+            "--out",
+            "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.tmp-apply"
+          ],
+          "seconds": 0.2261,
+          "max_rss_mib": 21.875,
+          "stdout_tail": "{\n  \"events\": 1,\n  \"search_deletes\": 0,\n  \"search_rows\": 1,\n  \"seconds\": 0.22,\n  \"stats\": {\n    \"authors_update\": 1,\n    \"events\": 1,\n    \"seconds\": 220\n  },\n  \"targets\": {\n    \"editions\": 0,\n    \"works-and-authors\": 1\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "seconds": 0.0,
+          "max_rss_mib": 0.0,
+          "ops": 0
+        },
+        "nift_build": {
+          "seconds": 0.056,
+          "max_rss_mib": 19.711,
+          "targets": 1
+        },
+        "search_update": {
+          "seconds": 0.0364,
+          "rows": 1,
+          "deletes": 0
+        }
+      }
+    }
+  },
+  "marker_absent_after_revert": true,
+  "checks": {
+    "marker_absent_after_revert": true
+  }
+}

@@ -1,0 +1,4 @@
+[verify] works routes=8423052 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (35.9s)
+[verify] authors routes=3128125 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (54.2s)
+[verify] books routes=11474764 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (114.0s)
+[verify] ok=true checks=12 errors=0 elapsed=402.2s

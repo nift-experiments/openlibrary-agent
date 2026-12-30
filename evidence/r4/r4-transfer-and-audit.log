@@ -1,0 +1,78 @@
+copy routes 0
+0 {'route_files': 768, 'route_sha256': '5463cbd7319ac17aa82e801f1f24206ee5e95e2ed0ecc8a1fd7b03ddca43826b', 'source_match': True, 'links_ok': True, 'link_observations': 2783, 'link_sources': 900, 'links_partition': 0}
+copy routes 1
+1 {'route_files': 768, 'route_sha256': 'a60b251279fa1bcbf12db36e2fe218594c9f64a03fb23ad493a9c743b4445811', 'source_match': True, 'links_ok': True, 'link_observations': 3040, 'link_sources': 900, 'links_partition': 1}
+copy routes 2
+2 {'route_files': 768, 'route_sha256': 'a341605e54d72ce6d8e540c345dd0d9f98dc6934cd750ca907bcb1c32a364496', 'source_match': True, 'links_ok': True, 'link_observations': 2802, 'link_sources': 900, 'links_partition': 2}
+copy routes 3
+3 {'route_files': 768, 'route_sha256': '66b3dfe7dbf2a9b9c5cae8b169f23987c88e73543de0103d954214e7515b59ba', 'source_match': True, 'links_ok': True, 'link_observations': 2918, 'link_sources': 900, 'links_partition': 3}
+copy routes 4
+4 {'route_files': 768, 'route_sha256': 'ee4cce208d96a1f8923d51d24d39485c10cbac685dc32eb6491ad4075c430ae3', 'source_match': True, 'links_ok': True, 'link_observations': 2836, 'link_sources': 900, 'links_partition': 4}
+TRANSFER_OK True
+linkcheck rc 1 {
+  "bad_format": 0,
+  "broken": 1,
+  "link_files": 5,
+  "link_observations": 14379,
+  "ok": false,
+  "route_ids": 115143338,
+  "sample_broken": [
+    "works/OL17673674W -\u003e /works/OL455515W"
+  ],
+  "seconds": 117.418,
+  "unique_source_target_pairs": 14379
+}
+ error: linkcheck failed
+
+sourcecheck rc 0 seconds 817.22 ly_authors": {
+    "source_unique": 15635340,
+    "route_lines": 15635340,
+    "route_unique": 15635340,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_books": {
+    "source_unique": 57378709,
+    "route_lines": 57378709,
+    "route_unique": 57378709,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_works": {
+    "source_unique": 42129289,
+    "route_lines": 42129289,
+    "route_unique": 42129289,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "ok": true,
+  "partitions": 5,
+  "raw": "/mnt/out/raw/ol_dump_2026-11-30",
+  "routes": "/mnt/out/allroutes",
+  "seconds": 816.321
+}
+ [sourcecheck] works source=42129289 routes=42129289 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0
+[sourcecheck] authors source=15635340 routes=15635340 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0
+[sourcecheck] books source=57378709 routes=57378709 missing=0 extra=0 wrong_part=0 dup=0 redir_routes=0 deleted_routes=0
+

@@ -30,6 +30,10 @@ func main() {
 		err = runApply(os.Args[2:])
 	case "verify":
 		err = runVerify(os.Args[2:])
+	case "sourcecheck":
+		err = runSourceCheck(os.Args[2:])
+	case "linkcheck":
+		err = runLinkCheck(os.Args[2:])
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}

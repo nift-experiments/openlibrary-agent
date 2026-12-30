@@ -1,0 +1,252 @@
+{
+  "router": "http://127.0.0.1:8080",
+  "target_work": "OL10003715W",
+  "target_work_title": "Zeida de Nulle Part. Roman",
+  "target_partial": "Zeida Nulle",
+  "target_author": "OL10004552A",
+  "target_author_name": "Sivadon Chaisiri",
+  "cold_warm": {
+    "exact_title": {
+      "cold": {
+        "q": "Zeida de Nulle Part. Roman",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 1925.14,
+        "error": null,
+        "total": 8,
+        "results": 8
+      },
+      "warm": {
+        "q": "Zeida de Nulle Part. Roman",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 1855.04,
+        "error": null,
+        "total": 8,
+        "results": 8
+      },
+      "cold_count": 8,
+      "warm_count": 8
+    },
+    "partial_title": {
+      "cold": {
+        "q": "Zeida Nulle",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 20.69,
+        "error": null,
+        "total": 12,
+        "results": 10
+      },
+      "warm": {
+        "q": "Zeida Nulle",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 16.44,
+        "error": null,
+        "total": 12,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    },
+    "author": {
+      "cold": {
+        "q": "Sivadon Chaisiri",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 14.17,
+        "error": null,
+        "total": 4,
+        "results": 4
+      },
+      "warm": {
+        "q": "Sivadon Chaisiri",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 15.48,
+        "error": null,
+        "total": 4,
+        "results": 4
+      },
+      "cold_count": 4,
+      "warm_count": 4
+    },
+    "rare": {
+      "cold": {
+        "q": "zzzznotfoundxyz",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 24.54,
+        "error": null,
+        "total": 0,
+        "results": 0
+      },
+      "warm": {
+        "q": "zzzznotfoundxyz",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 14.94,
+        "error": null,
+        "total": 0,
+        "results": 0
+      },
+      "cold_count": 0,
+      "warm_count": 0
+    },
+    "common": {
+      "cold": {
+        "q": "history",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 1037.02,
+        "error": null,
+        "total": 8647143,
+        "results": 10
+      },
+      "warm": {
+        "q": "history",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 1057.32,
+        "error": null,
+        "total": 8647143,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    },
+    "broad": {
+      "cold": {
+        "q": "the",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 4375.24,
+        "error": null,
+        "total": 32886479,
+        "results": 10
+      },
+      "warm": {
+        "q": "the",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 4425.97,
+        "error": null,
+        "total": 32886479,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    },
+    "family_works": {
+      "cold": {
+        "q": "history",
+        "family": "works",
+        "page": 1,
+        "status": 200,
+        "ms": 443.12,
+        "error": null,
+        "total": 3741459,
+        "results": 10
+      },
+      "warm": {
+        "q": "history",
+        "family": "works",
+        "page": 1,
+        "status": 200,
+        "ms": 447.21,
+        "error": null,
+        "total": 3741459,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    },
+    "cross_family": {
+      "cold": {
+        "q": "science",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 402.45,
+        "error": null,
+        "total": 2572026,
+        "results": 10
+      },
+      "warm": {
+        "q": "science",
+        "family": "",
+        "page": 1,
+        "status": 200,
+        "ms": 416.23,
+        "error": null,
+        "total": 2572026,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    },
+    "pagination": {
+      "cold": {
+        "q": "history",
+        "family": "",
+        "page": 2,
+        "status": 200,
+        "ms": 1074.45,
+        "error": null,
+        "total": 8647143,
+        "results": 10
+      },
+      "warm": {
+        "q": "history",
+        "family": "",
+        "page": 2,
+        "status": 200,
+        "ms": 1083.48,
+        "error": null,
+        "total": 8647143,
+        "results": 10
+      },
+      "cold_count": 10,
+      "warm_count": 10
+    }
+  },
+  "concurrent": {
+    "requests": 32,
+    "errors": 0,
+    "wall_s": 18.854,
+    "rps": 1.7,
+    "p50_ms": 4644.65,
+    "p95_ms": 5089.75,
+    "p99_ms": 5194.28,
+    "max_ms": 5194.28
+  },
+  "errors": [],
+  "checks": {
+    "exact_contains_target": true,
+    "partial_contains_target": true,
+    "author_contains_target": true,
+    "rare_zero": true,
+    "common_positive": true,
+    "broad_positive": true,
+    "family_filter": true,
+    "cross_family_results_valid": true,
+    "cross_family_total_matches_family_sum": true,
+    "pagination_disjoint": true,
+    "pagination_matches_direct": true,
+    "pagination_total_equal": true
+  },
+  "ok": true
+}

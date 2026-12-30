@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "checks": {
+    "health": true,
+    "base_pages_200": true,
+    "static_assets_200": true,
+    "crawl_all_partitions_families": true,
+    "discovered_links_resolve": true,
+    "cross_partition_links_resolve": true,
+    "genuine_404s": true,
+    "redirects_301_and_target_200": true,
+    "gzip_and_identity_equal": true,
+    "etag_and_conditional_304": true,
+    "unified_sitemap_index": true,
+    "unified_sitemap_sample_parts": true,
+    "search_exact_title_contains": true,
+    "search_partial_title_contains": true,
+    "search_author_contains": true,
+    "search_rare_zero": true,
+    "search_common_positive": true,
+    "search_broad_positive": true,
+    "search_family_filter": true,
+    "search_cross_family_total_matches_sum": true,
+    "search_cross_family_valid": true,
+    "search_pagination_disjoint": true,
+    "search_pagination_matches_direct": true,
+    "search_pagination_total_equal": true,
+    "search_result_urls_resolve": true,
+    "isolated_failure_503_and_healthy_200": true,
+    "failure_recovery": true
+  },
+  "details": {
+    "health": 200,
+    "samples_p0_works": 16,
+    "samples_p0_authors": 16,
+    "samples_p0_books": 16,
+    "samples_p1_works": 16,
+    "samples_p1_authors": 16,
+    "samples_p1_books": 16,
+    "samples_p2_works": 16,
+    "samples_p2_authors": 16,
+    "samples_p2_books": 16,
+    "samples_p3_works": 16,
+    "samples_p3_authors": 16,
+    "samples_p3_books": 16,
+    "samples_p4_works": 16,
+    "samples_p4_authors": 16,
+    "samples_p4_books": 16,
+    "base_pages_200": {
+      "/": 200,
+      "/works": 200,
+      "/authors": 200,
+      "/books": 200,
+      "/about": 200,
+      "/rights": 200,
+      "/developers": 200,
+      "/search": 200
+    },
+    "static_assets_200": {
+      "found": 1,
+      "tested": [
+        "/assets/ol.css"
+      ]
+    },
+    "crawl_all_partitions_families": {
+      "counts": {
+        "p0_works": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p0_authors": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p0_books": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p1_works": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p1_authors": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p1_books": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p2_works": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p2_authors": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p2_books": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p3_works": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p3_authors": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p3_books": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p4_works": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p4_authors": {
+          "tested": 10,
+          "ok": 10
+        },
+        "p4_books": {
+          "tested": 10,
+          "ok": 10
+        }
+      },
+      "bad": []
+    },
+    "discovered_links_resolve": {
+      "followed": 182,
+      "partitions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bad": []
+    },
+    "cross_partition_links_resolve": {
+      "tested": 100,
+      "source_partitions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bad": []
+    },
+    "genuine_404s": {
+      "/works/OL999999999W": 404,
+      "/authors/OL999999999A": 404,
+      "/books/OL999999999M": 404
+    },
+    "redirects_301_and_target_200": {
+      "tested": 12,
+      "bad": []
+    },
+    "gzip_and_identity_equal": {
+      "gzip_header": "gzip",
+      "raw_len": 1516,
+      "body_len": 3530
+    },
+    "etag_and_conditional_304": {
+      "etag": "\"7511d9f635b164fb322db1dd\"",
+      "conditional": 304
+    },
+    "unified_sitemap_index": {
+      "entries": 3846,
+      "by_partition": {
+        "0": 770,
+        "1": 769,
+        "2": 769,
+        "3": 769,
+        "4": 769
+      }
+    },
+    "unified_sitemap_sample_parts": {
+      "bad": []
+    },
+    "search_target": {
+      "work": "OL10003715W",
+      "title": "Zeida de Nulle Part. Roman",
+      "partial": "Zeida Nulle",
+      "author": "OL10004552A",
+      "author_name": "Sivadon Chaisiri"
+    },
+    "isolated_failure_503_and_healthy_200": {
+      "failed_partition": 503,
+      "healthy_partition": 200,
+      "health": 503,
+      "restored_health": true,
+      "recovered_partition": 200,
+      "recovered_html": true
+    },
+    "failure_recovery": {
+      "failed_partition": 503,
+      "healthy_partition": 200,
+      "health": 503,
+      "restored_health": true,
+      "recovered_partition": 200,
+      "recovered_html": true
+    }
+  },
+  "failures": [],
+  "timestamp": "2026-12-30T04:05:38Z"
+}

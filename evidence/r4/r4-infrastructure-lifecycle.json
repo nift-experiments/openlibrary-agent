@@ -1,0 +1,150 @@
+{
+  "round4_estimate_note": "Rates: g7-highmem-4 $0.36/h; 1 TiB volume $0.14027/h (0.10*1024/730). Creation/deletion timestamps from campaign state; billing rounding may differ slightly. Includes replaced olr4b and diff/tiny host olr4m. Previous cumulative through Round 3 published estimate \u2248US$41; includes round3 probe cleanup uncertainty noted there.",
+  "hosts": [
+    {
+      "name": "olr4a",
+      "linode_id": 115206006,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:29:08.796776+00:00",
+      "deleted": "2026-12-30T05:40:56.369079+00:00",
+      "hours": 9.197,
+      "host_cost_usd": 3.31,
+      "volume": {
+        "id": 20102587,
+        "size": 1024,
+        "created": "2026-12-29T20:29:11.957254+00:00",
+        "deleted": "2026-12-30T05:45:56.223195+00:00",
+        "hours": 9.279,
+        "cost_usd": 1.3
+      },
+      "total_usd": 4.61
+    },
+    {
+      "name": "olr4b",
+      "linode_id": 115206118,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:31:04.258411+00:00",
+      "deleted": "2026-12-29T20:43:16.569672+00:00",
+      "hours": 0.203,
+      "host_cost_usd": 0.07,
+      "volume": {
+        "id": 20102616,
+        "size": 1024,
+        "created": "2026-12-29T20:31:07.222427+00:00",
+        "deleted": "2026-12-29T20:43:15.418077+00:00",
+        "hours": 0.202,
+        "cost_usd": 0.03
+      },
+      "total_usd": 0.1
+    },
+    {
+      "name": "olr4b2",
+      "linode_id": 115206703,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:43:16.577941+00:00",
+      "deleted": "2026-12-30T05:44:33.776254+00:00",
+      "hours": 9.021,
+      "host_cost_usd": 3.25,
+      "volume": {
+        "id": 20102800,
+        "size": 1024,
+        "created": "2026-12-29T20:43:19.316617+00:00",
+        "deleted": "2026-12-30T05:45:56.223195+00:00",
+        "hours": 9.044,
+        "cost_usd": 1.27
+      },
+      "total_usd": 4.52
+    },
+    {
+      "name": "olr4c",
+      "linode_id": 115206160,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:32:23.766344+00:00",
+      "deleted": "2026-12-30T05:44:35.071505+00:00",
+      "hours": 9.203,
+      "host_cost_usd": 3.31,
+      "volume": {
+        "id": 20102633,
+        "size": 1024,
+        "created": "2026-12-29T20:32:27.211619+00:00",
+        "deleted": "2026-12-30T05:45:56.223195+00:00",
+        "hours": 9.225,
+        "cost_usd": 1.29
+      },
+      "total_usd": 4.61
+    },
+    {
+      "name": "olr4d",
+      "linode_id": 115206212,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:33:59.293907+00:00",
+      "deleted": "2026-12-30T05:44:36.267745+00:00",
+      "hours": 9.177,
+      "host_cost_usd": 3.3,
+      "volume": {
+        "id": 20102663,
+        "size": 1024,
+        "created": "2026-12-29T20:34:01.974195+00:00",
+        "deleted": "2026-12-30T05:45:56.223195+00:00",
+        "hours": 9.198,
+        "cost_usd": 1.29
+      },
+      "total_usd": 4.59
+    },
+    {
+      "name": "olr4e",
+      "linode_id": 115206266,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T20:35:19.344749+00:00",
+      "deleted": "2026-12-30T05:44:37.718071+00:00",
+      "hours": 9.155,
+      "host_cost_usd": 3.3,
+      "volume": {
+        "id": 20102684,
+        "size": 1024,
+        "created": "2026-12-29T20:35:22.172444+00:00",
+        "deleted": "2026-12-30T05:45:56.223195+00:00",
+        "hours": 9.176,
+        "cost_usd": 1.29
+      },
+      "total_usd": 4.58
+    },
+    {
+      "name": "olr4m",
+      "linode_id": 115209089,
+      "type": "g7-highmem-4",
+      "created": "2026-12-29T21:23:13.363063+00:00",
+      "deleted": "2026-12-30T05:44:39.143308+00:00",
+      "hours": 8.357,
+      "host_cost_usd": 3.01,
+      "volume": null,
+      "total_usd": 3.01
+    }
+  ],
+  "round4_total_usd": 26.02,
+  "cumulative_previous_through_round3_usd": 41.0,
+  "cumulative_through_round4_usd": 67.02,
+  "cleanup_verified_api": {
+    "remaining_openlibrary_round4_instances": [],
+    "remaining_openlibrary_round4_volumes": [],
+    "deleted_instance_ids": [
+      115206006,
+      115206118,
+      115206703,
+      115206160,
+      115206212,
+      115206266,
+      115209089
+    ],
+    "deleted_volume_ids": [
+      20102587,
+      20102616,
+      20102633,
+      20102663,
+      20102684,
+      20102800
+    ]
+  },
+  "untouched_other_campaigns_note": "Only openlibrary-v424 tagged resources were deleted; other running campaigns such as zernio and v425 were left untouched.",
+  "generated": "2026-12-30T05:46:07.289106+00:00"
+}

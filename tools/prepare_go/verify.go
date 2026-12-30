@@ -159,6 +159,47 @@ func verifyOutputsWalk(root, fam string, routes map[hash128]struct{}, routeCount
 	return aExtra.Load(), aShard.Load(), missing
 }
 
+
+func verifyContextsWalk(root, mode, fam string, routes map[hash128]struct{}, routeCount int64, workers int) (extra, badShard, missing int64) {
+	proj := "works-and-authors"
+	if fam == "books" { proj = "editions" }
+	sub := "records"
+	if mode == "agent" { sub = "compact" }
+	base := filepath.Join(root, proj, "generated", "data", sub, fam)
+	dirs, err := os.ReadDir(base)
+	if err != nil { return 0, 0, routeCount }
+	names := make([]string, 0, len(dirs))
+	for _, d := range dirs { if d.IsDir() { names = append(names, d.Name()) } }
+	ch := make(chan string)
+	var wg sync.WaitGroup
+	var aExtra, aShard, aValid atomic.Int64
+	for wi := 0; wi < workers; wi++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for shard := range ch {
+				ents, err := os.ReadDir(filepath.Join(base, shard))
+				if err != nil { continue }
+				for _, e := range ents {
+					if e.IsDir() { continue }
+					n := e.Name()
+					if !strings.HasSuffix(n, ".json") { continue }
+					id := strings.TrimSuffix(n, ".json")
+					if contextShard(id) != shard { aShard.Add(1); continue }
+					if _, ok := routes[hashOf(fam+"/"+id)]; !ok { aExtra.Add(1); continue }
+					aValid.Add(1)
+				}
+			}
+		}()
+	}
+	for _, n := range names { ch <- n }
+	close(ch)
+	wg.Wait()
+	valid := aValid.Load()
+	if valid < routeCount { missing = routeCount - valid }
+	return aExtra.Load(), aShard.Load(), missing
+}
+
 func runVerify(args []string) error {
 	fs := flag.NewFlagSet("verify", flag.ContinueOnError)
 	root := fs.String("root", ".", "repository root")
@@ -263,17 +304,19 @@ func runVerify(args []string) error {
 		for _, c := range all { vf.samples = append(vf.samples, c.id) }
 		vf.count = cnt.Load(); vf.unique = seen
 		missingOut := missOut.Load()
-		var extraOut, badShard int64
+		missingCtx := missCtx.Load()
+		var extraOut, badShard, extraCtx, badCtxShard int64
 		if *walkOutputs {
 			extraOut, badShard, missingOut = verifyOutputsWalk(*root, fam, vf.unique, vf.count, wN)
+			extraCtx, badCtxShard, missingCtx = verifyContextsWalk(*root, *mode, fam, vf.unique, vf.count, wN)
 		}
-		ok := vf.count > 0 && missCtx.Load() == 0 && missingOut == 0 && extraOut == 0 && badShard == 0 && badURL.Load() == 0 && dup.Load() == 0 && badPart.Load() == 0
-		detail := map[string]any{"routes": vf.count, "missing_contexts": missCtx.Load(), "missing_outputs": missingOut, "bad_urls": badURL.Load(), "duplicates": dup.Load(), "wrong_partition": badPart.Load()}
-		if *walkOutputs { detail["extra_outputs"] = extraOut; detail["wrong_output_shard"] = badShard; detail["output_check"] = "directory_walk" }
+		ok := vf.count > 0 && missingCtx == 0 && missingOut == 0 && extraOut == 0 && badShard == 0 && extraCtx == 0 && badCtxShard == 0 && badURL.Load() == 0 && dup.Load() == 0 && badPart.Load() == 0
+		detail := map[string]any{"routes": vf.count, "missing_contexts": missingCtx, "missing_outputs": missingOut, "bad_urls": badURL.Load(), "duplicates": dup.Load(), "wrong_partition": badPart.Load()}
+		if *walkOutputs { detail["extra_outputs"] = extraOut; detail["wrong_output_shard"] = badShard; detail["extra_contexts"] = extraCtx; detail["wrong_context_shard"] = badCtxShard; detail["output_check"] = "directory_walk"; detail["context_check"] = "directory_walk" }
 		rep.check("routes_and_files_"+fam, ok, detail)
 		if !ok { rep.errf("family %s route/file verification failed", fam) }
 		routes[fam] = vf
-		fmt.Fprintf(os.Stderr, "[verify] %s routes=%d missing_ctx=%d missing_out=%d extra_out=%d bad_shard=%d dup=%d (%.1fs)\n", fam, vf.count, missCtx.Load(), missingOut, extraOut, badShard, dup.Load(), time.Since(t0).Seconds())
+		fmt.Fprintf(os.Stderr, "[verify] %s routes=%d missing_ctx=%d missing_out=%d extra_out=%d bad_shard=%d dup=%d (%.1fs)\n", fam, vf.count, missingCtx, missingOut, extraOut, badShard, dup.Load(), time.Since(t0).Seconds())
 	}
 	// Stage 2: tracked registry reconciliation.
 	baseAllowed := map[string]bool{"/": true, "works": true, "authors": true, "about": true, "rights": true, "developers": true, "search": true, "books": true}
@@ -423,12 +466,16 @@ func runVerify(args []string) error {
 				rm := map[string]int64{}
 				for _, fam := range fams { rm[fam] = routes[fam].count }
 				rep.check("search_manifest_counts", ok, map[string]any{"manifest": m.Families, "routes": rm})
-				if _, err := exec.LookPath("sqlite3"); err == nil {
-					shardBad := 0; totalDocs := int64(0)
+				if _, err := exec.LookPath("sqlite3"); err != nil {
+					rep.check("search_sqlite_counts", false, map[string]any{"error": "sqlite3 CLI unavailable; SQLite database verification not performed"})
+				} else {
+					shardBad := 0; totalDocs := int64(0); shardsSeen := 0
+					famDocs := map[string]int64{}
 					for _, fam := range fams {
 						for s := 0; s < m.Shards; s++ {
 							db := filepath.Join(*root, "shared", "generated", "search", fmt.Sprintf("%s-%03d.sqlite", fam, s))
-							if _, err := os.Stat(db); err != nil { continue }
+							if _, err := os.Stat(db); err != nil { shardBad++; continue }
+							shardsSeen++
 							out, err := exec.Command("sqlite3", db, "SELECT count(*) FROM docs; SELECT count(*) FROM records;").Output()
 							if err != nil { shardBad++; continue }
 							lines := strings.Fields(string(out))
@@ -436,10 +483,13 @@ func runVerify(args []string) error {
 							a, e1 := strconv.ParseInt(lines[0], 10, 64)
 							b, e2 := strconv.ParseInt(lines[1], 10, 64)
 							if e1 != nil || e2 != nil || a != b { shardBad++; continue }
-							totalDocs += a
+							totalDocs += a; famDocs[fam] += a
 						}
 					}
-					rep.check("search_sqlite_counts", shardBad == 0, map[string]any{"shards_bad": shardBad, "docs_rows": totalDocs})
+					expectedShards := len(fams)*m.Shards
+					okSQL := shardBad == 0 && shardsSeen == expectedShards
+					for _, fam := range fams { if famDocs[fam] != routes[fam].count { okSQL = false } }
+					rep.check("search_sqlite_counts", okSQL, map[string]any{"shards_bad": shardBad, "shards_seen": shardsSeen, "shards_expected": expectedShards, "docs_rows": totalDocs, "family_docs": famDocs})
 				}
 			} else { rep.check("search_manifest_counts", false, map[string]any{"error": "manifest parse"}) }
 		} else { rep.check("search_manifest_counts", false, map[string]any{"error": "missing manifest"}) }

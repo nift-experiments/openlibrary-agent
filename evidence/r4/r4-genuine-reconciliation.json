@@ -1,0 +1,40 @@
+{
+  "selected_events": {
+    "update": [
+      "OL14084336A",
+      "OL15794206A"
+    ],
+    "add": [
+      "OL16647190A",
+      "OL16647387A"
+    ],
+    "delete": [
+      "OL10005580A",
+      "OL10007624A"
+    ]
+  },
+  "controls": [
+    "OL10000004A",
+    "OL10000140A",
+    "OL10000221A",
+    "OL10000683A",
+    "OL10000814A"
+  ],
+  "deleted": [
+    "OL10005580A",
+    "OL10007624A"
+  ],
+  "build_seconds": {
+    "october_baseline": 31.952,
+    "november_baseline": 32.058
+  },
+  "apply_seconds": 0.184,
+  "contexts_compared": 11,
+  "pages_compared": 11,
+  "search_docs_compared": 11,
+  "context_mismatches": [],
+  "page_mismatches": [],
+  "route_mismatches": [],
+  "search_mismatches": [],
+  "ok": true
+}

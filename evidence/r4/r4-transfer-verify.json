@@ -1,0 +1,52 @@
+{
+  "partitions": {
+    "0": {
+      "route_files": 768,
+      "route_sha256": "5463cbd7319ac17aa82e801f1f24206ee5e95e2ed0ecc8a1fd7b03ddca43826b",
+      "source_match": true,
+      "links_ok": true,
+      "link_observations": 2783,
+      "link_sources": 900,
+      "links_partition": 0
+    },
+    "1": {
+      "route_files": 768,
+      "route_sha256": "a60b251279fa1bcbf12db36e2fe218594c9f64a03fb23ad493a9c743b4445811",
+      "source_match": true,
+      "links_ok": true,
+      "link_observations": 3040,
+      "link_sources": 900,
+      "links_partition": 1
+    },
+    "2": {
+      "route_files": 768,
+      "route_sha256": "a341605e54d72ce6d8e540c345dd0d9f98dc6934cd750ca907bcb1c32a364496",
+      "source_match": true,
+      "links_ok": true,
+      "link_observations": 2802,
+      "link_sources": 900,
+      "links_partition": 2
+    },
+    "3": {
+      "route_files": 768,
+      "route_sha256": "66b3dfe7dbf2a9b9c5cae8b169f23987c88e73543de0103d954214e7515b59ba",
+      "source_match": true,
+      "links_ok": true,
+      "link_observations": 2918,
+      "link_sources": 900,
+      "links_partition": 3
+    },
+    "4": {
+      "route_files": 768,
+      "route_sha256": "ee4cce208d96a1f8923d51d24d39485c10cbac685dc32eb6491ad4075c430ae3",
+      "source_match": true,
+      "links_ok": true,
+      "link_observations": 2836,
+      "link_sources": 900,
+      "links_partition": 4
+    }
+  },
+  "started": "2026-12-30T03:50:00Z",
+  "ok": true,
+  "finished": "2026-12-30T03:50:18Z"
+}

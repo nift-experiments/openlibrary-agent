@@ -1,0 +1,23 @@
+	Command being timed: "/root/in/nift-mon.sh build --all"
+	User time (seconds): 4736.10
+	System time (seconds): 2779.79
+	Percent of CPU this job got: 279%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:49.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10547688
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 160
+	Minor (reclaiming a frame) page faults: 6222903
+	Voluntary context switches: 11390647
+	Involuntary context switches: 7366434
+	Swaps: 0
+	File system inputs: 54454264
+	File system outputs: 125368560
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

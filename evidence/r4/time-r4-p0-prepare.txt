@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/out/projects/ol-agent-p0of5/openlibrary-agent/.build/ol-prepare prepare --root /mnt/out/projects/ol-agent-p0of5/openlibrary-agent --mode agent --raw /mnt/out/raw/ol_dump_2026-11-30 --redirects-dir /mnt/out/raw/ol_dump_2026-11-30 --projects both --workers 4 --bucket-workers 4 --partitions 5 --partition 0"
+	User time (seconds): 17680.02
+	System time (seconds): 2588.55
+	Percent of CPU this job got: 334%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40:53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32339516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 16692020
+	Voluntary context switches: 19579393
+	Involuntary context switches: 13206729
+	Swaps: 0
+	File system inputs: 194089024
+	File system outputs: 393906448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

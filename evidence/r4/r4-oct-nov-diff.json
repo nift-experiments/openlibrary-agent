@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "authors": {
+      "add": 162905,
+      "delete": 2210,
+      "update": 3442
+    },
+    "editions": {
+      "add": 496941,
+      "delete": 19117,
+      "update": 355985
+    },
+    "redirects": {
+      "redirect": 12501,
+      "unredirect": 12
+    },
+    "works": {
+      "add": 414475,
+      "delete": 17146,
+      "update": 918340
+    }
+  },
+  "events": "/root/out/oct-nov-events.jsonl",
+  "new": "/data/raw/ol_dump_2026-11-30",
+  "old": "/data/raw-oct/ol_dump_2026-11-30",
+  "seconds": 1563.093
+}
