@@ -5,10 +5,10 @@
       "status": 200,
       "consoleErrors": [],
       "failedRequests": [],
-      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "title": "Open Library at catalogue scale: 115,143,338 records across two complete partitioned Nift architectures | Nift Labs",
       "scrollWidth": 1440,
       "innerWidth": 1440,
-      "height": 31569,
+      "height": 31600,
       "pageOverflow": false,
       "wideElements": [
         {
@@ -17,41 +17,6 @@
           "text": "Skip to report",
           "left": -999,
           "right": -865
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "11 Verification",
-          "left": 1444,
-          "right": 1527
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "12 Production",
-          "left": 1543,
-          "right": 1625
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "13 Opinion",
-          "left": 1641,
-          "right": 1705
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "14 Limits",
-          "left": 1721,
-          "right": 1774
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "15 Evidence",
-          "left": 1790,
-          "right": 1859
         },
         {
           "tag": "TH",
@@ -150,20 +115,35 @@
           "text": "",
           "left": 1477,
           "right": 2262
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 2.0093, \"tracking_registry\": 0.0814, \"nif",
+          "left": 692,
+          "right": 1477
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "{\"apply_contexts\": 1.8787, \"tracking_registry\": 0.0776, \"nif",
+          "left": 1477,
+          "right": 2262
         }
       ],
       "charts": [
         {
           "index": 0,
-          "w": 671,
-          "h": 545,
-          "texts": 1,
+          "label": "Architecture of the Open Library experiment: one source corpus of 115,143,338 canonical records is s",
+          "w": 403,
+          "h": 383,
+          "texts": 18,
           "clipped": [],
           "overlaps": []
         },
         {
           "index": 1,
-          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,338; Smithsonian 17,",
           "w": 352,
           "h": 171,
           "texts": 17,
@@ -172,7 +152,7 @@
         },
         {
           "index": 2,
-          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,209 pages; Natural H",
           "w": 352,
           "h": 160,
           "texts": 11,
@@ -181,7 +161,7 @@
         },
         {
           "index": 3,
-          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340 authors, 57,378,709",
           "w": 352,
           "h": 66,
           "texts": 4,
@@ -221,17 +201,29 @@
       "hasMain": true,
       "hasSkip": true,
       "hasNav": true,
+      "navCount": 1,
+      "topNavCount": 0,
       "imgsMissingAlt": 0,
-      "emptyLinks": 0
+      "emptyLinks": 0,
+      "hero": {
+        "sideBySide": true,
+        "alignedTop": true,
+        "copyW": 671,
+        "artW": 433,
+        "artH": 466,
+        "svgW": 403,
+        "statsW": 1142,
+        "statsTop": 992
+      }
     },
     "tablet": {
       "status": 200,
       "consoleErrors": [],
       "failedRequests": [],
-      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "title": "Open Library at catalogue scale: 115,143,338 records across two complete partitioned Nift architectures | Nift Labs",
       "scrollWidth": 1024,
       "innerWidth": 1024,
-      "height": 33075,
+      "height": 33371,
       "pageOverflow": false,
       "wideElements": [
         {
@@ -242,67 +234,102 @@
           "right": -865
         },
         {
-          "tag": "A",
+          "tag": "TH",
+          "cls": "num",
+          "text": "Nift pages (WA + ed)",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "11,551,184 + 11,474,765",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "11,557,029 + 11,475,210",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "11,548,000 + 11,475,167",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "11,555,073 + 11,475,298",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "11,553,378 + 11,478,274",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TD",
+          "cls": "num",
+          "text": "115,143,378 total",
+          "left": 852,
+          "right": 1030
+        },
+        {
+          "tag": "TH",
           "cls": "",
-          "text": "07 Batches",
+          "text": "Scope and limitation",
           "left": 976,
-          "right": 1040
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "08 Recovery",
-          "left": 1056,
-          "right": 1127
+          "text": "Exhaustive key inventory across all five route trees versus ",
+          "left": 976,
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "09 Portability",
-          "left": 1143,
-          "right": 1220
+          "text": "Exhaustive directory walks of routes, contexts, outputs and ",
+          "left": 976,
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "10 Serving",
-          "left": 1236,
-          "right": 1298
+          "text": "Original completion audits: exact route/document/record row ",
+          "left": 976,
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "11 Verification",
-          "left": 1314,
-          "right": 1397
+          "text": "Sampled 900 contexts per partition (300/family). The one non",
+          "left": 976,
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "12 Production",
-          "left": 1413,
-          "right": 1495
+          "text": "SHA-256 over relative names and sizes before central audit; ",
+          "left": 976,
+          "right": 1162
         },
         {
-          "tag": "A",
+          "tag": "TD",
           "cls": "",
-          "text": "13 Opinion",
-          "left": 1511,
-          "right": 1575
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "14 Limits",
-          "left": 1591,
-          "right": 1644
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "text": "15 Evidence",
-          "left": 1660,
-          "right": 1729
+          "text": "Missing output/context, duplicate route, wrong partition, mi",
+          "left": 976,
+          "right": 1162
         },
         {
           "tag": "TH",
@@ -338,55 +365,21 @@
           "text": "2745.41 s",
           "left": 939,
           "right": 1037
-        },
-        {
-          "tag": "TD",
-          "cls": "num",
-          "text": "112.78 s PASS",
-          "left": 1037,
-          "right": 1148
-        },
-        {
-          "tag": "TD",
-          "cls": "num",
-          "text": "5914.37 s",
-          "left": 939,
-          "right": 1037
-        },
-        {
-          "tag": "TD",
-          "cls": "num",
-          "text": "327.10 s PASS",
-          "left": 1037,
-          "right": 1148
-        },
-        {
-          "tag": "TD",
-          "cls": "num",
-          "text": "4148.01 s",
-          "left": 939,
-          "right": 1037
-        },
-        {
-          "tag": "TD",
-          "cls": "num",
-          "text": "172.64 s PASS",
-          "left": 1037,
-          "right": 1148
         }
       ],
       "charts": [
         {
           "index": 0,
-          "w": 576,
-          "h": 468,
-          "texts": 1,
+          "label": "Architecture of the Open Library experiment: one source corpus of 115,143,338 canonical records is s",
+          "w": 342,
+          "h": 325,
+          "texts": 18,
           "clipped": [],
           "overlaps": []
         },
         {
           "index": 1,
-          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,338; Smithsonian 17,",
           "w": 300,
           "h": 146,
           "texts": 17,
@@ -395,7 +388,7 @@
         },
         {
           "index": 2,
-          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,209 pages; Natural H",
           "w": 300,
           "h": 136,
           "texts": 11,
@@ -404,7 +397,7 @@
         },
         {
           "index": 3,
-          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340 authors, 57,378,709",
           "w": 300,
           "h": 56,
           "texts": 4,
@@ -444,17 +437,29 @@
       "hasMain": true,
       "hasSkip": true,
       "hasNav": true,
+      "navCount": 1,
+      "topNavCount": 0,
       "imgsMissingAlt": 0,
-      "emptyLinks": 0
+      "emptyLinks": 0,
+      "hero": {
+        "sideBySide": true,
+        "alignedTop": true,
+        "copyW": 576,
+        "artW": 371,
+        "artH": 408,
+        "svgW": 342,
+        "statsW": 986,
+        "statsTop": 914
+      }
     },
     "mobile": {
       "status": 200,
       "consoleErrors": [],
       "failedRequests": [],
-      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "title": "Open Library at catalogue scale: 115,143,338 records across two complete partitioned Nift architectures | Nift Labs",
       "scrollWidth": 390,
       "innerWidth": 390,
-      "height": 70189,
+      "height": 72574,
       "pageOverflow": false,
       "wideElements": [
         {
@@ -467,149 +472,150 @@
         {
           "tag": "A",
           "cls": "",
-          "text": "02 Snapshot",
-          "left": 371,
-          "right": 443
+          "text": "04 Round 3 (hist.)",
+          "left": 307,
+          "right": 408
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "03 Architecture",
-          "left": 459,
-          "right": 548
+          "text": "05 Snapshot",
+          "left": 424,
+          "right": 496
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "03b Industry",
-          "left": 564,
-          "right": 639
+          "text": "06 Architecture",
+          "left": 511,
+          "right": 600
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "04 Scaling & builds",
-          "left": 655,
-          "right": 765
+          "text": "07 Industry",
+          "left": 615,
+          "right": 682
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "05 Incremental",
-          "left": 781,
-          "right": 869
+          "text": "08 Scaling (R1)",
+          "left": 697,
+          "right": 782
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "06 Targeted",
-          "left": 885,
-          "right": 955
+          "text": "09 Incremental (R1)",
+          "left": 797,
+          "right": 911
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "07 Batches",
-          "left": 971,
-          "right": 1035
+          "text": "09b Batches (R1)",
+          "left": 927,
+          "right": 1024
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "08 Recovery",
-          "left": 1051,
-          "right": 1121
+          "text": "10 Targeted (R1)",
+          "left": 1039,
+          "right": 1134
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "09 Portability",
-          "left": 1137,
-          "right": 1215
+          "text": "11 Recovery (R1)",
+          "left": 1149,
+          "right": 1245
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "10 Serving",
-          "left": 1231,
-          "right": 1292
+          "text": "12 Portability (R1)",
+          "left": 1260,
+          "right": 1363
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "11 Verification",
-          "left": 1308,
-          "right": 1392
+          "text": "13 Serving (R1)",
+          "left": 1378,
+          "right": 1466
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "12 Production",
-          "left": 1408,
-          "right": 1489
+          "text": "14 Verification (R1)",
+          "left": 1481,
+          "right": 1590
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "13 Opinion",
-          "left": 1505,
-          "right": 1570
+          "text": "15 Production",
+          "left": 1605,
+          "right": 1687
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "14 Limits",
-          "left": 1586,
-          "right": 1638
+          "text": "16 Opinion",
+          "left": 1702,
+          "right": 1766
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "15 Evidence",
-          "left": 1654,
-          "right": 1724
+          "text": "17 Limits",
+          "left": 1782,
+          "right": 1834
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "18 Evidence",
+          "left": 1849,
+          "right": 1919
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Search (R2)",
-          "left": 303,
-          "right": 404
+          "text": "Nift editions",
+          "left": 322,
+          "right": 441
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Sitemaps (R2)",
-          "left": 404,
-          "right": 519
+          "text": "Search build",
+          "left": 441,
+          "right": 557
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Pipeline R1",
-          "left": 519,
-          "right": 620
-        },
-        {
-          "tag": "TH",
-          "cls": "num",
-          "text": "Pipeline R2",
-          "left": 620,
-          "right": 722
+          "text": "Sitemaps",
+          "left": 557,
+          "right": 643
         }
       ],
       "charts": [
         {
           "index": 0,
-          "w": 363,
-          "h": 295,
-          "texts": 1,
+          "label": "Architecture of the Open Library experiment: one source corpus of 115,143,338 canonical records is s",
+          "w": 334,
+          "h": 317,
+          "texts": 18,
           "clipped": [],
           "overlaps": []
         },
         {
           "index": 1,
-          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,338; Smithsonian 17,",
           "w": 332,
           "h": 161,
           "texts": 17,
@@ -618,7 +624,7 @@
         },
         {
           "index": 2,
-          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,209 pages; Natural H",
           "w": 332,
           "h": 151,
           "texts": 11,
@@ -627,7 +633,7 @@
         },
         {
           "index": 3,
-          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340 authors, 57,378,709",
           "w": 332,
           "h": 62,
           "texts": 4,
@@ -667,17 +673,29 @@
       "hasMain": true,
       "hasSkip": true,
       "hasNav": true,
+      "navCount": 1,
+      "topNavCount": 0,
       "imgsMissingAlt": 0,
-      "emptyLinks": 0
+      "emptyLinks": 0,
+      "hero": {
+        "sideBySide": false,
+        "alignedTop": false,
+        "copyW": 363,
+        "artW": 363,
+        "artH": 400,
+        "svgW": 334,
+        "statsW": 363,
+        "statsTop": 1606
+      }
     },
     "narrow": {
       "status": 200,
       "consoleErrors": [],
       "failedRequests": [],
-      "title": "Open Library at catalogue scale: 115,143,338 records across two independent Nift projects | Nift Labs",
+      "title": "Open Library at catalogue scale: 115,143,338 records across two complete partitioned Nift architectures | Nift Labs",
       "scrollWidth": 320,
       "innerWidth": 320,
-      "height": 81564,
+      "height": 84592,
       "pageOverflow": false,
       "wideElements": [
         {
@@ -690,149 +708,150 @@
         {
           "tag": "A",
           "cls": "",
-          "text": "01c Round 3",
-          "left": 283,
-          "right": 355
+          "text": "04 Round 3 (hist.)",
+          "left": 307,
+          "right": 408
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "02 Snapshot",
-          "left": 371,
-          "right": 443
+          "text": "05 Snapshot",
+          "left": 424,
+          "right": 496
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "03 Architecture",
-          "left": 459,
-          "right": 548
+          "text": "06 Architecture",
+          "left": 511,
+          "right": 600
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "03b Industry",
-          "left": 564,
-          "right": 639
+          "text": "07 Industry",
+          "left": 615,
+          "right": 682
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "04 Scaling & builds",
-          "left": 655,
-          "right": 765
+          "text": "08 Scaling (R1)",
+          "left": 697,
+          "right": 782
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "05 Incremental",
-          "left": 781,
-          "right": 869
+          "text": "09 Incremental (R1)",
+          "left": 797,
+          "right": 911
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "06 Targeted",
-          "left": 885,
-          "right": 955
+          "text": "09b Batches (R1)",
+          "left": 927,
+          "right": 1024
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "07 Batches",
-          "left": 971,
-          "right": 1035
+          "text": "10 Targeted (R1)",
+          "left": 1039,
+          "right": 1134
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "08 Recovery",
-          "left": 1051,
-          "right": 1121
+          "text": "11 Recovery (R1)",
+          "left": 1149,
+          "right": 1245
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "09 Portability",
-          "left": 1137,
-          "right": 1215
+          "text": "12 Portability (R1)",
+          "left": 1260,
+          "right": 1363
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "10 Serving",
-          "left": 1231,
-          "right": 1292
+          "text": "13 Serving (R1)",
+          "left": 1378,
+          "right": 1466
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "11 Verification",
-          "left": 1308,
-          "right": 1392
+          "text": "14 Verification (R1)",
+          "left": 1481,
+          "right": 1590
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "12 Production",
-          "left": 1408,
-          "right": 1489
+          "text": "15 Production",
+          "left": 1605,
+          "right": 1687
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "13 Opinion",
-          "left": 1505,
-          "right": 1570
+          "text": "16 Opinion",
+          "left": 1702,
+          "right": 1766
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "14 Limits",
-          "left": 1586,
-          "right": 1638
+          "text": "17 Limits",
+          "left": 1782,
+          "right": 1834
         },
         {
           "tag": "A",
           "cls": "",
-          "text": "15 Evidence",
-          "left": 1654,
-          "right": 1724
+          "text": "18 Evidence",
+          "left": 1849,
+          "right": 1919
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Search (R2)",
-          "left": 303,
-          "right": 404
+          "text": "Nift editions",
+          "left": 322,
+          "right": 441
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Sitemaps (R2)",
-          "left": 404,
-          "right": 519
+          "text": "Search build",
+          "left": 441,
+          "right": 557
         },
         {
           "tag": "TH",
           "cls": "num",
-          "text": "Pipeline R1",
-          "left": 519,
-          "right": 620
+          "text": "Sitemaps",
+          "left": 557,
+          "right": 643
         }
       ],
       "charts": [
         {
           "index": 0,
-          "w": 293,
-          "h": 238,
-          "texts": 1,
+          "label": "Architecture of the Open Library experiment: one source corpus of 115,143,338 canonical records is s",
+          "w": 264,
+          "h": 250,
+          "texts": 18,
           "clipped": [],
           "overlaps": []
         },
         {
           "index": 1,
-          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,",
+          "label": "Logarithmic chart comparing documented static page counts: Open Library 115,143,338; Smithsonian 17,",
           "w": 262,
           "h": 127,
           "texts": 17,
@@ -841,7 +860,7 @@
         },
         {
           "index": 2,
-          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,",
+          "label": "Logarithmic progression of Nift experimental migrations: Museums Victoria 1,438,209 pages; Natural H",
           "w": 262,
           "h": 119,
           "texts": 11,
@@ -850,7 +869,7 @@
         },
         {
           "index": 3,
-          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340",
+          "label": "Breakdown of 115,143,338 Open Library record pages: 42,129,289 works, 15,635,340 authors, 57,378,709",
           "w": 262,
           "h": 49,
           "texts": 4,
@@ -890,8 +909,20 @@
       "hasMain": true,
       "hasSkip": true,
       "hasNav": true,
+      "navCount": 1,
+      "topNavCount": 0,
       "imgsMissingAlt": 0,
-      "emptyLinks": 0
+      "emptyLinks": 0,
+      "hero": {
+        "sideBySide": false,
+        "alignedTop": false,
+        "copyW": 293,
+        "artW": 293,
+        "artH": 333,
+        "svgW": 264,
+        "statsW": 293,
+        "statsTop": 1754
+      }
     }
   },
   "home": {

@@ -58,7 +58,8 @@
       "mobile 390x844",
       "narrow 320x640"
     ],
-    "result": "All four report viewports passed: status 200, zero console/page errors, zero failed requests, no page horizontal overflow, no SVG chart label clipping or overlaps, no missing fragment anchors. Homepage and /sites/ passed desktop+mobile no-overflow and Open Library card/description checks.",
-    "fixes": "Wrapped search benchmark table in .table-scroll div; widened three chart SVGs by 20 viewBox units; shortened overlapping industry chart labels and hero SVG caption; added responsive CSS for .grid2/chart-grid and card text wrapping in Open Library report.css."
+    "result": "Final editorial pass: all four report viewports passed: status 200, zero console/page errors, zero failed requests, no page horizontal overflow, no SVG chart/diagram label clipping or overlaps, no missing fragment anchors, single sticky section navigation (top mast duplicate removed), hero diagram side-by-side with copy on desktop/tablet and full-width stats cards.",
+    "fixes": "Wrapped search benchmark table in .table-scroll div; widened three chart SVGs by 20 viewBox units; shortened overlapping industry chart labels and hero SVG caption; added responsive CSS for .grid2/chart-grid and card text wrapping in Open Library report.css.",
+    "editorial_pass_fixes": "Historical Round-1/2/3 statements labelled and reconciled; agent incremental mode described as Round-1 hybrid, final Round2-4 modified, recommended portable hybrid; sequential section numbering/navigation reconciled; hero replaced with compact architecture diagram and top-aligned alongside intro; stats full-width; duplicate mast navigation removed; scrollbar-free sticky nav; SVG fonts enlarged for mobile legibility."
   }
 }
