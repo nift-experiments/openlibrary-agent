@@ -405,3 +405,11 @@ Report source commit `d7495ea8cb3496d03b5644bd6c1e946f974444c7` on `origin/metho
 - Renumbered sections sequentially 01–18 and reconciled single report navigation (removed duplicate mast nav; sticky single navigation without visible horizontal scrollbar).
 - Replaced hero illustration with a compact architecture diagram (one 115,143,338-record source corpus → five deterministic partitions → works+authors + editions projects = 10 Nift projects per architecture → faithful Round 3 and agent-optimised Round 4 complete implementations → unified router for static HTML/federated search/redirects/sitemaps), with accessible SVG title/desc/aria-label. Top-aligned diagram alongside intro on desktop/tablet; full-width benchmark cards; enlarged diagram labels for mobile.
 - Final Playwright audit at 1440/1024/390/320: zero overflow, zero chart/diagram clipping or overlaps, zero console/request errors, single nav, hero side-by-side desktop/tablet, stats full width; homepage/sites checks passed. Evidence: `evidence/r4/r4-browser-audit.json` and `r4-publication-validation.json`.
+
+### Final architecture-diagram polish
+
+- Corrected notation: `5 partitions × 2 projects = 10 Nift projects per architecture`, with each partition explicitly listing Works & authors and Editions.
+- Rebalanced hero to give diagram ~45% more width on desktop (586px rendered SVG in 620px panel), top-aligned with copy; increased padding and vertical separation; removed nested border and redundant figcaption; enlarged diagram typography and raised secondary text contrast to 8.4–9.5:1 (WCAG AA).
+- Added adaptive mobile/tablet diagram (<=1100px): vertical partition rows and stacked breathing room rather than shrinking desktop diagram; verified 1920/1440/1024/768/390/320 screenshots and bounding/overlap checks with zero overflow/clipping/overlap.
+- Replaced second hero benchmark card with **52–128 ms** native targeted single-page builds on full catalogue partitions; exact 115,143,378 emitted page count remains in the detailed Round-4 pipeline results.
+- Updated browser evidence: `evidence/r4/r4-browser-audit.json`, `r4-publication-validation.json`.
