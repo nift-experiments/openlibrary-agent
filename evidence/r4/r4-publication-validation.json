@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-30",
+  "action": "local full-site build and validation diagnostic; no new infrastructure",
+  "issue": {
+    "initial_local_build": "nift build --all failed for 8 concurrent-campaign sites because the ignored lab-source/public worktree lacked static assets (e.g. report.css) for non-Open-Library reports; 33/41 files built before sync.",
+    "initial_validate": "validate.py reported missing linked concurrent-campaign sites/pages and pre-existing LeftToSolve palette/dark-scheme findings."
+  },
+  "resolution": "Copied missing untracked deployment assets from lab-public main into the ignored lab-source/public worktree (no tracked changes to other campaigns).",
+  "post_sync_build": {
+    "command": "nift build --all",
+    "result": "41 files built successfully",
+    "rc": 0
+  },
+  "post_sync_validate": {
+    "rc": 1,
+    "total_error_lines": 21,
+    "openlibrary_errors": [
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/index.html: dark color-scheme metadata missing",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: missing dark color scheme",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue palette keyword",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.03529411764705882, 0.06666666666666667, 0.12156862745098039)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.06666666666666667, 0.11372549019607843, 0.18823529411764706)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.09803921568627451, 0.16470588235294117, 0.2627450980392157)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.6627450980392157, 0.7137254901960784, 0.7843137254901961)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.396078431372549, 0.7215686274509804, 0.6823529411764706)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.047058823529411764, 0.09019607843137255, 0.1568627450980392)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.027450980392156862, 0.06274509803921569, 0.11372549019607843)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.0196078431372549, 0.043137254901960784, 0.0784313725490196)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.396078431372549, 0.7215686274509804, 0.6823529411764706)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.09803921568627451, 0.16470588235294117, 0.2627450980392157)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.043137254901960784, 0.08235294117647059, 0.1411764705882353)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.396078431372549, 0.7215686274509804, 0.6823529411764706)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.03529411764705882, 0.06666666666666667, 0.12156862745098039)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.03529411764705882, 0.06666666666666667, 0.12156862745098039)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.396078431372549, 0.7215686274509804, 0.6823529411764706)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.09803921568627451, 0.16470588235294117, 0.2627450980392157)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.043137254901960784, 0.08235294117647059, 0.1411764705882353)",
+      "/home/nick/Repositories/nift/openlibrary-campaign/lab-source/public/sites/lefttosolve/assets/report.css: blue-family palette color (0.03529411764705882, 0.06666666666666667, 0.12156862745098039)"
+    ],
+    "errors_outside_lefttosolve": [],
+    "pre_existing_unrelated_files": [
+      "sites/lefttosolve/index.html",
+      "sites/lefttosolve/assets/report.css"
+    ],
+    "finding": "Only pre-existing LeftToSolve dark-color-scheme/blue-palette styling errors remain; zero Open Library-specific errors."
+  },
+  "published_site_verification": {
+    "url": "https://lab.nift.dev/sites/openlibrary/",
+    "method": "cache-busted HTTP requests after GitHub Pages deployment run 52689480382 completed",
+    "result": "local/deployed byte hashes matched for /, /sites/, /sites/openlibrary/; assets 200"
+  },
+  "generated": "2026-12-30T06:12:16.132596+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "file": "openlibrary-campaign/inputs/oct-nov-events.jsonl",
+  "local_path": "/home/nick/Repositories/nift/openlibrary-campaign/inputs/oct-nov-events.jsonl",
+  "bytes": 2221696893,
+  "lines": 2403074,
+  "sha256": "be18c18a3c38b893390e026260ffb45b7028ade7bf2e16dc44fd6ca336a21774",
+  "source_path_on_olr4m": "/root/out/oct-nov-events.jsonl",
+  "snapshot_old": "2026-10-31",
+  "snapshot_new": "2026-11-30",
+  "diff_seconds": 1563.093,
+  "event_total": 2403074,
+  "event_counts_note": "Matches r4-oct-nov-diff.json and r4-oct-nov-distribution.json; line count equals 2,403,074 non-empty JSONL event lines.",
+  "retention_note": "Retained locally outside Git because 2+ GB; manifest and diff/distribution JSON are committed in both migration repositories.",
+  "generated": "2026-12-30T05:46Z audit",
+  "verification_note": "SHA-256 and line count recomputed locally during final editorial audit."
+}
