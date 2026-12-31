@@ -1,0 +1,138 @@
+{
+  "mode": "agent",
+  "events": 28,
+  "seconds": 0.3453,
+  "stages": {
+    "apply_contexts": 0.1669,
+    "tracking_registry": 0.0096,
+    "nift_build": 0.0196,
+    "search_update": 0.0448,
+    "sitemaps": 0.0611
+  },
+  "stage_rss_mib": {
+    "apply_contexts": 29.246,
+    "tracking_registry": 15.875,
+    "nift_build": 15.875,
+    "search_update": null,
+    "sitemaps": 16.5
+  },
+  "targets": 30,
+  "tracked_ops": 5,
+  "search_rows": 24,
+  "search_deletes": 4,
+  "touched_buckets": 29,
+  "detail": {
+    "apply_contexts": {
+      "command": [
+        "/root/r5tiny/octproj/openlibrary-agent/.build/ol-prepare",
+        "apply",
+        "--root",
+        "/root/r5tiny/octproj/openlibrary-agent",
+        "--mode",
+        "agent",
+        "--events",
+        "/root/r5tiny/events.jsonl",
+        "--redirects-dir",
+        "/root/r5tiny/oct_named",
+        "--out",
+        "/root/r5tiny/octproj/openlibrary-agent/.tmp-apply",
+        "--raw",
+        "/root/r5tiny/oct_named",
+        "--partitions",
+        "5",
+        "--partition",
+        "0",
+        "--workers",
+        "2"
+      ],
+      "seconds": 0.1669,
+      "max_rss_mib": 29.246,
+      "stdout_tail": "{\n  \"events\": 26,\n  \"search_deletes\": 4,\n  \"search_rows\": 24,\n  \"seconds\": 0.161,\n  \"stats\": {\n    \"authors_delete\": 1,\n    \"authors_update\": 2,\n    \"editions_delete\": 1,\n    \"editions_update\": 2,\n    \"seconds\": 161,\n    \"works_add\": 1,\n    \"works_delete\": 2,\n    \"works_update\": 2\n  },\n  \"targets\": {\n    \"editions\": 6,\n    \"works-and-authors\": 24\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    "tracking_registry": {
+      "seconds": 0.0096,
+      "max_rss_mib": 15.875,
+      "ops": 5
+    },
+    "nift_build": {
+      "seconds": 0.0196,
+      "max_rss_mib": 15.875,
+      "targets": 30
+    },
+    "search_update": {
+      "seconds": 0.0448,
+      "rows": 24,
+      "deletes": 4
+    },
+    "sitemaps": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/r5tiny/octproj/openlibrary-agent/tools/build_sitemaps.py",
+        "--buckets",
+        "authors:026,authors:072,authors:119,authors:121,authors:123,authors:124,authors:152,authors:163,authors:190,books:002,books:016,books:024,books:028,books:079,books:158,books:237,works:006,works:012,works:024,works:028,works:060,works:079,works:113,works:137,works:158,works:178,works:188,works:191,works:218"
+      ],
+      "seconds": 0.0611,
+      "max_rss_mib": 16.5,
+      "stdout_tail": "{\n  \"incremental\": true,\n  \"touched_buckets\": [\n    \"authors:026\",\n    \"authors:072\",\n    \"authors:119\",\n    \"authors:121\",\n    \"authors:123\",\n    \"authors:124\",\n    \"authors:152\",\n    \"authors:163\",\n    \"authors:190\",\n    \"books:002\",\n    \"books:016\",\n    \"books:024\",\n    \"books:028\",\n    \"books:079\",\n    \"books:158\",\n    \"books:237\",\n    \"works:006\",\n    \"works:012\",\n    \"works:024\",\n    \"works:028\",\n    \"works:060\",\n    \"works:079\",\n    \"works:113\",\n    \"works:137\",\n    \"works:158\",\n    \"works:178\",\n    \"works:188\",\n    \"works:191\",\n    \"works:218\"\n  ],\n  \"parts\": 30,\n  \"seconds\": 0.014\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "monthly": {
+    "phase_seconds": {
+      "build_author_names": 0.000318149,
+      "build_work_titles": 0.000370359,
+      "phase_authors": 0.003326281,
+      "phase_editions": 0.003771952,
+      "phase_works": 0.007410813,
+      "pre_scan_redirects_caches": 0.145089242,
+      "scan_indexes": 0.139883703
+    },
+    "stats": {
+      "base_author_names": 17,
+      "base_final_counts": 29,
+      "base_final_deletes": 6,
+      "base_final_redirects": 4,
+      "base_work_titles": 21,
+      "closure_events": 12,
+      "cross_authors_delete": 1,
+      "cross_authors_relevant": 3,
+      "cross_authors_update": 2,
+      "cross_editions_delete": 1,
+      "cross_editions_relevant": 5,
+      "cross_editions_update": 4,
+      "cross_works_delete": 1,
+      "cross_works_relevant": 4,
+      "cross_works_update": 3,
+      "deps_author_to_editions_keys": 6,
+      "deps_author_to_works_keys": 8,
+      "deps_edition_to_works_keys": 11,
+      "deps_work_to_authors_keys": 19,
+      "deps_work_to_editions_keys": 9,
+      "direct_authors_delete": 1,
+      "direct_authors_update": 2,
+      "direct_editions_delete": 1,
+      "direct_editions_update": 2,
+      "direct_targets": 7,
+      "direct_works_add": 1,
+      "direct_works_delete": 2,
+      "direct_works_update": 2,
+      "edition_route_buckets": 9,
+      "events_total": 26,
+      "final_resolved_redirects": 4,
+      "index_author_editions_lines": 17,
+      "index_author_works_lines": 23,
+      "index_work_editions_lines": 16,
+      "indirect_targets": 23,
+      "pre_lines": 26,
+      "raw_redirect_ops": 3,
+      "razed_redirect_delta_ops": 4,
+      "redirect_delta_ops": 4,
+      "redirect_events": 2,
+      "search_deletes": 4,
+      "search_rows": 24,
+      "total_targets": 30,
+      "unredirect_events": 1
+    }
+  }
+}

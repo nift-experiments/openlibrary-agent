@@ -1,0 +1,64 @@
+{
+  "a": "/root/manifests/clean-ed.txt",
+  "b": "/root/manifests/inc-ed.txt",
+  "a_files": 11474765,
+  "b_files": 11474765,
+  "a_families": {
+    "data/compact/books": 11474764,
+    "data/pages/books.json": 1
+  },
+  "b_families": {
+    "data/compact/books": 11474764,
+    "data/pages/books.json": 1
+  },
+  "missing": 0,
+  "extra": 0,
+  "different": 257,
+  "samples": [
+    [
+      "diff",
+      "data/compact/books/410/OL9851410M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/192/OL34904192M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/316/OL36590316M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/793/OL34844793M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/933/OL42974933M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/987/OL9346987M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/925/OL42385925M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/976/OL46652976M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/012/OL35412012M.json"
+    ],
+    [
+      "diff",
+      "data/compact/books/000/OL24754000M.json"
+    ]
+  ],
+  "seconds": {
+    "load_a": 13.6,
+    "load_b": 13.8
+  },
+  "ok": false
+}

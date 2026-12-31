@@ -1,0 +1,35 @@
+{
+  "baseline_ok": true,
+  "baseline_after_restore_ok": true,
+  "all_detected": true,
+  "tests": [
+    {
+      "name": "missing_record",
+      "detected": true
+    },
+    {
+      "name": "incorrect_context",
+      "detected": true
+    },
+    {
+      "name": "stale_rendered_page",
+      "detected": true
+    },
+    {
+      "name": "incorrect_search_field",
+      "detected": true
+    },
+    {
+      "name": "broken_relationship_propagation",
+      "detected": true
+    },
+    {
+      "name": "incorrect_redirect",
+      "detected": true
+    },
+    {
+      "name": "stale_deleted_record",
+      "detected": true
+    }
+  ]
+}

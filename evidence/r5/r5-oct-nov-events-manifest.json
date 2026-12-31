@@ -1,0 +1,9 @@
+{
+  "snapshot_old": "2026-10-31",
+  "snapshot_new": "2026-11-30",
+  "events": 2403074,
+  "bytes": 2221696893,
+  "sha256_host_regenerated": "9584fc7f6de1032e624041cf709cea5fc7fe45d8d7868a64d2d23c00f5450b6f",
+  "retained_local_sha256": "be18c18a3c38b893390e026260ffb45b7028ade7bf2e16dc44fd6ca336a21774",
+  "note": "Host stream regenerated independently from pinned official dumps; identical line count, byte size and event-family/type counts as retained stream; SHA differs because map iteration order of redirect/diff records differs. Retained local stream remains canonical for comparison."
+}

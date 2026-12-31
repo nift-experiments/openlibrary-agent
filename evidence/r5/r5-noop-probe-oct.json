@@ -1,0 +1,592 @@
+{
+  "label": "warm",
+  "root": "/mnt/out/projects/oct-inc/openlibrary-agent",
+  "host": {
+    "uname": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nBIOS Vendor ID:                          QEMU\nModel name:                              AMD EPYC 7713 64-Core Processor\nBIOS Model name:                         pc-q35-10.1  CPU @ 2.0GHz\nBIOS CPU family:                         1\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                3999.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                64 MiB (4 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda         89G   73G   11G  87% /\n/dev/sdc        959G  390G  570G  41% /mnt/out\n/dev/loop0       80G   73G  8.0G  91% /mnt/xfs\nFilesystem        Inodes    IUsed     IFree IUse% Mounted on\n/dev/sda         5819648   102037   5717611    2% /\n/dev/sdc       268435456     2056 268433400    1% /mnt/out\n/dev/loop0      39455640 22822369  16633271   58% /mnt/xfs\n/dev/sda on / type ext4 (rw,relatime,errors=remount-ro)\n/dev/sdc on /mnt/out type ext4 (rw,noatime)\n/mnt/out/images/out-nov.img on /mnt/out/mnt/nov-out type ext4 (rw,noatime)\n/mnt/out/images/out-oct.img on /mnt/out/mnt/oct-out type ext4 (rw,noatime)\n/root/xfs80.img on /mnt/xfs type xfs (rw,noatime,attr2,inode64,logbufs=8,logbsize=32k,noquota)\n"
+  },
+  "projects": {
+    "works-and-authors": {
+      "config": {
+        "config": {
+          "content-dir": "content/",
+          "content-ext": ".html",
+          "output-dir": "public/",
+          "output-ext": ".html",
+          "default-template": "templates/template.html",
+          "build-threads": -1,
+          "incremental-mode": "modified",
+          "template-engine": "vm",
+          "minify-exts": [],
+          "optional-content": true
+        }
+      },
+      "pre_meta": {
+        "nift": {
+          "files": 11,
+          "dirs": 2,
+          "bytes": 4142793411,
+          "entries": [
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/tracked.json",
+              "bytes": 917186352
+            },
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/public/page-cache.bin",
+              "bytes": 2568522776
+            },
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/public/tracked-cache.bin",
+              "bytes": 655501304
+            }
+          ]
+        },
+        "public_cache": {},
+        "contexts": {},
+        ".nift/tracked.json": {
+          "bytes": 917186352
+        },
+        ".nift/config.json": {
+          "bytes": 330
+        }
+      }
+    },
+    "editions": {
+      "config": {
+        "config": {
+          "content-dir": "content/",
+          "content-ext": ".html",
+          "output-dir": "public/",
+          "output-ext": ".html",
+          "default-template": "templates/template.html",
+          "build-threads": -1,
+          "incremental-mode": "modified",
+          "template-engine": "vm",
+          "minify-exts": [],
+          "optional-content": true
+        }
+      },
+      "pre_meta": {
+        "nift": {
+          "files": 11,
+          "dirs": 2,
+          "bytes": 4099564352,
+          "entries": [
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/tracked.json",
+              "bytes": 908082805
+            },
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/public/page-cache.bin",
+              "bytes": 2542189368
+            },
+            {
+              "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/public/tracked-cache.bin",
+              "bytes": 647794816
+            }
+          ]
+        },
+        "public_cache": {},
+        "contexts": {},
+        ".nift/tracked.json": {
+          "bytes": 908082805
+        },
+        ".nift/config.json": {
+          "bytes": 330
+        }
+      }
+    }
+  },
+  "runs": {
+    "warm": {
+      "works-and-authors": [
+        {
+          "cmd": [
+            "/mnt/out/bin/nift-4.24.0",
+            "build"
+          ],
+          "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors",
+          "rc": 0,
+          "wall_s": 103.5096,
+          "meminfo_before": {
+            "MemTotal": 92685444,
+            "MemAvailable": 91317972,
+            "Cached": 89053280,
+            "Dirty": 1164,
+            "Writeback": 0,
+            "Slab": 2398048,
+            "SReclaimable": 2146668
+          },
+          "meminfo_after": {
+            "MemTotal": 92685444,
+            "MemAvailable": 81963580,
+            "Cached": 66151340,
+            "Dirty": 140,
+            "Writeback": 0,
+            "Slab": 16934164,
+            "SReclaimable": 15742464
+          },
+          "pressure_before": {
+            "io": "some avg10=0.08 avg60=1.08 avg300=17.49 total=1921925016\nfull avg10=0.08 avg60=1.07 avg300=17.35 total=1506254196",
+            "cpu": "some avg10=0.00 avg60=0.00 avg300=0.45 total=3287794138\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory": "some avg10=0.00 avg60=0.04 avg300=0.59 total=237026176\nfull avg10=0.00 avg60=0.04 avg300=0.59 total=215221232"
+          },
+          "pressure_after": {
+            "io": "some avg10=3.62 avg60=3.60 avg300=13.51 total=1926893924\nfull avg10=3.36 avg60=3.11 avg300=13.23 total=1510578469",
+            "cpu": "some avg10=8.43 avg60=11.52 avg300=4.74 total=3303781501\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory": "some avg10=1.48 avg60=1.64 avg300=1.06 total=239788372\nfull avg10=1.40 avg60=1.58 avg300=1.04 total=217935228"
+          },
+          "stdout": "\u2713 11439792 tracked files are up to date\ntime taken: 103.498714 seconds\n",
+          "stderr": "",
+          "user_s": 49.72,
+          "system_s": 216.03,
+          "max_rss_kib": 1818224,
+          "major_faults": 1530,
+          "minor_faults": 43216,
+          "fs_inputs": 17045128,
+          "fs_outputs": 16,
+          "vol_cs": 541673,
+          "invol_cs": 241338,
+          "swaps": 0,
+          "cpu_pct": 256,
+          "tracked_up_to_date": 11439792,
+          "zero_rebuilt": true
+        }
+      ],
+      "editions": [
+        {
+          "cmd": [
+            "/mnt/out/bin/nift-4.24.0",
+            "build"
+          ],
+          "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/editions",
+          "rc": 0,
+          "wall_s": 89.6328,
+          "meminfo_before": {
+            "MemTotal": 92685444,
+            "MemAvailable": 81962600,
+            "Cached": 66151444,
+            "Dirty": 44,
+            "Writeback": 0,
+            "Slab": 16937136,
+            "SReclaimable": 15745280
+          },
+          "meminfo_after": {
+            "MemTotal": 92685444,
+            "MemAvailable": 76331540,
+            "Cached": 43620876,
+            "Dirty": 4,
+            "Writeback": 0,
+            "Slab": 31236444,
+            "SReclaimable": 29154588
+          },
+          "pressure_before": {
+            "io": "some avg10=0.21 avg60=2.25 avg300=12.27 total=1926898056\nfull avg10=0.20 avg60=1.95 avg300=12.01 total=1510580385",
+            "cpu": "some avg10=0.52 avg60=7.25 avg300=4.31 total=3303820507\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory": "some avg10=0.08 avg60=1.02 avg300=0.96 total=239788435\nfull avg10=0.08 avg60=0.99 avg300=0.94 total=217935291"
+          },
+          "pressure_after": {
+            "io": "some avg10=2.62 avg60=3.82 avg300=10.25 total=1931657959\nfull avg10=2.06 avg60=3.09 avg300=9.83 total=1514584181",
+            "cpu": "some avg10=9.39 avg60=11.93 avg300=6.72 total=3316291826\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory": "some avg10=0.78 avg60=2.04 avg300=1.34 total=242287039\nfull avg10=0.78 avg60=2.03 avg300=1.33 total=220389700"
+          },
+          "stdout": "\u2713 11378718 tracked files are up to date\ntime taken: 89.628924 seconds\n",
+          "stderr": "",
+          "user_s": 44.11,
+          "system_s": 208.63,
+          "max_rss_kib": 1791480,
+          "major_faults": 2582,
+          "minor_faults": 50467,
+          "fs_inputs": 10814252,
+          "fs_outputs": 16,
+          "vol_cs": 302181,
+          "invol_cs": 154290,
+          "swaps": 0,
+          "cpu_pct": 281,
+          "tracked_up_to_date": 11378718,
+          "zero_rebuilt": true
+        }
+      ]
+    },
+    "status": {
+      "works-and-authors": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "status"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors",
+        "rc": 0,
+        "wall_s": 28.7841,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 81963580,
+          "Cached": 66151340,
+          "Dirty": 140,
+          "Writeback": 0,
+          "Slab": 16934164,
+          "SReclaimable": 15742464
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 81962600,
+          "Cached": 66151444,
+          "Dirty": 44,
+          "Writeback": 0,
+          "Slab": 16937136,
+          "SReclaimable": 15745280
+        },
+        "pressure_before": {
+          "io": "some avg10=3.62 avg60=3.60 avg300=13.51 total=1926893924\nfull avg10=3.36 avg60=3.11 avg300=13.23 total=1510578469",
+          "cpu": "some avg10=8.43 avg60=11.52 avg300=4.74 total=3303781501\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=1.48 avg60=1.64 avg300=1.06 total=239788372\nfull avg10=1.40 avg60=1.58 avg300=1.04 total=217935228"
+        },
+        "pressure_after": {
+          "io": "some avg10=0.21 avg60=2.25 avg300=12.27 total=1926898056\nfull avg10=0.20 avg60=1.95 avg300=12.01 total=1510580385",
+          "cpu": "some avg10=0.52 avg60=7.25 avg300=4.31 total=3303820507\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.08 avg60=1.02 avg300=0.96 total=239788435\nfull avg10=0.08 avg60=0.99 avg300=0.94 total=217935291"
+        },
+        "stdout": "Nift status\n\u2713 all 11439792 tracked files are up to date\n",
+        "stderr": "",
+        "user_s": 39.49,
+        "system_s": 74.64,
+        "max_rss_kib": 1815404,
+        "major_faults": 0,
+        "minor_faults": 41488,
+        "fs_inputs": 160,
+        "fs_outputs": 0,
+        "vol_cs": 59,
+        "invol_cs": 567,
+        "swaps": 0,
+        "cpu_pct": 396,
+        "tracked_up_to_date": 11439792,
+        "zero_rebuilt": true
+      },
+      "editions": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "status"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/editions",
+        "rc": 0,
+        "wall_s": 27.9116,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76331540,
+          "Cached": 43620876,
+          "Dirty": 4,
+          "Writeback": 0,
+          "Slab": 31236444,
+          "SReclaimable": 29154588
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76330568,
+          "Cached": 43620880,
+          "Dirty": 0,
+          "Writeback": 0,
+          "Slab": 31236452,
+          "SReclaimable": 29154592
+        },
+        "pressure_before": {
+          "io": "some avg10=2.62 avg60=3.82 avg300=10.25 total=1931657959\nfull avg10=2.06 avg60=3.09 avg300=9.83 total=1514584181",
+          "cpu": "some avg10=9.39 avg60=11.93 avg300=6.72 total=3316291826\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.78 avg60=2.04 avg300=1.34 total=242287039\nfull avg10=0.78 avg60=2.03 avg300=1.33 total=220389700"
+        },
+        "pressure_after": {
+          "io": "some avg10=0.15 avg60=2.39 avg300=9.31 total=1931659789\nfull avg10=0.12 avg60=1.94 avg300=8.92 total=1514584507",
+          "cpu": "some avg10=0.57 avg60=7.48 avg300=6.10 total=3316301821\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.04 avg60=1.28 avg300=1.21 total=242287039\nfull avg10=0.04 avg60=1.27 avg300=1.20 total=220389700"
+        },
+        "stdout": "Nift status\n\u2713 all 11378718 tracked files are up to date\n",
+        "stderr": "",
+        "user_s": 36.55,
+        "system_s": 74.4,
+        "max_rss_kib": 1792344,
+        "major_faults": 0,
+        "minor_faults": 40731,
+        "fs_inputs": 8,
+        "fs_outputs": 0,
+        "vol_cs": 31,
+        "invol_cs": 532,
+        "swaps": 0,
+        "cpu_pct": 397,
+        "tracked_up_to_date": 11378718,
+        "zero_rebuilt": true
+      }
+    },
+    "cold": {
+      "works-and-authors": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors",
+        "rc": 0,
+        "wall_s": 118.7941,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 91823372,
+          "Cached": 78728,
+          "Dirty": 0,
+          "Writeback": 0,
+          "Slab": 94952,
+          "SReclaimable": 27136
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 81481028,
+          "Cached": 18386544,
+          "Dirty": 8,
+          "Writeback": 0,
+          "Slab": 15099504,
+          "SReclaimable": 14086316
+        },
+        "pressure_before": {
+          "io": "some avg10=0.00 avg60=0.31 avg300=6.15 total=1931662110\nfull avg10=0.00 avg60=0.25 avg300=5.90 total=1514586771",
+          "cpu": "some avg10=3.89 avg60=3.58 avg300=4.85 total=3319529585\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.16 avg300=0.79 total=242287039\nfull avg10=0.00 avg60=0.16 avg300=0.78 total=220389700"
+        },
+        "pressure_after": {
+          "io": "some avg10=4.14 avg60=6.16 avg300=6.82 total=1942399238\nfull avg10=3.92 avg60=5.64 avg300=6.41 total=1524496256",
+          "cpu": "some avg10=4.56 avg60=9.72 avg300=7.08 total=3334019826\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.01 avg300=0.51 total=242287039\nfull avg10=0.00 avg60=0.01 avg300=0.50 total=220389700"
+        },
+        "stdout": "\u2713 11439792 tracked files are up to date\ntime taken: 118.748905 seconds\n",
+        "stderr": "",
+        "user_s": 48.95,
+        "system_s": 210.13,
+        "max_rss_kib": 1814460,
+        "major_faults": 121,
+        "minor_faults": 60838,
+        "fs_inputs": 21737472,
+        "fs_outputs": 16,
+        "vol_cs": 584119,
+        "invol_cs": 128030,
+        "swaps": 0,
+        "cpu_pct": 218,
+        "tracked_up_to_date": 11439792,
+        "zero_rebuilt": true
+      },
+      "editions": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/editions",
+        "rc": 0,
+        "wall_s": 89.2339,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 81481028,
+          "Cached": 18386544,
+          "Dirty": 8,
+          "Writeback": 0,
+          "Slab": 15099504,
+          "SReclaimable": 14086316
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76493992,
+          "Cached": 28659936,
+          "Dirty": 8,
+          "Writeback": 0,
+          "Slab": 29790336,
+          "SReclaimable": 27874732
+        },
+        "pressure_before": {
+          "io": "some avg10=4.14 avg60=6.16 avg300=6.82 total=1942399238\nfull avg10=3.92 avg60=5.64 avg300=6.41 total=1524496256",
+          "cpu": "some avg10=4.56 avg60=9.72 avg300=7.08 total=3334019826\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.01 avg300=0.51 total=242287039\nfull avg10=0.00 avg60=0.01 avg300=0.50 total=220389700"
+        },
+        "pressure_after": {
+          "io": "some avg10=3.96 avg60=5.40 avg300=6.50 total=1947994967\nfull avg10=3.56 avg60=4.90 avg300=6.06 total=1529484126",
+          "cpu": "some avg10=8.86 avg60=10.93 avg300=8.22 total=3344428650\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.37 total=242287047\nfull avg10=0.00 avg60=0.00 avg300=0.36 total=220389708"
+        },
+        "stdout": "\u2713 11378718 tracked files are up to date\ntime taken: 89.228821 seconds\n",
+        "stderr": "",
+        "user_s": 42.85,
+        "system_s": 203.17,
+        "max_rss_kib": 1791968,
+        "major_faults": 83,
+        "minor_faults": 60008,
+        "fs_inputs": 13127044,
+        "fs_outputs": 16,
+        "vol_cs": 311966,
+        "invol_cs": 122422,
+        "swaps": 0,
+        "cpu_pct": 275,
+        "tracked_up_to_date": 11378718,
+        "zero_rebuilt": true
+      }
+    },
+    "rewarm": {
+      "works-and-authors": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors",
+        "rc": 0,
+        "wall_s": 29.2881,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76493992,
+          "Cached": 28659936,
+          "Dirty": 8,
+          "Writeback": 0,
+          "Slab": 29790336,
+          "SReclaimable": 27874732
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76489804,
+          "Cached": 28659940,
+          "Dirty": 0,
+          "Writeback": 0,
+          "Slab": 29790356,
+          "SReclaimable": 27874732
+        },
+        "pressure_before": {
+          "io": "some avg10=3.96 avg60=5.40 avg300=6.50 total=1947994967\nfull avg10=3.56 avg60=4.90 avg300=6.06 total=1529484126",
+          "cpu": "some avg10=8.86 avg60=10.93 avg300=8.22 total=3344428650\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.37 total=242287047\nfull avg10=0.00 avg60=0.00 avg300=0.36 total=220389708"
+        },
+        "pressure_after": {
+          "io": "some avg10=0.19 avg60=3.27 avg300=5.86 total=1947996437\nfull avg10=0.17 avg60=2.97 avg300=5.47 total=1529484778",
+          "cpu": "some avg10=0.44 avg60=6.63 avg300=7.41 total=3344440300\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.33 total=242287047\nfull avg10=0.00 avg60=0.00 avg300=0.32 total=220389708"
+        },
+        "stdout": "\u2713 11439792 tracked files are up to date\ntime taken: 29.284227 seconds\n",
+        "stderr": "",
+        "user_s": 38.52,
+        "system_s": 77.41,
+        "max_rss_kib": 1814292,
+        "major_faults": 0,
+        "minor_faults": 41445,
+        "fs_inputs": 0,
+        "fs_outputs": 16,
+        "vol_cs": 29,
+        "invol_cs": 557,
+        "swaps": 0,
+        "cpu_pct": 395,
+        "tracked_up_to_date": 11439792,
+        "zero_rebuilt": true
+      },
+      "editions": {
+        "cmd": [
+          "/mnt/out/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/mnt/out/projects/oct-inc/openlibrary-agent/editions",
+        "rc": 0,
+        "wall_s": 27.9758,
+        "meminfo_before": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76489804,
+          "Cached": 28659940,
+          "Dirty": 0,
+          "Writeback": 0,
+          "Slab": 29790356,
+          "SReclaimable": 27874732
+        },
+        "meminfo_after": {
+          "MemTotal": 92685444,
+          "MemAvailable": 76485308,
+          "Cached": 28659952,
+          "Dirty": 4,
+          "Writeback": 0,
+          "Slab": 29790340,
+          "SReclaimable": 27874736
+        },
+        "pressure_before": {
+          "io": "some avg10=0.19 avg60=3.27 avg300=5.86 total=1947996437\nfull avg10=0.17 avg60=2.97 avg300=5.47 total=1529484778",
+          "cpu": "some avg10=0.44 avg60=6.63 avg300=7.41 total=3344440300\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.33 total=242287047\nfull avg10=0.00 avg60=0.00 avg300=0.32 total=220389708"
+        },
+        "pressure_after": {
+          "io": "some avg10=0.01 avg60=2.05 avg300=5.32 total=1947997557\nfull avg10=0.00 avg60=1.86 avg300=4.96 total=1529485586",
+          "cpu": "some avg10=0.02 avg60=4.16 avg300=6.73 total=3344447917\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "memory": "some avg10=0.00 avg60=0.00 avg300=0.29 total=242287047\nfull avg10=0.00 avg60=0.00 avg300=0.29 total=220389708"
+        },
+        "stdout": "\u2713 11378718 tracked files are up to date\ntime taken: 27.971769 seconds\n",
+        "stderr": "",
+        "user_s": 37.07,
+        "system_s": 73.78,
+        "max_rss_kib": 1791944,
+        "major_faults": 0,
+        "minor_faults": 40743,
+        "fs_inputs": 0,
+        "fs_outputs": 16,
+        "vol_cs": 30,
+        "invol_cs": 511,
+        "swaps": 0,
+        "cpu_pct": 396,
+        "tracked_up_to_date": 11378718,
+        "zero_rebuilt": true
+      }
+    }
+  },
+  "meta_after": {
+    "works-and-authors": {
+      "nift": {
+        "files": 11,
+        "dirs": 2,
+        "bytes": 4142793411,
+        "entries": [
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/tracked.json",
+            "bytes": 917186352
+          },
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/public/page-cache.bin",
+            "bytes": 2568522776
+          },
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/works-and-authors/.nift/public/tracked-cache.bin",
+            "bytes": 655501304
+          }
+        ]
+      },
+      "public_cache": {},
+      "contexts": {},
+      ".nift/tracked.json": {
+        "bytes": 917186352
+      },
+      ".nift/config.json": {
+        "bytes": 330
+      }
+    },
+    "editions": {
+      "nift": {
+        "files": 11,
+        "dirs": 2,
+        "bytes": 4099564352,
+        "entries": [
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/tracked.json",
+            "bytes": 908082805
+          },
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/public/page-cache.bin",
+            "bytes": 2542189368
+          },
+          {
+            "path": "/mnt/out/projects/oct-inc/openlibrary-agent/editions/.nift/public/tracked-cache.bin",
+            "bytes": 647794816
+          }
+        ]
+      },
+      "public_cache": {},
+      "contexts": {},
+      ".nift/tracked.json": {
+        "bytes": 908082805
+      },
+      ".nift/config.json": {
+        "bytes": 330
+      }
+    }
+  },
+  "drop_caches": true
+}

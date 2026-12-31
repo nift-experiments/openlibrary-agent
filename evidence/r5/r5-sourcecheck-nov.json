@@ -1,0 +1,50 @@
+{
+  "family_authors": {
+    "source_unique": 3128125,
+    "route_lines": 3128125,
+    "route_unique": 3128125,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_books": {
+    "source_unique": 11474764,
+    "route_lines": 11474764,
+    "route_unique": 11474764,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "family_works": {
+    "source_unique": 8423052,
+    "route_lines": 8423052,
+    "route_unique": 8423052,
+    "missing_from_routes": 0,
+    "extra_in_routes": 0,
+    "wrong_partition": 0,
+    "route_duplicates": 0,
+    "redirect_source_routes": 0,
+    "stale_deleted_routes": 0,
+    "sample_missing": null,
+    "sample_extra": null,
+    "ok": true
+  },
+  "ok": true,
+  "partition": 0,
+  "partitions": 5,
+  "raw": "/mnt/out/raw/nov",
+  "routes": "/mnt/out/r5audit/nov-routes",
+  "seconds": 511.511
+}

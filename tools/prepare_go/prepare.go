@@ -1068,13 +1068,13 @@ func runPrepare(args []string) error {
 
 	// ---------- Stage 5: finalize ----------
 	st = time.Now()
+	stats.WorksPrepared = ctx.worksPrepared.Load()
+	stats.AuthorsPrepared = ctx.authorsPrepared.Load()
+	stats.EditionsPrepared = ctx.editionsPrepared.Load()
 	if err := ctx.finalize(); err != nil {
 		return err
 	}
 	stats.Seconds["finalize"] = round3(time.Since(st).Seconds())
-	stats.WorksPrepared = ctx.worksPrepared.Load()
-	stats.AuthorsPrepared = ctx.authorsPrepared.Load()
-	stats.EditionsPrepared = ctx.editionsPrepared.Load()
 	stats.Seconds["total"] = round3(time.Since(t0).Seconds())
 
 	// write indexes as gzipped TSV shards (explicit dependency relationships)

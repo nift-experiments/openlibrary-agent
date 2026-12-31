@@ -1,0 +1,426 @@
+{
+  "tag": "oct",
+  "partition": 0,
+  "partitions": 5,
+  "mode": "agent",
+  "stages": {
+    "nift_wa": 2616.39,
+    "nift_ed": 3010.12,
+    "search_build": 516.33,
+    "sitemaps": 43.18,
+    "verify": 405.67,
+    "sqlite_identity": 480.23,
+    "prepare": 6520.6
+  },
+  "detail": {
+    "nift_wa": {
+      "label": "nift_wa",
+      "rc": 0,
+      "seconds": 2616.39,
+      "stdout_tail": "\ud83d\udce6 11439792 files built successfully\ntime taken: 2615.755815 seconds\n\n",
+      "user_s": 4386.33,
+      "system_s": 2495.62,
+      "elapsed_s": 2616.39,
+      "max_rss_kib": 11293912,
+      "major_faults": 0,
+      "minor_faults": 7647292,
+      "fs_inputs": 41741848,
+      "fs_outputs": 122803552,
+      "vol_cs": 10496975,
+      "invol_cs": 5612734,
+      "swaps": 0,
+      "cpu_pct": 263
+    },
+    "nift_ed": {
+      "label": "nift_ed",
+      "rc": 0,
+      "seconds": 3010.12,
+      "stdout_tail": "\ud83d\udce6 11378718 files built successfully\ntime taken: 3009.642589 seconds\n\n",
+      "user_s": 5272.78,
+      "system_s": 2806.85,
+      "elapsed_s": 3010.12,
+      "max_rss_kib": 10389228,
+      "major_faults": 0,
+      "minor_faults": 4727920,
+      "fs_inputs": 73489354,
+      "fs_outputs": 170245384,
+      "vol_cs": 10895745,
+      "invol_cs": 7871723,
+      "swaps": 0,
+      "cpu_pct": 268
+    },
+    "search_build": {
+      "label": "search_build",
+      "rc": 0,
+      "seconds": 516.33,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 8343838,\n    \"authors\": 3095947,\n    \"books\": 11378717\n  },\n  \"workers\": 4,\n  \"seconds\": 516.264\n}\n\n",
+      "user_s": 1868.76,
+      "system_s": 57.88,
+      "elapsed_s": 516.33,
+      "max_rss_kib": 177528,
+      "major_faults": 1,
+      "minor_faults": 244599,
+      "fs_inputs": 7745965,
+      "fs_outputs": 47510080,
+      "vol_cs": 2976,
+      "invol_cs": 100174,
+      "swaps": 0,
+      "cpu_pct": 373,
+      "script_seconds": 516.264
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "rc": 0,
+      "seconds": 43.18,
+      "stdout_tail": "{\n  \"urls\": 22818510,\n  \"parts\": 769,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 43.128,\n  \"generated\": \"2026-12-30T13:17:12Z\"\n}\n\n",
+      "user_s": 162.21,
+      "system_s": 1.21,
+      "elapsed_s": 43.18,
+      "max_rss_kib": 32332,
+      "major_faults": 1,
+      "minor_faults": 48023,
+      "fs_inputs": 798346,
+      "fs_outputs": 262856,
+      "vol_cs": 6665,
+      "invol_cs": 12492,
+      "swaps": 0,
+      "cpu_pct": 378,
+      "script_seconds": 43.128
+    },
+    "verify": {
+      "label": "verify",
+      "rc": 0,
+      "seconds": 405.67,
+      "stdout_tail": "\n[verify] works routes=8343838 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (47.5s)\n[verify] authors routes=3095947 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (73.1s)\n[verify] books routes=11378717 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (173.7s)\n[verify] ok=true checks=12 errors=0 elapsed=405.4s\n",
+      "user_s": 238.64,
+      "system_s": 250.17,
+      "elapsed_s": 405.67,
+      "max_rss_kib": 3149604,
+      "major_faults": 36,
+      "minor_faults": 929011,
+      "fs_inputs": 38918216,
+      "fs_outputs": 8,
+      "vol_cs": 3355087,
+      "invol_cs": 339458,
+      "swaps": 0,
+      "cpu_pct": 120,
+      "script_seconds": 405.422
+    },
+    "sqlite_identity": {
+      "label": "sqlite_identity",
+      "rc": 0,
+      "seconds": 480.23,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"seconds\": 475.33,\n  \"families\": {\n    \"works\": {\n      \"routes_unique\": 8343838,\n      \"docs_rows\": 8343838,\n      \"records_rows\": 8343838,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"authors\": {\n      \"routes_unique\": 3095947,\n      \"docs_rows\": 3095947,\n      \"records_rows\": 3095947,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"books\": {\n      \"routes_unique\": 11378717,\n      \"docs_rows\": 11378717,\n      \"records_rows\": 11378717,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    }\n  }\n}\n\n",
+      "user_s": 358.87,
+      "system_s": 63.07,
+      "elapsed_s": 480.23,
+      "max_rss_kib": 3944160,
+      "major_faults": 1,
+      "minor_faults": 2312806,
+      "fs_inputs": 8682218,
+      "fs_outputs": 8,
+      "vol_cs": 709674,
+      "invol_cs": 1551,
+      "swaps": 0,
+      "cpu_pct": 87,
+      "script_seconds": 475.33
+    },
+    "prepare": {
+      "label": "prepare",
+      "rc": 0,
+      "seconds": 6520.6,
+      "stdout_tail": "\n[prepare] root=/mnt/out/projects/oct-inc/openlibrary-agent mode=agent raw=/mnt/out/raw/oct_named workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (29.56s)\n[prepare] authors raw=15474645 prepared=15474645 (175.1s)\n[prepare] works raw=41731960 links=45033070 missing-author=42 (676.8s)\n[prepare] editions raw=56900885 work-links=55018789 author-links=58173977 missing-work=0 missing-author=43 (1509.8s)\n[prepare] work/edition buckets done (3610.4s)\n[prepare] author buckets done (463.4s)\n[prepare] complete: works=8343838 authors=3095947 editions=11378717 total=6520.6s\n",
+      "user_s": 17530.86,
+      "system_s": 2521.3,
+      "elapsed_s": 6528.0,
+      "max_rss_kib": 32288824,
+      "major_faults": 2,
+      "minor_faults": 15090129,
+      "fs_inputs": 170743112,
+      "fs_outputs": 390149416,
+      "vol_cs": 19774766,
+      "invol_cs": 13612333,
+      "swaps": 0,
+      "cpu_pct": 307
+    }
+  },
+  "nochange_first": {
+    "wa": {
+      "label": "noop_first_wa",
+      "user_s": 37.27,
+      "system_s": 76.01,
+      "elapsed_s": 34.51,
+      "max_rss_kib": 1815060,
+      "major_faults": 0,
+      "minor_faults": 41421,
+      "fs_inputs": 224376,
+      "fs_outputs": 16,
+      "vol_cs": 25638,
+      "invol_cs": 12547,
+      "swaps": 0,
+      "cpu_pct": 328,
+      "stdout_tail": "\u2713 11439792 tracked files are up to date\ntime taken: 34.514821 seconds\n\n",
+      "tracked_up_to_date": 11439792,
+      "up_to_date": true,
+      "files_rebuilt": 0
+    },
+    "ed": {
+      "label": "noop_first_ed",
+      "user_s": 44.47,
+      "system_s": 197.14,
+      "elapsed_s": 100.47,
+      "max_rss_kib": 1785432,
+      "major_faults": 95,
+      "minor_faults": 41537,
+      "fs_inputs": 13155784,
+      "fs_outputs": 16,
+      "vol_cs": 397487,
+      "invol_cs": 144190,
+      "swaps": 0,
+      "cpu_pct": 240,
+      "stdout_tail": "\u2713 11378718 tracked files are up to date\ntime taken: 100.473594 seconds\n\n",
+      "tracked_up_to_date": 11378718,
+      "up_to_date": true,
+      "files_rebuilt": 0
+    }
+  },
+  "nochange_settled": {
+    "wa": [
+      {
+        "label": "noop_settled_0_wa",
+        "user_s": 39.27,
+        "system_s": 80.23,
+        "elapsed_s": 32.46,
+        "max_rss_kib": 1831260,
+        "major_faults": 721,
+        "minor_faults": 59489,
+        "fs_inputs": 4665984,
+        "fs_outputs": 16,
+        "vol_cs": 790,
+        "invol_cs": 1112,
+        "swaps": 0,
+        "cpu_pct": 368,
+        "stdout_tail": "\u2713 11439792 tracked files are up to date\ntime taken: 32.440013 seconds\n\n",
+        "tracked_up_to_date": 11439792,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      },
+      {
+        "label": "noop_settled_1_wa",
+        "user_s": 38.0,
+        "system_s": 81.04,
+        "elapsed_s": 32.25,
+        "max_rss_kib": 1815236,
+        "major_faults": 0,
+        "minor_faults": 41446,
+        "fs_inputs": 3672,
+        "fs_outputs": 16,
+        "vol_cs": 141,
+        "invol_cs": 750,
+        "swaps": 0,
+        "cpu_pct": 369,
+        "stdout_tail": "\u2713 11439792 tracked files are up to date\ntime taken: 32.248187 seconds\n\n",
+        "tracked_up_to_date": 11439792,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      },
+      {
+        "label": "noop_settled_2_wa",
+        "user_s": 38.37,
+        "system_s": 78.16,
+        "elapsed_s": 29.46,
+        "max_rss_kib": 1814828,
+        "major_faults": 0,
+        "minor_faults": 41474,
+        "fs_inputs": 8,
+        "fs_outputs": 16,
+        "vol_cs": 44,
+        "invol_cs": 534,
+        "swaps": 0,
+        "cpu_pct": 395,
+        "stdout_tail": "\u2713 11439792 tracked files are up to date\ntime taken: 29.463946 seconds\n\n",
+        "tracked_up_to_date": 11439792,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      }
+    ],
+    "ed": [
+      {
+        "label": "noop_settled_0_ed",
+        "user_s": 46.49,
+        "system_s": 200.47,
+        "elapsed_s": 89.12,
+        "max_rss_kib": 1798928,
+        "major_faults": 307,
+        "minor_faults": 46350,
+        "fs_inputs": 9964576,
+        "fs_outputs": 16,
+        "vol_cs": 218304,
+        "invol_cs": 107098,
+        "swaps": 0,
+        "cpu_pct": 277,
+        "stdout_tail": "\u2713 11378718 tracked files are up to date\ntime taken: 89.119673 seconds\n\n",
+        "tracked_up_to_date": 11378718,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      },
+      {
+        "label": "noop_settled_1_ed",
+        "user_s": 38.54,
+        "system_s": 88.38,
+        "elapsed_s": 32.59,
+        "max_rss_kib": 1791864,
+        "major_faults": 0,
+        "minor_faults": 40776,
+        "fs_inputs": 0,
+        "fs_outputs": 16,
+        "vol_cs": 1159,
+        "invol_cs": 740,
+        "swaps": 0,
+        "cpu_pct": 389,
+        "stdout_tail": "\u2713 11378718 tracked files are up to date\ntime taken: 32.592202 seconds\n\n",
+        "tracked_up_to_date": 11378718,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      },
+      {
+        "label": "noop_settled_2_ed",
+        "user_s": 36.89,
+        "system_s": 73.72,
+        "elapsed_s": 28.09,
+        "max_rss_kib": 1792012,
+        "major_faults": 0,
+        "minor_faults": 40740,
+        "fs_inputs": 0,
+        "fs_outputs": 16,
+        "vol_cs": 28,
+        "invol_cs": 495,
+        "swaps": 0,
+        "cpu_pct": 393,
+        "stdout_tail": "\u2713 11378718 tracked files are up to date\ntime taken: 28.09291 seconds\n\n",
+        "tracked_up_to_date": 11378718,
+        "up_to_date": true,
+        "files_rebuilt": 0
+      }
+    ]
+  },
+  "recorded_from_logs": true,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc        959G  184G  776G  20% /mnt/out\n/dev/loop0       80G   73G  8.0G  91% /mnt/xfs\n/dev/sda         89G   73G   11G  87% /\nFilesystem        Inodes    IUsed     IFree IUse% Mounted on\n/dev/sdc       268435456     2054 268433402    1% /mnt/out\n/dev/loop0      39455640 22822369  16633271   58% /mnt/xfs\n/dev/sda         5819648   102037   5717611    2% /\n",
+  "sizes": {
+    "works": [
+      "8377178166\t/mnt/xfs/oct/wa/data/compact/works",
+      "8343838",
+      "1001"
+    ],
+    "authors": [
+      "2392537065\t/mnt/xfs/oct/wa/data/compact/authors",
+      "3095947",
+      "1028"
+    ],
+    "books": [
+      "16820241407\t/mnt/xfs/oct/ed/data/compact/books",
+      "11378717",
+      "1016"
+    ]
+  },
+  "nift_state": {
+    "works-and-authors": {
+      "total_bytes": 4142793411,
+      "files": [
+        {
+          "rel": ".lock",
+          "bytes": 99
+        },
+        {
+          "rel": "config.json",
+          "bytes": 330
+        },
+        {
+          "rel": "public/authoritative-fast.bin",
+          "bytes": 136
+        },
+        {
+          "rel": "public/authoritative-metadata",
+          "bytes": 31
+        },
+        {
+          "rel": "public/dir-snapshot.bin",
+          "bytes": 75103
+        },
+        {
+          "rel": "public/page-cache-validation.bin",
+          "bytes": 112
+        },
+        {
+          "rel": "public/page-cache.bin",
+          "bytes": 2568522776
+        },
+        {
+          "rel": "public/sidecar-cache.bin",
+          "bytes": 77096
+        },
+        {
+          "rel": "public/tracked-cache.bin",
+          "bytes": 655501304
+        },
+        {
+          "rel": "public/tracking-index.bin",
+          "bytes": 1430072
+        },
+        {
+          "rel": "tracked.json",
+          "bytes": 917186352
+        }
+      ]
+    },
+    "editions": {
+      "total_bytes": 4099564352,
+      "files": [
+        {
+          "rel": ".lock",
+          "bytes": 99
+        },
+        {
+          "rel": "config.json",
+          "bytes": 330
+        },
+        {
+          "rel": "public/authoritative-fast.bin",
+          "bytes": 136
+        },
+        {
+          "rel": "public/authoritative-metadata",
+          "bytes": 31
+        },
+        {
+          "rel": "public/dir-snapshot.bin",
+          "bytes": 36617
+        },
+        {
+          "rel": "public/page-cache-validation.bin",
+          "bytes": 112
+        },
+        {
+          "rel": "public/page-cache.bin",
+          "bytes": 2542189368
+        },
+        {
+          "rel": "public/sidecar-cache.bin",
+          "bytes": 37598
+        },
+        {
+          "rel": "public/tracked-cache.bin",
+          "bytes": 647794816
+        },
+        {
+          "rel": "public/tracking-index.bin",
+          "bytes": 1422440
+        },
+        {
+          "rel": "tracked.json",
+          "bytes": 908082805
+        }
+      ]
+    }
+  }
+}

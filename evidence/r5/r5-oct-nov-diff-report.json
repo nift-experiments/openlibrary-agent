@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "authors": {
+      "add": 162905,
+      "delete": 2210,
+      "update": 3442
+    },
+    "editions": {
+      "add": 496941,
+      "delete": 19117,
+      "update": 355985
+    },
+    "redirects": {
+      "redirect": 12501,
+      "unredirect": 12
+    },
+    "works": {
+      "add": 414475,
+      "delete": 17146,
+      "update": 918340
+    }
+  },
+  "events": "/mnt/out/events/oct-nov-events.jsonl",
+  "new": "/mnt/out/raw/nov",
+  "old": "/mnt/out/raw/oct_named",
+  "seconds": 2152.936
+}

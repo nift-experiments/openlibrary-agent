@@ -18,6 +18,7 @@ func runSourceCheck(args []string) error {
 	raw := fs.String("raw", "", "full raw snapshot directory")
 	routesDir := fs.String("routes", "", "root containing p0..pN route trees")
 	partN := fs.Int("partitions", 5, "number of partitions")
+	partK := fs.Int("partition", -1, "verify only this partition (-1 all partitions)")
 	out := fs.String("out", "", "JSON report path")
 	if err := fs.Parse(args); err != nil { return err }
 	if *raw == "" || *routesDir == "" { return fmt.Errorf("--raw and --routes required") }
@@ -40,7 +41,7 @@ func runSourceCheck(args []string) error {
 		SampleExtra []string `json:"sample_extra"`
 		OK bool `json:"ok"`
 	}
-	rep := map[string]any{"raw": *raw, "routes": *routesDir, "partitions": *partN}
+	rep := map[string]any{"raw": *raw, "routes": *routesDir, "partitions": *partN, "partition": *partK}
 	allOK := true
 	for _, outFam := range []string{"works", "authors", "books"} {
 		dumpFam := famDump[outFam]
@@ -48,13 +49,16 @@ func runSourceCheck(args []string) error {
 		_, err := iterRawFamily(*raw, dumpFam, func(key string, payload []byte, line int64) error {
 			if key == "" { return nil }
 			id := idOfKey(key)
+			if *partK >= 0 && int(partitionHashKey(outFam+"/"+id)%uint64(*partN)) != *partK { return nil }
 			src[hashOf(outFam+"/"+id)] = struct{}{}
 			return nil
 		})
 		if err != nil { return err }
 		fr := &famReport{SourceUnique: int64(len(src))}
 		seen := map[hash128]struct{}{}
-		for k := 0; k < *partN; k++ {
+		kStart, kEnd := 0, *partN
+		if *partK >= 0 { kStart, kEnd = *partK, *partK+1 }
+		for k := kStart; k < kEnd; k++ {
 			dir := filepath.Join(*routesDir, fmt.Sprintf("p%d", k), projFor[outFam], "generated", "routes", outFam)
 			files, _ := filepath.Glob(filepath.Join(dir, "b*.tsv.gz"))
 			sort.Strings(files)

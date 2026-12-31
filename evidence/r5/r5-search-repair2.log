@@ -1,0 +1,7 @@
+STILLMISM authors OL10009188A ['text']
+STILLMISM authors OL10149651A ['text']
+STILLMISM authors OL10240A ['text']
+STILLMISM authors OL10729134A ['text']
+STILLMISM authors OL10729254A ['text']
+to_update 395 mism 115878 byfam {'authors': 474, 'books': 56656, 'works': 58748} fields {('authors', 'text'): 471, ('authors', 'identifiers_json'): 36, ('authors', 'year'): 2, ('authors', 'description'): 22, ('books', 'publishers_json'): 56021, ('books', 'text'): 56606, ('books', 'identifiers_json'): 508, ('books', 'description'): 128, ('books', 'year'): 52, ('books', 'work_titles'): 9, ('works', 'description'): 45963, ('works', 'text'): 58748, ('works', 'subjects_json'): 142, ('works', 'identifiers_json'): 17110, ('works', 'year'): 2} sec 291.3
+done updates 395 sec 292.11

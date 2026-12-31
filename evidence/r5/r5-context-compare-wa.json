@@ -1,0 +1,39 @@
+{
+  "a": "/root/manifests/clean-wa.txt",
+  "b": "/root/manifests/inc-wa.txt",
+  "a_files": 11551185,
+  "b_files": 11551185,
+  "a_families": {
+    "data/compact/works": 8423052,
+    "data/compact/authors": 3128125,
+    "data/pages/developers.json": 1,
+    "data/pages/search.json": 1,
+    "data/pages/index.json": 1,
+    "data/pages/.json": 1,
+    "data/pages/authors.json": 1,
+    "data/pages/about.json": 1,
+    "data/pages/rights.json": 1,
+    "data/pages/works.json": 1
+  },
+  "b_families": {
+    "data/compact/works": 8423052,
+    "data/compact/authors": 3128125,
+    "data/pages/authors.json": 1,
+    "data/pages/about.json": 1,
+    "data/pages/rights.json": 1,
+    "data/pages/developers.json": 1,
+    "data/pages/search.json": 1,
+    "data/pages/index.json": 1,
+    "data/pages/.json": 1,
+    "data/pages/works.json": 1
+  },
+  "missing": 0,
+  "extra": 0,
+  "different": 0,
+  "samples": [],
+  "seconds": {
+    "load_a": 14.3,
+    "load_b": 14.5
+  },
+  "ok": true
+}

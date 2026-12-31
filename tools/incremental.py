@@ -68,10 +68,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--events", required=True)
     ap.add_argument("--mode", choices=["faithful", "agent"], default=None)
+    ap.add_argument("--skip-apply", action="store_true", help="reuse existing .tmp-apply artifacts instead of rerunning Go apply")
     ap.add_argument("--skip-build", action="store_true")
     ap.add_argument("--skip-search", action="store_true")
     ap.add_argument("--skip-sitemaps", action="store_true")
     ap.add_argument("--redirects-dir", default=os.environ.get("OPENLIBRARY_RAW", "/data/raw/ol_dump_2026-11-30"))
+    ap.add_argument("--raw", default="", help="old snapshot directory for monthly dependency build")
+    ap.add_argument("--new-raw", default="", help="new snapshot directory (optional metadata for exact delete-dump count)")
+    ap.add_argument("--partitions", type=int, default=1)
+    ap.add_argument("--partition", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--monthly-stats-out", default="")
     ap.add_argument("--report", default="")
     a = ap.parse_args()
     os.environ.setdefault("GOGC", "400")
@@ -79,17 +86,29 @@ def main():
     t0 = time.perf_counter()
     stages = {}
     apply_dir = ROOT / ".tmp-apply"
-    if apply_dir.exists(): shutil.rmtree(apply_dir)
+    if not a.skip_apply and apply_dir.exists(): shutil.rmtree(apply_dir)
     binp = ensure_binary()
-    stages["apply_contexts"] = run([binp, "apply", "--root", str(ROOT), "--mode", mode,
-                                     "--events", str(Path(a.events).resolve()),
-                                     "--redirects-dir", a.redirects_dir,
-                                     "--out", str(apply_dir)])
+    apply_cmd = [binp, "apply", "--root", str(ROOT), "--mode", mode,
+                 "--events", str(Path(a.events).resolve()),
+                 "--redirects-dir", a.redirects_dir,
+                 "--out", str(apply_dir)]
+    if a.partitions > 1:
+        if not a.raw: raise SystemExit("--raw required with --partitions > 1")
+        apply_cmd += ["--raw", a.raw, "--partitions", str(a.partitions), "--partition", str(a.partition), "--workers", str(a.workers)]
+        if a.new_raw: apply_cmd += ["--new-raw", a.new_raw]
+        if a.monthly_stats_out: os.environ["MONTHLY_STATS_OUT"] = a.monthly_stats_out
+    if a.skip_apply:
+        if not (apply_dir / "targets.json").exists(): raise SystemExit("--skip-apply requires existing .tmp-apply artifacts")
+        stages["apply_contexts"] = {"seconds": 0.0, "skipped": True}
+    else:
+        stages["apply_contexts"] = run(apply_cmd)
+    def read_jsonl(path):
+        return [json.loads(l) for l in Path(path).read_text().split("\n") if l.strip()]
     targets = json.loads((apply_dir / "targets.json").read_text())
-    tracked_ops = [json.loads(l) for l in (apply_dir / "tracked-ops.jsonl").read_text().splitlines() if l.strip()]
-    search_rows = [json.loads(l) for l in (apply_dir / "search-rows.jsonl").read_text().splitlines() if l.strip()]
-    search_deletes = [json.loads(l) for l in (apply_dir / "search-deletes.jsonl").read_text().splitlines() if l.strip()]
-    redirect_ops = [json.loads(l) for l in (apply_dir / "redirect-ops.jsonl").read_text().splitlines() if l.strip()]
+    tracked_ops = read_jsonl(apply_dir / "tracked-ops.jsonl")
+    search_rows = read_jsonl(apply_dir / "search-rows.jsonl")
+    search_deletes = read_jsonl(apply_dir / "search-deletes.jsonl")
+    redirect_ops = read_jsonl(apply_dir / "redirect-ops.jsonl")
     # 1. tracking registry (net-delta overlay)
     by_proj = {}
     removed = []
@@ -171,6 +190,10 @@ def main():
         for row in search_rows:
             fam = row["family"]; rid = row["id"]
             s = search_shard_for(fam, rid, row.get("route_bucket"))
+            old_b = row.get("old_route_bucket")
+            if old_b is not None and int(old_b) != int(row.get("route_bucket", -1)):
+                os_ = search_shard_for(fam, rid, old_b)
+                ops.setdefault((fam, os_), {"del": [], "ins": []})["del"].append(rid)
             ops.setdefault((fam, s), {"del": [], "ins": []})
             ops[(fam, s)]["ins"].append(row)
         for (fam, s), group in ops.items():
@@ -206,6 +229,13 @@ def main():
         for row in search_rows:
             fam, rid = row["family"], row["id"]
             b = int(row.get("route_bucket")) if row.get("route_bucket") is not None else route_bucket(ROOT, fam, rid)
+            old_b = row.get("old_route_bucket")
+            if old_b is not None and int(old_b) != b:
+                ob = int(old_b); touched_buckets.add(f"{fam}:{ob:03d}")
+                pold = ROOT / "shared" / "generated" / "routes-overlay" / fam / f"b{ob:03d}.jsonl"
+                pold.parent.mkdir(parents=True, exist_ok=True)
+                with pold.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps({"op": "delete", "id": rid}) + "\n")
             touched_buckets.add(f"{fam}:{b:03d}")
             p = ROOT / "shared" / "generated" / "routes-overlay" / fam / f"b{b:03d}.jsonl"
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -237,12 +267,17 @@ def main():
         stages["sitemaps"] = run([sys.executable, str(ROOT / "tools" / "build_sitemaps.py"),
                                   "--buckets", ",".join(sorted(touched_buckets))])
     total = round(time.perf_counter() - t0, 4)
+    monthly = None
+    if a.monthly_stats_out and Path(a.monthly_stats_out).exists():
+        try: monthly = __import__("json").loads(Path(a.monthly_stats_out).read_text())
+        except Exception: monthly = None
     report = {"mode": mode, "events": len(search_rows) + len(search_deletes), "seconds": total,
               "stages": {k: v.get("seconds") for k, v in stages.items()},
               "stage_rss_mib": {k: v.get("max_rss_mib") for k, v in stages.items()},
               "targets": build_targets, "tracked_ops": len(tracked_ops),
               "search_rows": len(search_rows), "search_deletes": len(search_deletes),
               "touched_buckets": len(touched_buckets), "detail": stages}
+    if monthly is not None: report["monthly"] = monthly
     out = Path(a.report) if a.report else ROOT / "benchmarks" / "out" / "incremental-report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n")

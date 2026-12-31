@@ -1,0 +1,158 @@
+{
+  "inc": "/root/r5tiny/octproj/openlibrary-agent",
+  "clean": "/root/r5tiny/novproj/openlibrary-agent",
+  "partials": true,
+  "contexts_and_pages": {
+    "files_inc": 38,
+    "files_clean": 38,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "semantic_equal": 0,
+    "samples": [],
+    "ok": true
+  },
+  "rendered_outputs": {
+    "files_inc": 41,
+    "files_clean": 41,
+    "missing": 0,
+    "extra": 0,
+    "different": 1,
+    "semantic_equal": 0,
+    "samples": [
+      [
+        "content_diff",
+        "works/001/OL701000001W.html"
+      ]
+    ],
+    "ok": false
+  },
+  "routes": {
+    "works": {
+      "inc": 12,
+      "clean": 12,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    "authors": {
+      "inc": 9,
+      "clean": 9,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    "books": {
+      "inc": 8,
+      "clean": 8,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    }
+  },
+  "redirects": {
+    "inc": 4,
+    "clean": 4,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "samples": [],
+    "ok": true
+  },
+  "search_documents": {
+    "inc_rows": 29,
+    "clean_rows": 29,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "samples": [],
+    "ok": true,
+    "by_family": {
+      "works": {
+        "inc_rows": 12,
+        "clean_rows": 12,
+        "shards_ok": 8
+      },
+      "authors": {
+        "inc_rows": 9,
+        "clean_rows": 9,
+        "shards_ok": 8
+      },
+      "books": {
+        "inc_rows": 8,
+        "clean_rows": 8,
+        "shards_ok": 8
+      }
+    }
+  },
+  "sitemaps": {
+    "inc_files": 30,
+    "clean_files": 30,
+    "missing_files": 0,
+    "extra_files": 0,
+    "missing_urls": 0,
+    "extra_urls": 0,
+    "different_urls": 0,
+    "samples": [
+      [
+        "file_diff",
+        "sitemap-authors-b026-p0.xml.gz",
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000025A": "2026-10-01"
+        },
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000025A": "2026-10-01"
+        }
+      ],
+      [
+        "file_diff",
+        "sitemap-authors-b070-p0.xml.gz",
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000090A": "2026-10-01"
+        },
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000090A": "2026-10-01"
+        }
+      ],
+      [
+        "file_diff",
+        "sitemap-authors-b072-p0.xml.gz",
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000023A": "2026-10-01"
+        },
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000023A": "2026-10-01"
+        }
+      ],
+      [
+        "file_diff",
+        "sitemap-authors-b119-p0.xml.gz",
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000002A": "2026-11-01"
+        },
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000002A": "2026-11-01"
+        }
+      ],
+      [
+        "file_diff",
+        "sitemap-authors-b121-p0.xml.gz",
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000035A": "2026-10-01"
+        },
+        {
+          "https://openlibrary.lab.nift.dev/authors/OL701000035A": "2026-10-01"
+        }
+      ]
+    ],
+    "ok": true
+  },
+  "ok": false,
+  "seconds": 0.1
+}

@@ -1,0 +1,9 @@
+
+[prepare] root=/mnt/out/projects/oct-inc/openlibrary-agent mode=agent raw=/mnt/out/raw/oct_named workers=4 bucket-workers=4
+[prepare] snapshot redirect/delete maps loaded (29.56s)
+[prepare] authors raw=15474645 prepared=15474645 (175.1s)
+[prepare] works raw=41731960 links=45033070 missing-author=42 (676.8s)
+[prepare] editions raw=56900885 work-links=55018789 author-links=58173977 missing-work=0 missing-author=43 (1509.8s)
+[prepare] work/edition buckets done (3610.4s)
+[prepare] author buckets done (463.4s)
+[prepare] complete: works=8343838 authors=3095947 editions=11378717 total=6520.6s

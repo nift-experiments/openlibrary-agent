@@ -1,0 +1,439 @@
+{
+  "tag": "nov",
+  "partition": 0,
+  "partitions": 5,
+  "mode": "agent",
+  "stages": {
+    "prepare": 6305.3846,
+    "nift_wa": 2703.995,
+    "nift_ed": 3015.0602,
+    "search_build": 517.1212,
+    "sitemaps": 44.0085,
+    "verify": 568.4592,
+    "sqlite_identity": 574.3921
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/mnt/out/projects/nov-clean/openlibrary-agent/.build/ol-prepare",
+        "prepare",
+        "--root",
+        "/mnt/out/projects/nov-clean/openlibrary-agent",
+        "--mode",
+        "agent",
+        "--raw",
+        "/mnt/out/raw/nov",
+        "--redirects-dir",
+        "/mnt/out/raw/nov",
+        "--projects",
+        "both",
+        "--workers",
+        "4",
+        "--bucket-workers",
+        "4",
+        "--partitions",
+        "5",
+        "--partition",
+        "0"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent",
+      "rc": 0,
+      "seconds": 6305.3846,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 91241704,
+        "Cached": 48625828,
+        "Dirty": 7888,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 80004192,
+        "Cached": 33731496,
+        "Dirty": 1233792,
+        "Writeback": 0
+      },
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/out/projects/nov-clean/openlibrary-agent mode=agent raw=/mnt/out/raw/nov workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (28.27s)\n[prepare] authors raw=15635340 prepared=15635340 (131.5s)\n[prepare] works raw=42129289 links=45689756 missing-author=42 (483.5s)\n[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1439.3s)\n[prepare] work/edition buckets done (3680.6s)\n[prepare] author buckets done (472.6s)\n[prepare] complete: works=8423052 authors=3128125 editions=11474764 total=6295.0s\n",
+      "user_s": 17894.5,
+      "system_s": 2589.83,
+      "elapsed_s": "1:45:05",
+      "max_rss_kib": 32399844,
+      "major_faults": 2,
+      "minor_faults": 15416871,
+      "fs_inputs": 216468070,
+      "fs_outputs": 393908840,
+      "vol_cs": 19678847,
+      "invol_cs": 14015691,
+      "swaps": 0,
+      "cpu_pct": 324
+    },
+    "nift_wa": {
+      "label": "nift_wa",
+      "command": [
+        "/mnt/out/bin/nift-4.24.0",
+        "build",
+        "--all"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent/works-and-authors",
+      "rc": 0,
+      "seconds": 2703.995,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 80776140,
+        "Cached": 36631104,
+        "Dirty": 4493252,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 85873640,
+        "Cached": 50755680,
+        "Dirty": 168,
+        "Writeback": 0
+      },
+      "stdout_tail": "\ud83d\udce6 11551184 files built successfully\ntime taken: 2703.517745 seconds\n",
+      "stderr_tail": "",
+      "user_s": 4556.47,
+      "system_s": 2763.54,
+      "elapsed_s": "45:03.99",
+      "max_rss_kib": 10534716,
+      "major_faults": 150,
+      "minor_faults": 4790711,
+      "fs_inputs": 56505290,
+      "fs_outputs": 125314472,
+      "vol_cs": 11387903,
+      "invol_cs": 7413503,
+      "swaps": 0,
+      "cpu_pct": 270
+    },
+    "nift_ed": {
+      "label": "nift_ed",
+      "command": [
+        "/mnt/out/bin/nift-4.24.0",
+        "build",
+        "--all"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent/editions",
+      "rc": 0,
+      "seconds": 3015.0602,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 85876248,
+        "Cached": 50755664,
+        "Dirty": 168,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 87226204,
+        "Cached": 53394792,
+        "Dirty": 8,
+        "Writeback": 0
+      },
+      "stdout_tail": "\ud83d\udce6 11474765 files built successfully\ntime taken: 3014.700286 seconds\n",
+      "stderr_tail": "",
+      "user_s": 5324.44,
+      "system_s": 2793.84,
+      "elapsed_s": "50:15.05",
+      "max_rss_kib": 10472288,
+      "major_faults": 0,
+      "minor_faults": 4825815,
+      "fs_inputs": 73503542,
+      "fs_outputs": 171846064,
+      "vol_cs": 10969255,
+      "invol_cs": 7817827,
+      "swaps": 0,
+      "cpu_pct": 269
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/nov-clean/openlibrary-agent/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent",
+      "rc": 0,
+      "seconds": 517.1212,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 87226204,
+        "Cached": 53394792,
+        "Dirty": 8,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 87874332,
+        "Cached": 69478680,
+        "Dirty": 1069064,
+        "Writeback": 0
+      },
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 8423052,\n    \"authors\": 3128125,\n    \"books\": 11474764\n  },\n  \"workers\": 4,\n  \"seconds\": 517.022\n}\n",
+      "stderr_tail": "",
+      "user_s": 1887.76,
+      "system_s": 58.4,
+      "elapsed_s": "8:37.11",
+      "max_rss_kib": 177356,
+      "major_faults": 48,
+      "minor_faults": 230556,
+      "fs_inputs": 7823443,
+      "fs_outputs": 48283272,
+      "vol_cs": 2987,
+      "invol_cs": 104379,
+      "swaps": 0,
+      "cpu_pct": 376
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/nov-clean/openlibrary-agent/tools/build_sitemaps.py"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent",
+      "rc": 0,
+      "seconds": 44.0085,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 87874332,
+        "Cached": 69478680,
+        "Dirty": 1069064,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 88688144,
+        "Cached": 67557140,
+        "Dirty": 73752,
+        "Writeback": 0
+      },
+      "stdout_tail": "{\n  \"urls\": 23025949,\n  \"parts\": 769,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 43.949,\n  \"generated\": \"2026-12-30T22:30:27Z\"\n}\n",
+      "stderr_tail": "",
+      "user_s": 163.99,
+      "system_s": 1.32,
+      "elapsed_s": "0:44.00",
+      "max_rss_kib": 31632,
+      "major_faults": 0,
+      "minor_faults": 53822,
+      "fs_inputs": 820092,
+      "fs_outputs": 265000,
+      "vol_cs": 6993,
+      "invol_cs": 13959,
+      "swaps": 0,
+      "cpu_pct": 375
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/nov-clean/openlibrary-agent/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "agent",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "0",
+        "--families",
+        "works,authors,books",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/nov-clean/openlibrary-agent/verification/out/verify-go-p0.json"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent",
+      "rc": 0,
+      "seconds": 568.4592,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 88687060,
+        "Cached": 67557140,
+        "Dirty": 73752,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 78626256,
+        "Cached": 48378296,
+        "Dirty": 4,
+        "Writeback": 0
+      },
+      "stdout_tail": "",
+      "stderr_tail": "[verify] works routes=8423052 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (115.0s)\n[verify] authors routes=3128125 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (163.3s)\n[verify] books routes=11474764 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (287.1s)\n[verify] ok=true checks=12 errors=0 elapsed=568.2s\n",
+      "user_s": 262.07,
+      "system_s": 457.87,
+      "elapsed_s": "9:28.45",
+      "max_rss_kib": 3085904,
+      "major_faults": 4,
+      "minor_faults": 1077361,
+      "fs_inputs": 51565068,
+      "fs_outputs": 8,
+      "vol_cs": 5563741,
+      "invol_cs": 840146,
+      "swaps": 0,
+      "cpu_pct": 126
+    },
+    "sqlite_identity": {
+      "label": "sqlite_identity",
+      "command": [
+        "python3",
+        "/root/in/check_sqlite_identity.py",
+        "--root",
+        "/mnt/out/projects/nov-clean/openlibrary-agent",
+        "--out",
+        "/mnt/out/logs/sqlite-identity-nov.json",
+        "--partition",
+        "0",
+        "--partitions",
+        "5"
+      ],
+      "cwd": "/mnt/out/projects/nov-clean/openlibrary-agent",
+      "rc": 0,
+      "seconds": 574.3921,
+      "meminfo_before": {
+        "MemTotal": 92685444,
+        "MemAvailable": 78626256,
+        "Cached": 48378296,
+        "Dirty": 4,
+        "Writeback": 0
+      },
+      "meminfo_after": {
+        "MemTotal": 92685444,
+        "MemAvailable": 81688448,
+        "Cached": 52798952,
+        "Dirty": 4,
+        "Writeback": 0
+      },
+      "stdout_tail": "{\n  \"ok\": true,\n  \"seconds\": 569.57,\n  \"families\": {\n    \"works\": {\n      \"routes_unique\": 8423052,\n      \"docs_rows\": 8423052,\n      \"records_rows\": 8423052,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"authors\": {\n      \"routes_unique\": 3128125,\n      \"docs_rows\": 3128125,\n      \"records_rows\": 3128125,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    },\n    \"books\": {\n      \"routes_unique\": 11474764,\n      \"docs_rows\": 11474764,\n      \"records_rows\": 11474764,\n      \"missing_docs\": 0,\n      \"extra_docs\": 0,\n      \"ok\": true\n    }\n  }\n}\n",
+      "stderr_tail": "",
+      "user_s": 363.49,
+      "system_s": 68.38,
+      "elapsed_s": "9:34.39",
+      "max_rss_kib": 3956228,
+      "major_faults": 0,
+      "minor_faults": 2357109,
+      "fs_inputs": 13268098,
+      "fs_outputs": 8,
+      "vol_cs": 995585,
+      "invol_cs": 2453,
+      "swaps": 0,
+      "cpu_pct": 75
+    }
+  },
+  "nochange_first": {},
+  "nochange_settled": {},
+  "system": {},
+  "total_seconds": 13738.966,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc        959G  639G  321G  67% /mnt/out\n/dev/loop3       80G   73G  7.4G  91% /mnt/xfs\n/dev/sda         89G   74G   11G  88% /\nFilesystem        Inodes    IUsed     IFree IUse% Mounted on\n/dev/sdc       268435456     6423 268429033    1% /mnt/out\n/dev/loop3      38384232 23029808  15354424   60% /mnt/xfs\n/dev/sda         5819648   102038   5717610    2% /\n",
+  "sizes": {
+    "works-and-authors": "0\t/mnt/out/projects/nov-clean/openlibrary-agent/works-and-authors/public\n16G\t/mnt/xfs/nov/wa\n3.9G\t/mnt/out/projects/nov-clean/openlibrary-agent/works-and-authors/.nift\n11551185\n",
+    "editions": "0\t/mnt/out/projects/nov-clean/openlibrary-agent/editions/public\n23G\t/mnt/xfs/nov/ed\n3.9G\t/mnt/out/projects/nov-clean/openlibrary-agent/editions/.nift\n11474765\n"
+  },
+  "nift_state_final": {
+    "works-and-authors": {
+      "files": [
+        {
+          "rel": ".lock",
+          "bytes": 99
+        },
+        {
+          "rel": "config.json",
+          "bytes": 330
+        },
+        {
+          "rel": "public/authoritative-fast.bin",
+          "bytes": 136
+        },
+        {
+          "rel": "public/authoritative-metadata",
+          "bytes": 31
+        },
+        {
+          "rel": "public/dir-snapshot.bin",
+          "bytes": 75103
+        },
+        {
+          "rel": "public/page-cache-validation.bin",
+          "bytes": 112
+        },
+        {
+          "rel": "public/page-cache.bin",
+          "bytes": 2593669072
+        },
+        {
+          "rel": "public/sidecar-cache.bin",
+          "bytes": 77096
+        },
+        {
+          "rel": "public/tracked-cache.bin",
+          "bytes": 661929408
+        },
+        {
+          "rel": "public/tracking-index.bin",
+          "bytes": 1444000
+        },
+        {
+          "rel": "tracked.json",
+          "bytes": 926162542
+        }
+      ],
+      "total_bytes": 4183357929
+    },
+    "editions": {
+      "files": [
+        {
+          "rel": ".lock",
+          "bytes": 99
+        },
+        {
+          "rel": "config.json",
+          "bytes": 330
+        },
+        {
+          "rel": "public/authoritative-fast.bin",
+          "bytes": 136
+        },
+        {
+          "rel": "public/authoritative-metadata",
+          "bytes": 31
+        },
+        {
+          "rel": "public/dir-snapshot.bin",
+          "bytes": 36617
+        },
+        {
+          "rel": "public/page-cache-validation.bin",
+          "bytes": 112
+        },
+        {
+          "rel": "public/page-cache.bin",
+          "bytes": 2563703920
+        },
+        {
+          "rel": "public/sidecar-cache.bin",
+          "bytes": 37598
+        },
+        {
+          "rel": "public/tracked-cache.bin",
+          "bytes": 653281500
+        },
+        {
+          "rel": "public/tracking-index.bin",
+          "bytes": 1434448
+        },
+        {
+          "rel": "tracked.json",
+          "bytes": 915766568
+        }
+      ],
+      "total_bytes": 4134261359
+    }
+  }
+}

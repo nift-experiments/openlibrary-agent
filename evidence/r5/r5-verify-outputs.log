@@ -1,0 +1,12 @@
+targets 1029768 base 1020737 samples 9035 total_pairs 1038807
+{
+  "checked_files": 1038807,
+  "target_pairs": 1029772,
+  "sample_pairs": 9035,
+  "missing_count": 0,
+  "extra_or_missing_files": [],
+  "different_count": 0,
+  "different_samples": [],
+  "seconds": 1845.48,
+  "ok": true
+}

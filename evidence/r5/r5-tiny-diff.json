@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "authors": {
+      "add": 0,
+      "delete": 2,
+      "update": 4
+    },
+    "editions": {
+      "add": 0,
+      "delete": 2,
+      "update": 6
+    },
+    "redirects": {
+      "redirect": 2,
+      "unredirect": 1
+    },
+    "works": {
+      "add": 1,
+      "delete": 3,
+      "update": 5
+    }
+  },
+  "events": "/root/r5tiny/events.jsonl",
+  "new": "/root/r5tiny/novraw",
+  "old": "/root/r5tiny/oct_named",
+  "seconds": 0.007
+}

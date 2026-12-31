@@ -28,6 +28,7 @@ type applyState struct {
 	stats         map[string]int64
 	redirectShards map[int]map[string]string
 	redirectOverlay map[string]string
+	monthly *monthlyState
 }
 
 func (st *applyState) ctxPath(family, key string) string {
@@ -103,17 +104,22 @@ func (st *applyState) routeBucketForCtx(family, id string, ctx map[string]any) i
 	if wid != "" {
 		return hashBucket("/works/"+wid, NBuckets)
 	}
+	if st.monthly != nil {
+		if b, ok := st.monthly.editionRouteBucket[id]; ok { return int(b) }
+	}
 	return hashBucket("/books/"+id, NBuckets)
 }
 
 func (st *applyState) queueSearchFromCtx(family, id string, ctx map[string]any) {
 	fam := ctxFamilyForDump(family)
 	key := fam + "|" + id
-	if st.searchRows[key] == nil {
-		row := searchRowFromContext(family, id, ctx, st.o.Mode)
-		row["route_bucket"] = st.routeBucketForCtx(family, id, ctx)
-		st.searchRows[key] = row
+	row := searchRowFromContext(family, id, ctx, st.o.Mode)
+	nb := st.routeBucketForCtx(family, id, ctx)
+	row["route_bucket"] = nb
+	if family == FamilyEds && st.monthly != nil {
+		if ob, ok := st.monthly.editionRouteBucket[id]; ok && int(ob) != nb { row["old_route_bucket"] = int(ob) }
 	}
+	st.searchRows[key] = row
 	delete(st.searchDeletes, key)
 }
 
@@ -145,6 +151,13 @@ func (st *applyState) authorName(key string) (string, bool) {
 	}
 	ctx, ok := st.loadCtx(FamilyAuth, key)
 	if !ok {
+		if st.monthly != nil {
+			if n, exists := st.monthly.authorNames[idOfKey(key)]; exists && n != "" {
+				st.authorCache[key] = n
+				st.authorMissing[key] = false
+				return n, true
+			}
+		}
 		st.authorCache[key] = ""
 		st.authorMissing[key] = true
 		return "", false
@@ -161,12 +174,21 @@ func (st *applyState) authorName(key string) (string, bool) {
 func (st *applyState) workTitle(key string) string {
 	ctx, ok := st.loadCtx(FamilyWorks, key)
 	if !ok {
+		if st.monthly != nil {
+			if t, exists := st.monthly.workTitles[idOfKey(key)]; exists { return t }
+		}
 		return ""
 	}
 	if t := textOf(ctx["title"]); t != "" {
 		return t
 	}
 	return textOf(ctx["t"])
+}
+
+func (st *applyState) workExists(key string) bool {
+	if _, ok := st.loadCtx(FamilyWorks, key); ok { return true }
+	if st.monthly != nil { _, ok := st.monthly.workTitles[idOfKey(key)]; return ok }
+	return false
 }
 
 // ---- index lookup with mutable overlay ----
@@ -204,7 +226,23 @@ func (st *applyState) removeOverlay(index, key, rest string) {
 func (st *applyState) lookupIndex(index, key string) [][]string {
 	b := hashBucket(key, NBuckets)
 	var out [][]string
+	baseHandled := false
+	if st.monthly != nil {
+		id := idOfKey(key)
+		switch index {
+		case "work_editions":
+			for _, rest := range st.monthly.workEditionsAll[id] { out = append(out, []string{rest}) }
+			baseHandled = true
+		case "author_works":
+			for _, rest := range st.monthly.p0AuthorWorks[id] { out = append(out, []string{rest}) }
+			baseHandled = true
+		case "author_editions":
+			for _, rest := range st.monthly.p0AuthorEditions[id] { out = append(out, []string{rest}) }
+			baseHandled = true
+		}
+	}
 	base := filepath.Join(st.o.Root, "shared", "generated", "index", index, fmt.Sprintf("b%03d.tsv.gz", b))
+	if !baseHandled {
 	if f, err := os.Open(base); err == nil {
 		gz, err := gzip.NewReader(bufio.NewReaderSize(f, 1<<20))
 		if err == nil {
@@ -225,6 +263,7 @@ func (st *applyState) lookupIndex(index, key string) [][]string {
 			gz.Close()
 		}
 		f.Close()
+	}
 	}
 	// overlay lines: +key\trest or -key\trest
 	if f, err := os.Open(st.overlayPath(index, b)); err == nil {
@@ -589,6 +628,8 @@ func searchRowFromContext(family, id string, ctx map[string]any, mode string) ma
 				for _, r := range rows { if v := textOf(r["v"]); v != "" { if description != "" { description += "\n" }; description += v } }
 			case "Editions", "Works":
 				for _, r := range rows {
+					u := textOf(r["u"])
+					if u == "" || !(strings.HasPrefix(u, "/books/") || strings.HasPrefix(u, "/works/")) { continue }
 					if v := textOf(r["v"]); v != "" { workTitles = append(workTitles, v) }
 				}
 			case "Identifiers", "Links and identifiers":
@@ -665,7 +706,9 @@ func (st *applyState) setWorkEditionsWithOld(ctx map[string]any, old map[string]
 		arr := make([]any, 0, len(ordered))
 		for _, eid := range ordered {
 			var e map[string]any
-			if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
+			if rs := st.rawEditionSummary(eid); rs != nil {
+				e = rs
+			} else if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
 				e = summaryFromEditionCtx(st.o.Mode, eid, ectx)
 			} else if o, ok := old[eid]; ok {
 				e = o
@@ -680,34 +723,21 @@ func (st *applyState) setWorkEditionsWithOld(ctx map[string]any, old map[string]
 	}
 	rows := make([]map[string]any, 0, len(ordered))
 	for _, eid := range ordered {
-		if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
-			e := summaryFromEditionCtx(st.o.Mode, eid, ectx)
-			metaParts := []string{}
-			if s := textOf(e["publish_date"]); s != "" {
-				metaParts = append(metaParts, s)
-			}
-			if pubs := strSlice(e["publishers"]); len(pubs) > 0 {
-				metaParts = append(metaParts, strings.Join(pubs, ", "))
-			}
-			if s := textOf(e["pagination"]); s != "" {
-				metaParts = append(metaParts, s)
-			}
-			rows = append(rows, row(eid, textOf(e["title"]), textOf(e["url"]), strings.Join(metaParts, " · ")))
+		if rs := st.rawEditionSummary(eid); rs != nil {
+			rows = append(rows, editionRowFromSummary(eid, rs))
 		} else if o, ok := old[eid]; ok {
 			rows = append(rows, o)
+		} else if ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid); ok {
+			e := summaryFromEditionCtx(st.o.Mode, eid, ectx)
+			rows = append(rows, editionRowFromSummary(eid, e))
 		}
 	}
 	if len(rows) == 0 {
-		arr := mapSlice(ctx["sec"])
-		out := arr[:0]
-		for _, s := range arr {
-			if textOf(s["h"]) != "Editions" {
-				out = append(out, s)
-			}
-		}
-		ctx["sec"] = toAnySlice(out)
+		removeSection(ctx, "Editions")
+		reorderSections(ctx, "works")
 	} else {
 		setSection(ctx, "Editions", rows)
+		reorderSections(ctx, "works")
 	}
 	if sec := sectionByName(ctx, "Overview"); sec != nil {
 		for _, r := range mapSlice(sec["r"]) {
@@ -738,87 +768,17 @@ func (st *applyState) updateWorkLinkTitleInEdition(workKey, title string) {
 	if !ok {
 		return
 	}
-	wid := idOfKey(workKey)
-	// Use the work context's edition list plus the work_editions index.
 	idSet := map[string]bool{}
-	for _, id := range workEditionIDsFromCtx(st.o.Mode, workCtx) {
-		idSet[id] = true
-	}
+	for _, id := range workEditionIDsFromCtx(st.o.Mode, workCtx) { idSet[id] = true }
 	for _, rest := range st.lookupIndex("work_editions", workKey) {
-		if len(rest) > 0 {
-			idSet[idOfKey(strings.SplitN(rest[0], "\t", 2)[0])] = true
-		}
+		if len(rest) > 0 { idSet[idOfKey(strings.SplitN(rest[0], "\t", 2)[0])] = true }
 	}
-	for eid := range idSet {
-		ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid)
-		if !ok {
-			continue
-		}
-		changed := false
-		if st.o.Mode != "agent" {
-			for _, w := range mapSlice(ectx["works"]) {
-				if textOf(w["id"]) == wid {
-					w["title"] = title
-					changed = true
-				}
-			}
-		} else if sec := sectionByName(ectx, "Works"); sec != nil {
-			for _, r := range mapSlice(sec["r"]) {
-				if textOf(r["u"]) == "/works/"+wid {
-					if title != "" {
-						r["v"] = title
-					} else {
-						r["v"] = "Work record " + wid
-					}
-					changed = true
-				}
-			}
-		}
-		if changed {
-			_ = st.saveCtx(FamilyEds, "/books/"+eid, ectx)
-			st.addTarget(FamilyEds, eid)
-			st.queueSearchFromCtx(FamilyEds, eid, ectx)
-		}
-	}
+	ids := make([]string, 0, len(idSet)); for id := range idSet { ids = append(ids, id) }
+	st.updateWorkTitleInEditionsByIDs(workKey, title, ids)
 }
 
 func (st *applyState) removeWorkLinkFromEditions(workKey string, editionIDs []string) {
-	wid := idOfKey(workKey)
-	for _, eid := range editionIDs {
-		ectx, ok := st.loadCtx(FamilyEds, "/books/"+eid)
-		if !ok {
-			continue
-		}
-		changed := false
-		if st.o.Mode != "agent" {
-			arr := mapSlice(ectx["works"])
-			out := arr[:0]
-			for _, w := range arr {
-				if textOf(w["id"]) == wid {
-					changed = true
-					continue
-				}
-				out = append(out, w)
-			}
-			ectx["works"] = toAnySlice(out)
-		} else if sec := sectionByName(ectx, "Works"); sec != nil {
-			arr := mapSlice(sec["r"])
-			out := arr[:0]
-			for _, r := range arr {
-				if textOf(r["u"]) == "/works/"+wid {
-					changed = true
-					continue
-				}
-				out = append(out, r)
-			}
-			sec["r"] = toAnySlice(out)
-		}
-		if changed {
-			_ = st.saveCtx(FamilyEds, "/books/"+eid, ectx)
-			st.addTarget(FamilyEds, eid)
-			st.queueSearchFromCtx(FamilyEds, eid, ectx)
-		}
-	}
+	st.setWorkMissingInEditions(workKey, editionIDs)
 }
 
 func (st *applyState) updateAuthorInWorkContext(workKey, authorID, name string, exists bool) {
@@ -828,7 +788,8 @@ func (st *applyState) updateAuthorInWorkContext(workKey, authorID, name string, 
 	}
 	display := name
 	url := "/authors/" + authorID
-	if !exists || name == "" {
+	missing := !exists || name == ""
+	if missing {
 		display = "Unknown author (" + authorID + ")"
 		url = ""
 	}
@@ -837,7 +798,7 @@ func (st *applyState) updateAuthorInWorkContext(workKey, authorID, name string, 
 		for _, a := range mapSlice(ctx["authors"]) {
 			if textOf(a["id"]) == authorID {
 				a["name"] = display
-				a["url"] = url
+				if missing { delete(a, "url") } else { a["url"] = url }
 				changed = true
 			}
 		}
@@ -845,7 +806,7 @@ func (st *applyState) updateAuthorInWorkContext(workKey, authorID, name string, 
 		for _, a := range mapSlice(ctx["au"]) {
 			if textOf(a["i"]) == authorID {
 				a["n"] = display
-				a["u"] = url
+				if missing { delete(a, "u") } else { a["u"] = url }
 				changed = true
 			}
 		}
@@ -864,7 +825,8 @@ func (st *applyState) updateAuthorInEditionContext(edKey, authorID, name string,
 	}
 	display := name
 	url := "/authors/" + authorID
-	if !exists || name == "" {
+	missing := !exists || name == ""
+	if missing {
 		display = "Unknown author (" + authorID + ")"
 		url = ""
 	}
@@ -873,7 +835,7 @@ func (st *applyState) updateAuthorInEditionContext(edKey, authorID, name string,
 		for _, a := range mapSlice(ctx["authors"]) {
 			if textOf(a["id"]) == authorID {
 				a["name"] = display
-				a["url"] = url
+				if missing { delete(a, "url") } else { a["url"] = url }
 				changed = true
 			}
 		}
@@ -881,7 +843,7 @@ func (st *applyState) updateAuthorInEditionContext(edKey, authorID, name string,
 		for _, a := range mapSlice(ctx["au"]) {
 			if textOf(a["i"]) == authorID {
 				a["n"] = display
-				a["u"] = url
+				if missing { delete(a, "u") } else { a["u"] = url }
 				changed = true
 			}
 		}
@@ -929,11 +891,16 @@ func (st *applyState) updateWorkInAuthorPage(authorKey, workID, title, year stri
 		ctx["works"] = toAnySlice(out)
 		ctx["work_count"] = len(out)
 	} else {
-		var rows []map[string]any
-		for _, w := range out {
-			rows = append(rows, row("", textOf(w["title"]), textOf(w["url"]), textOf(w["year"])))
+		if len(out) == 0 {
+			removeSection(ctx, "Works")
+		} else {
+			var rows []map[string]any
+			for _, w := range out {
+				rows = append(rows, row("", textOf(w["title"]), textOf(w["url"]), textOf(w["year"])))
+			}
+			setSection(ctx, "Works", rows)
 		}
-		setSection(ctx, "Works", rows)
+		reorderSections(ctx, "authors")
 		if sec := sectionByName(ctx, "Overview"); sec != nil {
 			for _, r := range mapSlice(sec["r"]) {
 				if textOf(r["l"]) == "Works" {
@@ -969,6 +936,7 @@ func (st *applyState) workLookupForRaw(raw map[string]any) map[string]*WorkEntry
 			canon = ref
 		}
 		id := idOfKey(canon)
+		if !st.workExists(canon) { continue }
 		title := st.workTitle(canon)
 		out[canon] = &WorkEntry{Key: canon, ID: id, Title: title}
 	}
@@ -1336,8 +1304,8 @@ func (st *applyState) handleEditionEvent(e event, raw map[string]any) error {
 			for _, x := range ids { if x == id { found = true } }
 			if !found { ids = append(ids, id) }
 			st.setWorkEditions(workKey, ids)
-			if !oldW[w] { st.appendOverlay("work_editions", workKey, edKey) }
 		}
+		if !oldW[w] { st.appendOverlay("work_editions", workKey, edKey) }
 	}
 	oldA := map[string]bool{}
 	for _, a := range oldAuthors { oldA[a] = true }
@@ -1411,6 +1379,10 @@ func (st *applyState) initRedirectStore(root string) error {
 }
 
 func (st *applyState) redirectLookup(key string) (string, bool) {
+	if st.monthly != nil && st.monthly.redirectFinal != nil {
+		v, ok := st.monthly.redirectFinal[key]
+		return v, ok
+	}
 	if v, ok := st.redirectOverlay[key]; ok {
 		if v == "!" || v == "" {
 			return "", false
@@ -1550,6 +1522,11 @@ func runApply(args []string) error {
 	eventsPath := fs.String("events", "", "change events JSONL")
 	outDir := fs.String("out", "", "output directory for apply artifacts")
 	redirDir := fs.String("redirects-dir", "/data/raw/ol_dump_"+SnapshotDate, "redirects/deletes directory")
+	rawDir := fs.String("raw", "", "old snapshot directory for monthly dependency/name/title maps")
+	newRawDir := fs.String("new-raw", "", "new snapshot directory (for exact final delete-dump count metadata)")
+	partN := fs.Int("partitions", 1, "partition count (1 disables partition-aware monthly apply)")
+	partK := fs.Int("partition", 0, "target partition")
+	workers := fs.Int("workers", 4, "raw scan workers for monthly dependency build")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -1573,13 +1550,19 @@ func runApply(args []string) error {
 		return err
 	}
 	t0 := time.Now()
+	var lineNo int64
+	if *partN > 1 {
+		if *rawDir == "" { return fmt.Errorf("--raw required with --partitions > 1") }
+		n, err := st.runMonthly(*eventsPath, *rawDir, *newRawDir, *partN, *partK, *workers)
+		if err != nil { return err }
+		lineNo = n
+	} else {
 	f, err := os.Open(*eventsPath)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
 	r := bufio.NewReaderSize(f, 1<<20)
-	var lineNo int64
 	for {
 		line, err := r.ReadBytes('\n')
 		if len(line) > 0 {
@@ -1629,6 +1612,7 @@ func runApply(args []string) error {
 			}
 			return err
 		}
+	}
 	}
 	// Write artifacts.
 	targetsOut := map[string][]string{}

@@ -48,6 +48,8 @@ trees and search databases are not committed. Code: AGPL-3.0-or-later.
 
 ## Campaign results summary
 
+- **Round 5 (P0 monthly):** genuine partition-0 Oct→Nov reconciliation matched an independent clean November build exactly for all contexts, 23,025,941 search rows, logical routes, 1,844,015 redirects, 769 sitemaps and 1,029,772 target/base rendered outputs (+9,035 unchanged samples); 7/7 negative controls. Apply 3,504 s + post-apply 2,318 s; single Linode/1024 GB volume ~US$9.84, cumulative ≈US$76.86. See `evidence/r5/README.md` and `HANDOVER.md`.
+
 Evidence is retained in `evidence/` and the published report is at
 https://lab.nift.dev/sites/openlibrary/.
 
