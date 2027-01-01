@@ -1,0 +1,4 @@
+nhm-warm 0 wall 31.545 fast True rc 0
+nhm-warm 1 wall 7.118 fast True rc 0
+nhm-warm 2 wall 6.686 fast True rc 0
+{"label": "nhm-warm", "median": 7.118, "min": 6.686, "max": 31.545}

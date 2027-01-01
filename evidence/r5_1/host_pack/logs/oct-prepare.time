@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/out/projects/oct-inc/openlibrary-agent/.build/ol-prepare prepare --root /mnt/out/projects/oct-inc/openlibrary-agent --mode agent --raw /mnt/out/raw/oct --redirects-dir /mnt/out/raw/oct --projects both --workers 4 --bucket-workers 4 --partitions 5 --partition 0 --report /mnt/out/projects/oct-inc/openlibrary-agent/benchmarks/out/prepare-p0.json"
+	User time (seconds): 16918.20
+	System time (seconds): 2310.59
+	Percent of CPU this job got: 358%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29:18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31471400
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 15209268
+	Voluntary context switches: 14421923
+	Involuntary context switches: 12340010
+	Swaps: 0
+	File system inputs: 187593368
+	File system outputs: 390144512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

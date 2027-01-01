@@ -1,0 +1,12 @@
+=== /root/manifests/ctx100k-e4k.txt
+map[errors:0 ns_per_stat:1300.53119 paths:100000 runtime_os:linux seconds:0.130053119 threads:4]
+=== /root/manifests/ctx100k-rel.txt
+map[errors:100000 ns_per_stat:626.2184 paths:100000 runtime_os:linux seconds:0.06262184 threads:4]
+=== /root/manifests/ctx100k-root4k.txt
+map[errors:0 ns_per_stat:1338.43681 paths:100000 runtime_os:linux seconds:0.133843681 threads:4]
+=== /root/manifests/ctx100k-vol.txt
+map[errors:48 ns_per_stat:1650.8096600000001 paths:100000 runtime_os:linux seconds:0.165080966 threads:4]
+=== /root/manifests/ctx100k-x4k.txt
+map[errors:0 ns_per_stat:1571.9154299999998 paths:100000 runtime_os:linux seconds:0.157191543 threads:4]
+=== /root/manifests/ctx100k-xfs1k.txt
+map[errors:0 ns_per_stat:1626.3686099999998 paths:100000 runtime_os:linux seconds:0.162636861 threads:4]

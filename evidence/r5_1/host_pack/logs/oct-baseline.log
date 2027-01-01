@@ -1,0 +1,18 @@
+[baseline oct] start 2026-12-31T04:16:09Z
+[baseline oct] START prepare 2026-12-31T04:16:09Z
+[baseline oct] END prepare rc=0 wall=5358s 2026-12-31T05:45:27Z
+[baseline oct] START search 2026-12-31T05:45:27Z
+[baseline oct] END search rc=0 wall=480s 2026-12-31T05:53:27Z
+[baseline oct] START sitemaps 2026-12-31T05:53:27Z
+[baseline oct] END sitemaps rc=0 wall=46s 2026-12-31T05:54:13Z
+[baseline oct] START nift_wa 2026-12-31T05:54:13Z
+[baseline oct] END nift_wa rc=0 wall=4655s 2026-12-31T07:11:48Z
+[baseline oct] START nift_ed 2026-12-31T07:11:48Z
+[baseline oct] END nift_ed rc=0 wall=4998s 2026-12-31T08:35:06Z
+[baseline oct] START verify 2026-12-31T08:35:06Z
+[baseline oct] END verify rc=0 wall=1328s 2026-12-31T08:57:14Z
+[baseline oct] START sourcecheck 2026-12-31T08:57:14Z
+[baseline oct] END sourcecheck rc=0 wall=482s 2026-12-31T09:05:16Z
+[baseline oct] START sqlite 2026-12-31T09:05:16Z
+[baseline oct] END sqlite rc=0 wall=1883s 2026-12-31T09:36:39Z
+[baseline oct] COMPLETE 2026-12-31T09:36:39Z

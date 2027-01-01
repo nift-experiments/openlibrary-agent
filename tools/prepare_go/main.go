@@ -28,6 +28,8 @@ func main() {
 		err = runDiff(os.Args[2:])
 	case "apply":
 		err = runApply(os.Args[2:])
+	case "search-refresh":
+		err = runSearchRefresh(os.Args[2:])
 	case "verify":
 		err = runVerify(os.Args[2:])
 	case "sourcecheck":

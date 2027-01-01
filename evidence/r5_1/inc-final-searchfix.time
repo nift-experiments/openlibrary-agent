@@ -1,0 +1,23 @@
+	Command being timed: "python3 tools/incremental.py --skip-apply --skip-build --skip-sitemaps --mode agent --events /mnt/out/events/oct-nov.jsonl --raw /mnt/out/raw/oct --new-raw /mnt/out/raw/nov --partitions 5 --partition 0 --workers 4 --redirects-dir /mnt/out/raw/oct --report /mnt/out/logs/r51/inc-final-searchfix-report.json"
+	User time (seconds): 249.69
+	System time (seconds): 68.26
+	Percent of CPU this job got: 39%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:15.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9958076
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 5039026
+	Voluntary context switches: 605634
+	Involuntary context switches: 1030
+	Swaps: 0
+	File system inputs: 11648616
+	File system outputs: 20840440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

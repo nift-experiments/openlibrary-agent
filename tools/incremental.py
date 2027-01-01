@@ -81,7 +81,8 @@ def main():
     ap.add_argument("--monthly-stats-out", default="")
     ap.add_argument("--report", default="")
     a = ap.parse_args()
-    os.environ.setdefault("GOGC", "400")
+    os.environ.setdefault("GOGC", "100")
+    os.environ.setdefault("GOMEMLIMIT", "55GiB")
     mode = a.mode or ("agent" if "agent" in ROOT.name else "faithful")
     t0 = time.perf_counter()
     stages = {}
@@ -224,19 +225,24 @@ def main():
                 else:
                     f.write(f"{op['from']}\t!\n")
     # 5. route overlay + incremental sitemaps
-    touched_buckets = set()
+    # Route/sitemap membership changes are driven by the final search-row route
+    # buckets (including edition bucket moves), additions and deletions.
+    sitemap_buckets = set()
+    def _record_id_from_tracked(name: str) -> str:
+        return name.rsplit("/", 1)[-1]
     if search_rows or search_deletes:
         for row in search_rows:
             fam, rid = row["family"], row["id"]
             b = int(row.get("route_bucket")) if row.get("route_bucket") is not None else route_bucket(ROOT, fam, rid)
             old_b = row.get("old_route_bucket")
             if old_b is not None and int(old_b) != b:
-                ob = int(old_b); touched_buckets.add(f"{fam}:{ob:03d}")
+                ob = int(old_b)
+                sitemap_buckets.add(f"{fam}:{ob:03d}")
                 pold = ROOT / "shared" / "generated" / "routes-overlay" / fam / f"b{ob:03d}.jsonl"
                 pold.parent.mkdir(parents=True, exist_ok=True)
                 with pold.open("a", encoding="utf-8") as f:
                     f.write(json.dumps({"op": "delete", "id": rid}) + "\n")
-            touched_buckets.add(f"{fam}:{b:03d}")
+            sitemap_buckets.add(f"{fam}:{b:03d}")
             p = ROOT / "shared" / "generated" / "routes-overlay" / fam / f"b{b:03d}.jsonl"
             p.parent.mkdir(parents=True, exist_ok=True)
             with p.open("a", encoding="utf-8") as f:
@@ -245,27 +251,25 @@ def main():
         for d in search_deletes:
             fam, rid = d["family"], d["id"]
             b = int(d.get("bucket")) if d.get("bucket") is not None else route_bucket(ROOT, fam, rid)
-            touched_buckets.add(f"{fam}:{b:03d}")
+            sitemap_buckets.add(f"{fam}:{b:03d}")
             p = ROOT / "shared" / "generated" / "routes-overlay" / fam / f"b{b:03d}.jsonl"
             p.parent.mkdir(parents=True, exist_ok=True)
             with p.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"op": "delete", "id": rid}) + "\n")
-    # sitemap touched only for additions/deletions (updates keep URL set); additions
-    # are detectable via tracked ops ensure
     added = [op for op in tracked_ops if op["op"] == "ensure"]
-    if not a.skip_sitemaps and (removed or added):
-        if not touched_buckets:
-            # ensure buckets for all added/removed ids appear
-            for proj_name, name in removed:
-                fam, rid = name.split("/", 1)
-                b = route_bucket(ROOT, fam, rid)
-                touched_buckets.add(f"{fam}:{b:03d}")
-            for op in added:
-                fam, rid = op["name"].split("/", 1)
-                b = route_bucket(ROOT, fam, rid)
-                touched_buckets.add(f"{fam}:{b:03d}")
+    for op in tracked_ops:
+        if op["op"] == "remove":
+            fam, rid = op["name"].split("/", 1)[0], _record_id_from_tracked(op["name"])
+            sitemap_buckets.add(f"{fam}:{route_bucket(ROOT, fam, rid):03d}")
+    for proj_name, name in removed:
+        fam, rid = name.split("/", 1)[0], _record_id_from_tracked(name)
+        sitemap_buckets.add(f"{fam}:{route_bucket(ROOT, fam, rid):03d}")
+    for op in added:
+        fam, rid = op["name"].split("/", 1)[0], _record_id_from_tracked(op["name"])
+        sitemap_buckets.add(f"{fam}:{route_bucket(ROOT, fam, rid):03d}")
+    if not a.skip_sitemaps and sitemap_buckets:
         stages["sitemaps"] = run([sys.executable, str(ROOT / "tools" / "build_sitemaps.py"),
-                                  "--buckets", ",".join(sorted(touched_buckets))])
+                                  "--buckets", ",".join(sorted(sitemap_buckets))])
     total = round(time.perf_counter() - t0, 4)
     monthly = None
     if a.monthly_stats_out and Path(a.monthly_stats_out).exists():
@@ -276,7 +280,7 @@ def main():
               "stage_rss_mib": {k: v.get("max_rss_mib") for k, v in stages.items()},
               "targets": build_targets, "tracked_ops": len(tracked_ops),
               "search_rows": len(search_rows), "search_deletes": len(search_deletes),
-              "touched_buckets": len(touched_buckets), "detail": stages}
+              "touched_buckets": len(sitemap_buckets), "detail": stages}
     if monthly is not None: report["monthly"] = monthly
     out = Path(a.report) if a.report else ROOT / "benchmarks" / "out" / "incremental-report.json"
     out.parent.mkdir(parents=True, exist_ok=True)

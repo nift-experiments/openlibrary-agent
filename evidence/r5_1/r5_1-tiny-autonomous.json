@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "contexts": 18,
+  "public": 30,
+  "routes": {
+    "works": 5,
+    "authors": 4,
+    "books": 9
+  },
+  "search_rows": 18,
+  "reapply_exact": true,
+  "interrupted_replay_exact": true,
+  "negative_controls": [
+    {
+      "name": "missing_record",
+      "detected": true
+    },
+    {
+      "name": "incorrect_context",
+      "detected": true
+    },
+    {
+      "name": "stale_rendered_page",
+      "detected": true
+    },
+    {
+      "name": "incorrect_search_field",
+      "detected": true
+    },
+    {
+      "name": "stale_deleted_record",
+      "detected": true
+    },
+    {
+      "name": "incorrect_redirect",
+      "detected": true
+    },
+    {
+      "name": "sitemap_tamper",
+      "detected": true
+    },
+    {
+      "name": "missing_work_route_bucket",
+      "detected": true
+    },
+    {
+      "name": "placeholder_work_title",
+      "detected": true
+    },
+    {
+      "name": "utf8_truncation",
+      "detected": true
+    },
+    {
+      "name": "stale_search_row",
+      "detected": true
+    }
+  ],
+  "all_negative_controls_detected": true,
+  "nift_version": "v4.25.0"
+}

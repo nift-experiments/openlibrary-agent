@@ -1,0 +1,26 @@
+{
+  "breakdown": {
+    "asset_pairs": 4,
+    "base_pairs": 8,
+    "base_targets_seen": 6,
+    "non_sample_pairs": 1118006,
+    "record_targets": 1117994,
+    "sample_pairs": 12035
+  },
+  "checked_non_sample": 1118006,
+  "checked_samples": 12035,
+  "different_count": 0,
+  "different_samples": null,
+  "files_equal": 1130041,
+  "missing_count": 0,
+  "missing_samples": null,
+  "ok": true,
+  "path_inventory": {
+    "errors": [],
+    "extra_count": 0,
+    "files_equal": 23025953,
+    "missing_count": 0,
+    "samples": []
+  },
+  "seconds": 2452.1433087
+}

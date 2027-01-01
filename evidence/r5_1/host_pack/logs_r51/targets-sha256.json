@@ -1,0 +1,29 @@
+{
+  "inc-targets-initial.json": {
+    "counts": {
+      "editions": 606779,
+      "works-and-authors": 511221
+    },
+    "total": 1118000,
+    "bytes": 32403536,
+    "sha256": "4002b687bac6c0048ead9bf4e03ef6e74658c7a7dbeaf972f2b19c11151ce1a6"
+  },
+  "inc-targets-final2.json": {
+    "counts": {
+      "editions": 606778,
+      "works-and-authors": 511179
+    },
+    "total": 1117957,
+    "bytes": 32402355,
+    "sha256": "045ab596e5f26c3276f1147fbb24fc16f646af7d98c1acf7b43034c19346706e"
+  },
+  "inc-targets-union.json": {
+    "counts": {
+      "editions": 606779,
+      "works-and-authors": 511221
+    },
+    "total": 1118000,
+    "bytes": 30167532,
+    "sha256": "1adcaaaff637b7302aa1c05616b18d0e3a58f824325ef253e078165b8c1fb566"
+  }
+}

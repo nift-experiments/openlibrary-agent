@@ -1,0 +1,25 @@
+/root/benchroot 0
+/root/benchroot 20000
+/root/benchroot 40000
+/root/benchroot 60000
+/root/benchroot 80000
+DONE /root/benchroot 100000
+/mnt/incctx/oct/bench/wa 0
+/mnt/incctx/oct/bench/wa 20000
+/mnt/incctx/oct/bench/wa 40000
+/mnt/incctx/oct/bench/wa 60000
+/mnt/incctx/oct/bench/wa 80000
+DONE /mnt/incctx/oct/bench/wa 100000
+/mnt/bench4k 0
+/mnt/bench4k 20000
+/mnt/bench4k 40000
+/mnt/bench4k 60000
+/mnt/bench4k 80000
+DONE /mnt/bench4k 100000
+/mnt/benchx4k 0
+/mnt/benchx4k 20000
+/mnt/benchx4k 40000
+/mnt/benchx4k 60000
+/mnt/benchx4k 80000
+DONE /mnt/benchx4k 100000
+ALL LISTS DONE

@@ -1,0 +1,290 @@
+{
+  "rows": 23025941,
+  "missing": 0,
+  "extra": 0,
+  "different": 156,
+  "ok": false,
+  "shards": [
+    {
+      "family": "works",
+      "shard": 0,
+      "rows": 1054185,
+      "missing": 0,
+      "extra": 0,
+      "different": 14,
+      "samples": [
+        "OL1150772W",
+        "OL1174969W",
+        "OL1174972W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 1,
+      "rows": 1052907,
+      "missing": 0,
+      "extra": 0,
+      "different": 26,
+      "samples": [
+        "OL100203W",
+        "OL101943W",
+        "OL102797W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 2,
+      "rows": 1053900,
+      "missing": 0,
+      "extra": 0,
+      "different": 28,
+      "samples": [
+        "OL108770W",
+        "OL118986W",
+        "OL1202224W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 3,
+      "rows": 1051817,
+      "missing": 0,
+      "extra": 0,
+      "different": 10,
+      "samples": [
+        "OL1066526W",
+        "OL15133991W",
+        "OL15442W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 4,
+      "rows": 1051283,
+      "missing": 0,
+      "extra": 0,
+      "different": 14,
+      "samples": [
+        "OL11553363W",
+        "OL118971W",
+        "OL1285599W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 5,
+      "rows": 1052862,
+      "missing": 0,
+      "extra": 0,
+      "different": 25,
+      "samples": [
+        "OL108746W",
+        "OL112002W",
+        "OL1238284W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 6,
+      "rows": 1053065,
+      "missing": 0,
+      "extra": 0,
+      "different": 23,
+      "samples": [
+        "OL1107402W",
+        "OL1217994W",
+        "OL144815W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "works",
+      "shard": 7,
+      "rows": 1053033,
+      "missing": 0,
+      "extra": 0,
+      "different": 12,
+      "samples": [
+        "OL1248164W",
+        "OL1254914W",
+        "OL1296079W"
+      ],
+      "ok": false
+    },
+    {
+      "family": "authors",
+      "shard": 0,
+      "rows": 390661,
+      "missing": 0,
+      "extra": 0,
+      "different": 1,
+      "samples": [
+        "OL335424A"
+      ],
+      "ok": false
+    },
+    {
+      "family": "authors",
+      "shard": 1,
+      "rows": 390989,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 2,
+      "rows": 390950,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 3,
+      "rows": 390588,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 4,
+      "rows": 390617,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 5,
+      "rows": 391841,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 6,
+      "rows": 391021,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "authors",
+      "shard": 7,
+      "rows": 391458,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "books",
+      "shard": 0,
+      "rows": 1433735,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "books",
+      "shard": 1,
+      "rows": 1434456,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "books",
+      "shard": 2,
+      "rows": 1433732,
+      "missing": 0,
+      "extra": 0,
+      "different": 1,
+      "samples": [
+        "OL31127334M"
+      ],
+      "ok": false
+    },
+    {
+      "family": "books",
+      "shard": 3,
+      "rows": 1435513,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "books",
+      "shard": 4,
+      "rows": 1434081,
+      "missing": 0,
+      "extra": 0,
+      "different": 1,
+      "samples": [
+        "OL32157261M"
+      ],
+      "ok": false
+    },
+    {
+      "family": "books",
+      "shard": 5,
+      "rows": 1432787,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    },
+    {
+      "family": "books",
+      "shard": 6,
+      "rows": 1435104,
+      "missing": 0,
+      "extra": 0,
+      "different": 1,
+      "samples": [
+        "OL9167702M"
+      ],
+      "ok": false
+    },
+    {
+      "family": "books",
+      "shard": 7,
+      "rows": 1435356,
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "samples": [],
+      "ok": true
+    }
+  ],
+  "seconds": 890.88
+}

@@ -1,0 +1,23 @@
+	Command being timed: "python3 /mnt/out/projects/oct-inc/openlibrary-agent/tools/build_search.py --shards 8 --workers 4"
+	User time (seconds): 1837.13
+	System time (seconds): 53.97
+	Percent of CPU this job got: 394%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:59.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 177388
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 244342
+	Voluntary context switches: 2080
+	Involuntary context switches: 25986
+	Swaps: 0
+	File system inputs: 5607552
+	File system outputs: 45559328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

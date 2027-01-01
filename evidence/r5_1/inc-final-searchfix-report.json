@@ -1,0 +1,43 @@
+{
+  "mode": "agent",
+  "events": 1125617,
+  "seconds": 792.9962,
+  "stages": {
+    "apply_contexts": 0.0,
+    "tracking_registry": 3.7131,
+    "nift_build": 0.0,
+    "search_update": 607.0516
+  },
+  "stage_rss_mib": {
+    "apply_contexts": null,
+    "tracking_registry": 9724.684,
+    "nift_build": 0.0,
+    "search_update": null
+  },
+  "targets": 0,
+  "tracked_ops": 222759,
+  "search_rows": 1117957,
+  "search_deletes": 7660,
+  "touched_buckets": 768,
+  "detail": {
+    "apply_contexts": {
+      "seconds": 0.0,
+      "skipped": true
+    },
+    "tracking_registry": {
+      "seconds": 3.7131,
+      "max_rss_mib": 9724.684,
+      "ops": 222759
+    },
+    "nift_build": {
+      "seconds": 0.0,
+      "max_rss_mib": 0.0,
+      "targets": 0
+    },
+    "search_update": {
+      "seconds": 607.0516,
+      "rows": 1117957,
+      "deletes": 7660
+    }
+  }
+}

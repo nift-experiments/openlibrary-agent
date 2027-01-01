@@ -1,0 +1,107 @@
+{
+  "label": "nhm-warm",
+  "project": "/mnt/out/nhm/project",
+  "command": [
+    "build"
+  ],
+  "drop_caches": false,
+  "env": [
+    "NIFT_VM_TEMPLATES=require"
+  ],
+  "resolved_filesystem": [
+    "/mnt/out",
+    "/dev/sdc /mnt/out ext4 rw,relatime 0 0"
+  ],
+  "meta_before": null,
+  "meta_after": {
+    "files": 11,
+    "bytes": 2034581143,
+    "key": [
+      {
+        "name": "tracked.json",
+        "bytes": 547821326
+      },
+      {
+        "name": "tracked-cache.bin",
+        "bytes": 383011668
+      },
+      {
+        "name": "authoritative-fast.bin",
+        "bytes": 136
+      },
+      {
+        "name": "page-cache.bin",
+        "bytes": 1102846208
+      },
+      {
+        "name": "authoritative-metadata",
+        "bytes": 31
+      }
+    ]
+  },
+  "runs": [
+    {
+      "rep": 0,
+      "wall_s": 31.545,
+      "rc": 0,
+      "stdout_tail": "\u2713 7204807 tracked files are up to date\ntime taken: 31.541063 seconds\n",
+      "stderr_tail": "NIFT_TRACKED_STATS validation=metadata-fast-path\nNIFT_AUTH_FAST_STATS path=fast pages=7204807 delta_entries=0\nNIFT_TRACKED_STATS validation=metadata-fast-path\n",
+      "auth_fast": true,
+      "time": {
+        "elapsed_(wall_clock)_time": null,
+        "user_time_(seconds)": null,
+        "system_time_(seconds)": null,
+        "percent_of_cpu_this_job_got": 290,
+        "maximum_resident_set_size_(kbytes)": null,
+        "file_system_inputs": 526648,
+        "file_system_outputs": 16,
+        "major_(requiring_io)_page_faults": null,
+        "minor_(reclaiming_a_frame)_page_faults": null,
+        "swaps": 0
+      }
+    },
+    {
+      "rep": 1,
+      "wall_s": 7.118,
+      "rc": 0,
+      "stdout_tail": "\u2713 7204807 tracked files are up to date\ntime taken: 7.114486 seconds\n",
+      "stderr_tail": "NIFT_TRACKED_STATS validation=metadata-fast-path\nNIFT_AUTH_FAST_STATS path=fast pages=7204807 delta_entries=0\nNIFT_TRACKED_STATS validation=metadata-fast-path\n",
+      "auth_fast": true,
+      "time": {
+        "elapsed_(wall_clock)_time": null,
+        "user_time_(seconds)": null,
+        "system_time_(seconds)": null,
+        "percent_of_cpu_this_job_got": 394,
+        "maximum_resident_set_size_(kbytes)": null,
+        "file_system_inputs": 0,
+        "file_system_outputs": 16,
+        "major_(requiring_io)_page_faults": null,
+        "minor_(reclaiming_a_frame)_page_faults": null,
+        "swaps": 0
+      }
+    },
+    {
+      "rep": 2,
+      "wall_s": 6.686,
+      "rc": 0,
+      "stdout_tail": "\u2713 7204807 tracked files are up to date\ntime taken: 6.682547 seconds\n",
+      "stderr_tail": "NIFT_TRACKED_STATS validation=metadata-fast-path\nNIFT_AUTH_FAST_STATS path=fast pages=7204807 delta_entries=0\nNIFT_TRACKED_STATS validation=metadata-fast-path\n",
+      "auth_fast": true,
+      "time": {
+        "elapsed_(wall_clock)_time": null,
+        "user_time_(seconds)": null,
+        "system_time_(seconds)": null,
+        "percent_of_cpu_this_job_got": 391,
+        "maximum_resident_set_size_(kbytes)": null,
+        "file_system_inputs": 0,
+        "file_system_outputs": 16,
+        "major_(requiring_io)_page_faults": null,
+        "minor_(reclaiming_a_frame)_page_faults": null,
+        "swaps": 0
+      }
+    }
+  ],
+  "wall_median": 7.118,
+  "wall_min": 6.686,
+  "wall_max": 31.545
+}

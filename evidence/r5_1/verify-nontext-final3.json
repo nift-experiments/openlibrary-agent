@@ -1,0 +1,46 @@
+{
+  "works": {
+    "inc": 8423052,
+    "clean": 8423052,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "ok": true
+  },
+  "authors": {
+    "inc": 3128125,
+    "clean": 3128125,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "ok": true
+  },
+  "books": {
+    "inc": 11474764,
+    "clean": 11474764,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "ok": true
+  },
+  "redirects": {
+    "inc": 1844015,
+    "clean": 1844015,
+    "missing": 0,
+    "extra": 0,
+    "different": 0,
+    "ok": true
+  },
+  "sitemaps": {
+    "inc_files": 769,
+    "clean_files": 769,
+    "missing_files": 0,
+    "extra_files": 0,
+    "missing_urls": 0,
+    "extra_urls": 0,
+    "different_urls_lastmod": 0,
+    "ok": true
+  },
+  "ok": true,
+  "seconds": 155.83
+}
