@@ -1,0 +1,24 @@
+{
+  "report": "Open Library Round 5.1",
+  "source_commit": "6ae41be9949081130936d03a20a2f6becf37afc5",
+  "deployment_commit": "401293bd2a087a175bc636cbe316b276f72ee019",
+  "source_branch": "origin/methodology-2026",
+  "deployment_branch": "origin/main",
+  "live_url": "https://lab.nift.dev/sites/openlibrary/",
+  "live_http_status": 200,
+  "live_latest_html_sha256": "3a117e5dc24114f388950753df8919e198c9b352381fa2255444c3ac14102a88",
+  "local_deployed_html_sha256": "3a117e5dc24114f388950753df8919e198c9b352381fa2255444c3ac14102a88",
+  "live_matches_deployed_bytes": true,
+  "pages_run_id": 53118907789,
+  "pages_run_conclusion": "success",
+  "migration_commits": {
+    "openlibrary-agent": "3c81c45",
+    "openlibrary": "093a1f7"
+  },
+  "cleanup": {
+    "linode_id": 115346063,
+    "volume_id": 20127176,
+    "api_404": true
+  },
+  "browser_audit": "evidence/r5_1/browser-audit.json (1440/1024/390/320: zero overflow, zero console errors, zero anchors missing, no chart-grid, one nav)"
+}
